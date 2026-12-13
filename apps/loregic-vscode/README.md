@@ -10,9 +10,6 @@ TypeScript, Python, C# and Dart documentation, and a Storybook with real screens
 
 ![From your repository to every storage](https://raw.githubusercontent.com/verogic/loregic/main/assets/listing/how.png)
 
-> **Preview.** The engine and its libraries are built and tested; this extension is published as a
-> preview while the end-to-end sync is hardened.
-
 > **Coming from LoreMaster?** loregic is its new name. Uninstall `LoreMaster.loremaster`: your
 > `loreMaster.*` settings are copied the first time loregic starts, and pages synced before keep
 > syncing. Saved tokens do not move between extensions, so sign in again unless you used the OS

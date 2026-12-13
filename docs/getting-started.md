@@ -1,6 +1,6 @@
 # Getting started: syncing a workspace to Confluence
 
-A step-by-step first run of the **loregic** VS Code extension. It is a preview. This page
+A step-by-step first run of the **loregic** VS Code extension. This page
 syncs a workspace's Markdown into Confluence; GitHub Pages and the wiki are set up the same way
 (**Add sync storage**), and the [next steps](#next-steps) add generated pages and CI.
 

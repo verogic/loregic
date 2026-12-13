@@ -8,7 +8,6 @@
   },
   "displayName": "loregic",
   "publisher": "verogic",
-  "preview": true,
   "icon": "loregic.png",
   "engines": {
     "vscode": "^1.101.0"
