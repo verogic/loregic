@@ -13,7 +13,7 @@ zips and a `sha256` file; see [the CLI](../cli.md#getting-the-binary-in-ci)).
   applies as a patch and a breaking change as a minor. While the version is `0.x`, a feature
   release is `0.x.(y+1)` unless you force the version (below).
 - **What counts as a change.** The extension depends on the engine (`nx.implicitDependencies`
-  in its `package.json`), and the engine on the libs, so a change under `apps/lore-master-engine/`
+  in its `package.json`), and the engine on the libs, so a change under `apps/loregic-engine/`
   or `libs/` releases the extension too: the binary ships inside it.
 
 ## Forcing an exact version

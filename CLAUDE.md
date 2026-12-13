@@ -68,7 +68,7 @@ Capability → flat slice → role-suffixed files. Full ADR: `docs/architecture/
   data in `testdata/`. Package name = directory name, lowercase, no separators
   (`documenttree`). No sub-packages inside a slice. No `util`, `helpers`, `common`,
   `shared`, `internal`, `lib` packages.
-- **TypeScript** (`apps/lore-master-vscode/src`): `<kebab>.<role>.ts`, one `index.ts` per
+- **TypeScript** (`apps/loregic-vscode/src`): `<kebab>.<role>.ts`, one `index.ts` per
   slice, only `main.ts` at the root (`extension.ts` is rejected by the lint), tests
   `<name>.spec.ts`. Enforced by `@mnci/eslint-config`'s `verticalSlices` rules.
 - Roles, both languages: `handler use-case algorithm policy model contract mapper
@@ -101,7 +101,7 @@ VERSION=1.2.3 npx nx run lore-master-engine:build-all   # six static engine bina
 npx nx run lore-master-vscode:package   # 8 .vsix in dist/drop, engine in bin/, stamped with the extension version
 ```
 
-The extension is `apps/lore-master-vscode` (Nx project `lore-master-vscode`, pinned by
+The extension is `apps/loregic-vscode` (Nx project `lore-master-vscode`, pinned by
 `nx.name`) but ships as `LoreMaster.loremaster`: the manifest `name` is free to differ.
 Debug it with the `lore-master-vscode: debug` launch entry (Extension Development Host).
 

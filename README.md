@@ -1,6 +1,6 @@
 # LoreMaster
 
-![LoreMaster](./assets/lore-master-concept-md.jpg)
+![LoreMaster](./assets/loregic-concept-md.jpg)
 
 **Your project already knows everything your team needs to read. LoreMaster publishes it.**
 

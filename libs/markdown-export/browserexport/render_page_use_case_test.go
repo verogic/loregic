@@ -82,7 +82,7 @@ func TestWithoutABrowserTheErrorSaysWhatToDo(t *testing.T) {
 // bundledMermaid is the library the editor extension ships, which exists once the extension has been built.
 func bundledMermaid(t *testing.T) string {
 	t.Helper()
-	path, err := filepath.Abs(filepath.Join("..", "..", "..", "apps", "lore-master-vscode", "dist", "assets", "webview", "mermaid.min.js"))
+	path, err := filepath.Abs(filepath.Join("..", "..", "..", "apps", "loregic-vscode", "dist", "assets", "webview", "mermaid.min.js"))
 	if err != nil {
 		t.Fatal(err)
 	}

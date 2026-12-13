@@ -6,7 +6,7 @@ on:
   pull_request:
     paths:
       - 'actions/pages/**'
-      - 'apps/lore-master-engine/**'
+      - 'apps/loregic-engine/**'
       - 'libs/github-pages/**'
       - 'libs/documentation-sync/**'
       - 'libs/markdown-workspace/**'

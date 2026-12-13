@@ -1,0 +1,1645 @@
+{
+  "name": "loremaster",
+  "version": "0.0.1",
+  "private": true,
+  "dependencies": {
+    "vscode-jsonrpc": "^9.0.3",
+    "mermaid": "^12.2.0"
+  },
+  "displayName": "LoreMaster",
+  "publisher": "LoreMaster",
+  "preview": true,
+  "icon": "loregic.png",
+  "engines": {
+    "vscode": "^1.101.0"
+  },
+  "categories": [
+    "Other",
+    "Testing",
+    "Visualization"
+  ],
+  "main": "./dist/main.js",
+  "activationEvents": [],
+  "contributes": {
+    "snippets": [
+      {
+        "language": "markdown",
+        "path": "./dist/assets/snippets/markdown.json"
+      }
+    ],
+    "mcpServerDefinitionProviders": [
+      {
+        "id": "loreMaster.engine",
+        "label": "LoreMaster"
+      }
+    ],
+    "authentication": [
+      {
+        "id": "lore-master-confluence",
+        "label": "Confluence (LoreMaster)"
+      }
+    ],
+    "commands": [
+      {
+        "command": "loreMaster.sync",
+        "title": "Sync All Storages",
+        "category": "LoreMaster",
+        "icon": "$(sync)"
+      },
+      {
+        "command": "loreMaster.syncTo",
+        "title": "Sync to…",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.syncCurrentFile",
+        "title": "Sync Current File",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.rewriteAll",
+        "title": "Rewrite All Pages",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.rewriteCurrentFile",
+        "title": "Rewrite Current File's Page",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.publishPages",
+        "title": "Publish to GitHub Pages",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.exportMarkdown",
+        "title": "Export Markdown...",
+        "category": "LoreMaster",
+        "icon": "$(export)"
+      },
+      {
+        "command": "loreMaster.copyMarkdownAs",
+        "title": "Copy Markdown As...",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.markdown.toggleBold",
+        "title": "Toggle Bold",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.toggleItalic",
+        "title": "Toggle Italic",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.toggleStrikethrough",
+        "title": "Toggle Strikethrough",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.toggleInlineCode",
+        "title": "Toggle Inline Code",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.toggleCodeBlock",
+        "title": "Toggle Code Block",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.toggleQuote",
+        "title": "Toggle Quote",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.toggleTask",
+        "title": "Toggle Task",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.increaseHeading",
+        "title": "Increase Heading Level",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.decreaseHeading",
+        "title": "Decrease Heading Level",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.listEnter",
+        "title": "List: Continue on Enter",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.listIndent",
+        "title": "List: Indent Item",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.listOutdent",
+        "title": "List: Outdent Item",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.formatTable",
+        "title": "Format Table",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.tableNextCell",
+        "title": "Table: Next Cell",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.tablePreviousCell",
+        "title": "Table: Previous Cell",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.tableInsertRowAbove",
+        "title": "Table: Insert Row Above",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.tableInsertRowBelow",
+        "title": "Table: Insert Row Below",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.tableDeleteRow",
+        "title": "Table: Delete Row",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.tableInsertColumnLeft",
+        "title": "Table: Insert Column Left",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.tableInsertColumnRight",
+        "title": "Table: Insert Column Right",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.tableDeleteColumn",
+        "title": "Table: Delete Column",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.insertToc",
+        "title": "Insert Table of Contents",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.updateToc",
+        "title": "Update Table of Contents",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.addSectionNumbers",
+        "title": "Add Section Numbers",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.markdown.removeSectionNumbers",
+        "title": "Remove Section Numbers",
+        "category": "LoreMaster Markdown"
+      },
+      {
+        "command": "loreMaster.addConnection",
+        "title": "Add Connection",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.addStorage",
+        "title": "Add Sync Storage",
+        "category": "LoreMaster",
+        "icon": "$(add)"
+      },
+      {
+        "command": "loreMaster.openConfig",
+        "title": "LoreMaster Config",
+        "category": "LoreMaster",
+        "icon": "$(gear)"
+      },
+      {
+        "command": "loreMaster.removeStorage",
+        "title": "Remove Storage",
+        "category": "LoreMaster",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "loreMaster.copyMcpConfig",
+        "title": "Copy MCP Server Config",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.refreshPages",
+        "title": "Refresh All Storages",
+        "category": "LoreMaster",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "loreMaster.checkRemote",
+        "title": "Check Remote Status",
+        "category": "LoreMaster",
+        "icon": "$(cloud)"
+      },
+      {
+        "command": "loreMaster.syncPage",
+        "title": "Sync this page",
+        "category": "LoreMaster",
+        "icon": "$(cloud-upload)"
+      },
+      {
+        "command": "loreMaster.editStorage",
+        "title": "Edit Storage",
+        "category": "LoreMaster",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "loreMaster.runGenerators",
+        "title": "Run generators",
+        "category": "LoreMaster",
+        "icon": "$(run-all)"
+      },
+      {
+        "command": "loreMaster.createAgent",
+        "title": "Create documentation agent",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.setUpCi",
+        "title": "Add to your CI pipeline",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.rollbackSync",
+        "title": "Roll back a sync",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.addGenerator",
+        "title": "Add generator",
+        "category": "LoreMaster",
+        "icon": "$(add)"
+      },
+      {
+        "command": "loreMaster.runGenerator",
+        "title": "Run generator",
+        "category": "LoreMaster",
+        "icon": "$(play)"
+      },
+      {
+        "command": "loreMaster.editGenerator",
+        "title": "Edit generator",
+        "category": "LoreMaster",
+        "icon": "$(edit)"
+      },
+      {
+        "command": "loreMaster.removeGenerator",
+        "title": "Remove generator",
+        "category": "LoreMaster",
+        "icon": "$(trash)"
+      },
+      {
+        "command": "loreMaster.refreshGenerators",
+        "title": "Refresh generators",
+        "category": "LoreMaster",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "loreMaster.refreshNotes",
+        "title": "Refresh Notes",
+        "category": "LoreMaster",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "loreMaster.notesByFile",
+        "title": "Group Notes by File",
+        "category": "LoreMaster",
+        "icon": "$(file)"
+      },
+      {
+        "command": "loreMaster.notesByTag",
+        "title": "Group Notes by Tag",
+        "category": "LoreMaster",
+        "icon": "$(tag)"
+      },
+      {
+        "command": "loreMaster.generateAndSync",
+        "title": "Generate and Sync All",
+        "category": "LoreMaster",
+        "icon": "$(debug-start)"
+      },
+      {
+        "command": "loreMaster.toggleWatch",
+        "title": "Toggle watch mode",
+        "category": "LoreMaster",
+        "icon": "$(eye)"
+      },
+      {
+        "command": "loreMaster.excludeFromSync",
+        "title": "Do not sync...",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.includeInSync",
+        "title": "Sync this file...",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.showPageTitles",
+        "title": "Show Page Titles",
+        "icon": "$(symbol-string)",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.showFileNames",
+        "title": "Show File Names",
+        "icon": "$(markdown)",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.viewTree",
+        "title": "View as Tree",
+        "icon": "$(list-tree)",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.viewFlat",
+        "title": "View as Flat List",
+        "icon": "$(list-flat)",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.viewRepository",
+        "title": "View as Repository",
+        "icon": "$(repo)",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.showIgnored",
+        "title": "Show Ignored Files",
+        "icon": "$(eye)",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.hideIgnored",
+        "title": "Hide Ignored Files",
+        "icon": "$(eye-closed)",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.refreshStorage",
+        "title": "Refresh Storage",
+        "icon": "$(refresh)",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.syncStorage",
+        "title": "Sync Storage",
+        "icon": "$(sync)",
+        "category": "LoreMaster"
+      },
+      {
+        "command": "loreMaster.generateAndSyncStorage",
+        "title": "Generate and Sync",
+        "icon": "$(debug-start)",
+        "category": "LoreMaster"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "loreMaster",
+          "title": "LoreMaster",
+          "icon": "media/loregic.svg"
+        }
+      ]
+    },
+    "views": {
+      "loreMaster": [
+        {
+          "id": "loreMaster.sync",
+          "name": "Sync"
+        },
+        {
+          "id": "loreMaster.generators",
+          "name": "Generators"
+        },
+        {
+          "id": "loreMaster.notes",
+          "name": "Notes",
+          "visibility": "collapsed"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "loreMaster.markdown.toggleBold",
+        "key": "ctrl+b",
+        "mac": "cmd+b",
+        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+      },
+      {
+        "command": "loreMaster.markdown.toggleItalic",
+        "key": "ctrl+i",
+        "mac": "cmd+i",
+        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+      },
+      {
+        "command": "loreMaster.markdown.toggleStrikethrough",
+        "key": "alt+s",
+        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+      },
+      {
+        "command": "loreMaster.markdown.toggleInlineCode",
+        "key": "alt+c",
+        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+      },
+      {
+        "command": "loreMaster.markdown.toggleCodeBlock",
+        "key": "alt+shift+c",
+        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+      },
+      {
+        "command": "loreMaster.markdown.toggleQuote",
+        "key": "alt+q",
+        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+      },
+      {
+        "command": "loreMaster.markdown.toggleTask",
+        "key": "alt+t",
+        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+      },
+      {
+        "command": "loreMaster.markdown.increaseHeading",
+        "key": "ctrl+shift+]",
+        "mac": "cmd+shift+]",
+        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+      },
+      {
+        "command": "loreMaster.markdown.decreaseHeading",
+        "key": "ctrl+shift+[",
+        "mac": "cmd+shift+[",
+        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+      },
+      {
+        "command": "loreMaster.markdown.listEnter",
+        "key": "enter",
+        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inList && !suggestWidgetVisible && !editorHasSelection && !inSnippetMode"
+      },
+      {
+        "command": "loreMaster.markdown.listIndent",
+        "key": "tab",
+        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inList && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
+      },
+      {
+        "command": "loreMaster.markdown.listOutdent",
+        "key": "shift+tab",
+        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inList && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
+      },
+      {
+        "command": "loreMaster.markdown.tableNextCell",
+        "key": "tab",
+        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inTable && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
+      },
+      {
+        "command": "loreMaster.markdown.tablePreviousCell",
+        "key": "shift+tab",
+        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inTable && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
+      }
+    ],
+    "menus": {
+      "editor/title": [
+        {
+          "command": "loreMaster.exportMarkdown",
+          "when": "resourceLangId == markdown",
+          "group": "navigation@50"
+        }
+      ],
+      "explorer/context": [
+        {
+          "command": "loreMaster.exportMarkdown",
+          "when": "resourceLangId == markdown || explorerResourceIsFolder",
+          "group": "loreMaster@1"
+        }
+      ],
+      "editor/context": [
+        {
+          "command": "loreMaster.copyMarkdownAs",
+          "when": "editorLangId == markdown",
+          "group": "9_cutcopypaste@99"
+        }
+      ],
+      "view/title": [
+        {
+          "command": "loreMaster.addStorage",
+          "when": "view == loreMaster.sync",
+          "group": "navigation@1"
+        },
+        {
+          "command": "loreMaster.openConfig",
+          "when": "view == loreMaster.sync",
+          "group": "navigation@2"
+        },
+        {
+          "command": "loreMaster.refreshPages",
+          "when": "view == loreMaster.sync",
+          "group": "navigation@3"
+        },
+        {
+          "command": "loreMaster.sync",
+          "when": "view == loreMaster.sync",
+          "group": "navigation@4"
+        },
+        {
+          "command": "loreMaster.generateAndSync",
+          "when": "view == loreMaster.sync",
+          "group": "navigation@5"
+        },
+        {
+          "command": "loreMaster.addGenerator",
+          "when": "view == loreMaster.generators",
+          "group": "navigation@1"
+        },
+        {
+          "command": "loreMaster.runGenerators",
+          "when": "view == loreMaster.generators",
+          "group": "navigation@3"
+        },
+        {
+          "command": "loreMaster.refreshGenerators",
+          "when": "view == loreMaster.generators",
+          "group": "navigation@4"
+        },
+        {
+          "command": "loreMaster.notesByFile",
+          "when": "view == loreMaster.notes && config.loreMaster.notes.groupBy != file",
+          "group": "navigation@1"
+        },
+        {
+          "command": "loreMaster.notesByTag",
+          "when": "view == loreMaster.notes && config.loreMaster.notes.groupBy == file",
+          "group": "navigation@1"
+        },
+        {
+          "command": "loreMaster.refreshNotes",
+          "when": "view == loreMaster.notes",
+          "group": "navigation@2"
+        },
+        {
+          "command": "loreMaster.generateAndSync",
+          "when": "view == loreMaster.generators",
+          "group": "navigation@2"
+        },
+        {
+          "command": "loreMaster.toggleWatch",
+          "when": "view == loreMaster.generators",
+          "group": "navigation@5"
+        }
+      ],
+      "view/item/context": [
+        {
+          "command": "loreMaster.checkRemote",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "group": "inline@1"
+        },
+        {
+          "command": "loreMaster.showFileNames",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /label-title/",
+          "group": "inline@2"
+        },
+        {
+          "command": "loreMaster.showPageTitles",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /label-fileName/",
+          "group": "inline@2"
+        },
+        {
+          "command": "loreMaster.viewFlat",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /view-storage/",
+          "group": "inline@3"
+        },
+        {
+          "command": "loreMaster.viewTree",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /view-repo/",
+          "group": "inline@3"
+        },
+        {
+          "command": "loreMaster.viewRepository",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /view-flat/",
+          "group": "inline@3"
+        },
+        {
+          "command": "loreMaster.hideIgnored",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /ignored-faded/",
+          "group": "inline@4"
+        },
+        {
+          "command": "loreMaster.showIgnored",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /ignored-hidden/",
+          "group": "inline@4"
+        },
+        {
+          "command": "loreMaster.refreshStorage",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/",
+          "group": "inline@5"
+        },
+        {
+          "command": "loreMaster.syncStorage",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "group": "inline@6"
+        },
+        {
+          "command": "loreMaster.generateAndSyncStorage",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "group": "inline@7"
+        },
+        {
+          "command": "loreMaster.editStorage",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "group": "inline@8"
+        },
+        {
+          "command": "loreMaster.removeStorage",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "group": "inline@9"
+        },
+        {
+          "command": "loreMaster.viewTree",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && !(viewItem =~ /view-storage/)",
+          "group": "1_view@0"
+        },
+        {
+          "command": "loreMaster.viewFlat",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && !(viewItem =~ /view-flat/)",
+          "group": "1_view@1"
+        },
+        {
+          "command": "loreMaster.viewRepository",
+          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && !(viewItem =~ /view-repo/)",
+          "group": "1_view@2"
+        },
+        {
+          "command": "loreMaster.syncPage",
+          "when": "view == loreMaster.sync && viewItem == loreMasterPage",
+          "group": "inline"
+        },
+        {
+          "command": "loreMaster.runGenerator",
+          "when": "view == loreMaster.generators && viewItem == loreMasterGenerator",
+          "group": "inline@1"
+        },
+        {
+          "command": "loreMaster.editGenerator",
+          "when": "view == loreMaster.generators && viewItem == loreMasterGenerator",
+          "group": "inline@2"
+        },
+        {
+          "command": "loreMaster.removeGenerator",
+          "when": "view == loreMaster.generators && viewItem == loreMasterGenerator",
+          "group": "inline@3"
+        },
+        {
+          "command": "loreMaster.excludeFromSync",
+          "when": "view == loreMaster.sync && viewItem =~ /^(loreMasterPage|loreMasterFolder)/",
+          "group": "2_selection@1"
+        },
+        {
+          "command": "loreMaster.includeInSync",
+          "when": "view == loreMaster.sync && viewItem == loreMasterLeftOutFile",
+          "group": "2_selection@1"
+        }
+      ],
+      "commandPalette": [
+        {
+          "command": "loreMaster.markdown.insertToc",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.updateToc",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.addSectionNumbers",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.removeSectionNumbers",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.listEnter",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.markdown.listIndent",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.markdown.listOutdent",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.markdown.tableNextCell",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.markdown.tablePreviousCell",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.markdown.toggleBold",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.toggleItalic",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.toggleStrikethrough",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.toggleInlineCode",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.toggleCodeBlock",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.toggleQuote",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.toggleTask",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.increaseHeading",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.decreaseHeading",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.formatTable",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.tableInsertRowAbove",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.tableInsertRowBelow",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.tableDeleteRow",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.tableInsertColumnLeft",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.tableInsertColumnRight",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.markdown.tableDeleteColumn",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.exportMarkdown",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.copyMarkdownAs",
+          "when": "editorLangId == markdown"
+        },
+        {
+          "command": "loreMaster.removeStorage",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.syncPage",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.runGenerator",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.editGenerator",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.removeGenerator",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.refreshGenerators",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.notesByFile",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.notesByTag",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.showPageTitles",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.showFileNames",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.viewTree",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.viewFlat",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.viewRepository",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.showIgnored",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.hideIgnored",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.refreshStorage",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.syncStorage",
+          "when": "false"
+        },
+        {
+          "command": "loreMaster.generateAndSyncStorage",
+          "when": "false"
+        }
+      ]
+    },
+    "viewsWelcome": [
+      {
+        "view": "loreMaster.generators",
+        "contents": "No generators yet. A generator writes Markdown pages from your test reports, Go packages or OpenAPI descriptions, and they sync like any other page.\n[Add generator](command:loreMaster.addGenerator)"
+      },
+      {
+        "view": "loreMaster.sync",
+        "contents": "No sync storage yet. A storage is where your Markdown goes: Confluence, GitHub Pages or the wiki.\n[Add sync storage](command:loreMaster.addStorage)"
+      }
+    ],
+    "configuration": {
+      "title": "LoreMaster",
+      "properties": {
+        "loreMaster.markdown.toc.minLevel": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 6,
+          "markdownDescription": "The shallowest heading level a table of contents lists (and section numbers start from). The default of 2 leaves out the title."
+        },
+        "loreMaster.markdown.toc.maxLevel": {
+          "type": "number",
+          "default": 4,
+          "minimum": 1,
+          "maximum": 6,
+          "markdownDescription": "The deepest heading level a table of contents lists."
+        },
+        "loreMaster.markdown.toc.ordered": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Number the items of a table of contents (`1.`) instead of using bullets."
+        },
+        "loreMaster.markdown.toc.updateOnSave": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Bring the table of contents of a Markdown file up to date when it is saved. Only a file that has one, between `<!-- toc -->` and `<!-- /toc -->`, is touched."
+        },
+        "loreMaster.markdown.shortcuts": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Formatting shortcuts in Markdown files: bold `Ctrl+B`, italic `Ctrl+I`, strikethrough `Alt+S`, inline code `Alt+C`, code block `Alt+Shift+C`, quote `Alt+Q`, task `Alt+T`, heading level `Ctrl+Shift+]` and `Ctrl+Shift+[`. Every one is also a command and can be rebound."
+        },
+        "loreMaster.markdown.listEditing": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "In a Markdown list, `Enter` starts the next item (and ends the list on an empty one), and `Tab` and `Shift+Tab` nest and un-nest items and number the lists again."
+        },
+        "loreMaster.markdown.tableEditing": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "In a Markdown table, `Tab` and `Shift+Tab` move between cells, lining the table up as they go, and `Tab` in the last cell adds a row."
+        },
+        "loreMaster.markdown.formatTablesOnSave": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Line up the pipes of every table in a Markdown file when it is saved."
+        },
+        "loreMaster.notes.tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "TODO",
+            "FIXME",
+            "BUG",
+            "HACK",
+            "XXX",
+            "NOTE",
+            "WARN"
+          ],
+          "markdownDescription": "The tags the **Notes** view looks for at the start of a comment, such as `// TODO: later`, `# FIXME(alice): broken` or `<!-- NOTE: why -->`. Upper case; the order is the order of the groups. After the tag, brackets may hold an owner, an issue and a date: `TODO(alice, #12, 2026-12-01)`."
+        },
+        "loreMaster.notes.groupBy": {
+          "type": "string",
+          "enum": [
+            "tag",
+            "file"
+          ],
+          "default": "tag",
+          "enumDescriptions": [
+            "One group per tag.",
+            "One group per file."
+          ],
+          "markdownDescription": "How the **Notes** view groups the notes. Change it with the button in the view title."
+        },
+        "loreMaster.diagrams.diagnostics": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show the errors of Mermaid and D2 diagrams in the Problems panel, on the line of the diagram the language names. D2 is checked as you type; Mermaid when the file is opened or saved, and only on a machine that has Chrome, Edge or Chromium."
+        },
+        "loreMaster.preview.actionBar": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show LoreMaster's action bar at the top of the Markdown preview: the sync status, an Export button and switches for LoreMaster's additions to the preview."
+        },
+        "loreMaster.export.formats": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "enum": [
+              "html",
+              "pdf",
+              "png",
+              "docx",
+              "odt",
+              "txt",
+              "jira-wiki",
+              "jira-adf",
+              "mediawiki",
+              "asciidoc",
+              "rst",
+              "slack",
+              "org",
+              "latex",
+              "outline",
+              "man",
+              "rtf",
+              "mdx"
+            ]
+          },
+          "default": [
+            "html"
+          ],
+          "markdownDescription": "The formats ticked by default when you export a Markdown file with **LoreMaster: Export Markdown...**."
+        },
+        "loreMaster.export.pageSize": {
+          "type": "string",
+          "enum": [
+            "A4",
+            "A3",
+            "A5",
+            "Letter",
+            "Legal"
+          ],
+          "default": "A4",
+          "markdownDescription": "The paper a PDF export is printed on."
+        },
+        "loreMaster.export.pngWidth": {
+          "type": "number",
+          "default": 1000,
+          "minimum": 320,
+          "maximum": 4000,
+          "markdownDescription": "The width in pixels of a PNG export. The image is as tall as the page."
+        },
+        "loreMaster.export.docxTemplate": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "A Word file used as the company template for DOCX exports: the document takes its styles, numbering, headers, footers and page setup, and the template's own text is not used. Relative to the workspace folder, or absolute."
+        },
+        "loreMaster.export.odtTemplate": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "An OpenDocument file used as the company template for ODT exports: the document takes its page, headers, footers and styles, and the template's own text is not used. Relative to the workspace folder, or absolute."
+        },
+        "loreMaster.export.browserPath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "The Chrome, Edge or Chromium that prints PDF and PNG exports. Leave blank to use the one installed in the usual place. The `LORE_MASTER_BROWSER` environment variable does the same."
+        },
+        "loreMaster.export.folder": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Where exported files go. Leave blank to write each next to its Markdown file. A folder (relative to the workspace, or absolute) receives the exports with the document's own folders mirrored below it, so `docs/guide.md` exported to `dist` becomes `dist/docs/guide.html`."
+        },
+        "loreMaster.engine.path": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Absolute path to a locally built `lore-master-engine` binary, for development. Leave blank to use the engine bundled with the extension."
+        },
+        "loreMaster.pages.label": {
+          "type": "string",
+          "enum": [
+            "title",
+            "fileName"
+          ],
+          "default": "title",
+          "enumDescriptions": [
+            "Name each page by its content title (its first heading).",
+            "Name each page by its file name."
+          ],
+          "markdownDescription": "How the **Pages** view names each page. The other name is shown beside it. Switch with the button in the view title."
+        },
+        "loreMaster.pages.view": {
+          "type": "string",
+          "enum": [
+            "storage",
+            "flat",
+            "repo"
+          ],
+          "default": "storage",
+          "enumDescriptions": [
+            "The pages as the storage will nest them.",
+            "Every page in one list.",
+            "The files where they sit in the repository, folders included."
+          ],
+          "markdownDescription": "How the **Pages** view arranges files. Change it with the button in the view title."
+        },
+        "loreMaster.pages.excluded": {
+          "type": "string",
+          "enum": [
+            "faded",
+            "hidden"
+          ],
+          "default": "faded",
+          "enumDescriptions": [
+            "Show the files a storage leaves out, faded, with the reason.",
+            "Hide them."
+          ],
+          "markdownDescription": "What the **Pages** view does with the files a storage leaves out. Switch with the eye button in the view title."
+        },
+        "loreMaster.pages.updateOnMove": {
+          "type": "string",
+          "enum": [
+            "prompt",
+            "always",
+            "never"
+          ],
+          "default": "prompt",
+          "enumDescriptions": [
+            "Ask each time.",
+            "Update without asking.",
+            "Never update."
+          ],
+          "markdownDescription": "When you move or rename a Markdown file, keep the nesting intact: rename the dotted files that nest under it (`readme.api.md` and `readme.api.config.md`) and rewrite the `parent:` lines that name it. Links are updated by VS Code's own `markdown.updateLinksOnFileMove.enabled`."
+        },
+        "loreMaster.generateBeforeSync": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Run the generators (test results, API documentation) before every **Sync**, so the pages they write are as fresh as the code. **Generate and sync documentation** always does."
+        },
+        "loreMaster.runPrepareSteps": {
+          "type": "string",
+          "enum": [
+            "ask",
+            "always",
+            "never"
+          ],
+          "default": "ask",
+          "markdownDescription": "Whether a generator's `prepare` command (the build or test run that produces what it reads) runs when you generate. `ask` shows the exact commands first; nothing runs in an untrusted workspace. CI uses `lore-master-engine generate --prepare` instead."
+        },
+        "loreMaster.watchDebounceSeconds": {
+          "type": "number",
+          "default": 2,
+          "minimum": 1,
+          "maximum": 300,
+          "markdownDescription": "In **watch mode**, how many seconds nothing may change before the changes are synced, so a burst of saves is one sync."
+        },
+        "loreMaster.confluence.baseUrl": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "The Confluence address every output uses unless it sets its own `baseUrl`, for example `https://example.atlassian.net/wiki`. Set it once in **User** settings; a workspace or folder overrides it. The token is never a setting: it is asked for and kept in the editor's secret store."
+        },
+        "loreMaster.outputs": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "platform"
+            ],
+            "properties": {
+              "name": {
+                "type": "string",
+                "maxLength": 60,
+                "markdownDescription": "What this output is called in the tree, the sync and the settings form, so two Confluences (technical documentation, user manuals) are told apart. Unique among the outputs. Empty shows a name made from the platform and where it goes."
+              },
+              "platform": {
+                "type": "string",
+                "enum": [
+                  "confluence",
+                  "github-pages",
+                  "github-wiki"
+                ],
+                "enumDescriptions": [
+                  "Atlassian Confluence: Cloud, Data Center or Server.",
+                  "A static site published to a branch of a GitHub repository.",
+                  "The repository's GitHub wiki."
+                ],
+                "markdownDescription": "Where the lore goes."
+              },
+              "baseUrl": {
+                "type": "string",
+                "markdownDescription": "The Confluence address, for example `https://example.atlassian.net/wiki`. Leave empty to use `loreMaster.confluence.baseUrl`. Must be `https`."
+              },
+              "space": {
+                "type": "string",
+                "markdownDescription": "The Confluence space key the pages go in."
+              },
+              "parentPageId": {
+                "type": "string",
+                "markdownDescription": "The id of the Confluence page the tree hangs under."
+              },
+              "titlePrefix": {
+                "type": "string",
+                "markdownDescription": "Pages are titled `<prefix>: <first heading>`. Asked once at the first sync."
+              },
+              "direction": {
+                "type": "string",
+                "enum": [
+                  "to-platform",
+                  "two-way"
+                ],
+                "enumDescriptions": [
+                  "Files are the source; the platform is overwritten.",
+                  "Edits made on the platform are pulled back into the files."
+                ],
+                "markdownDescription": "Which way changes flow. Empty uses `loreMaster.defaults.direction`."
+              },
+              "content": {
+                "type": "array",
+                "markdownDescription": "The kinds of lore this output syncs, each with the folders it reads. Leave out for the whole workspace as Markdown.",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "markdown"
+                      ],
+                      "default": "markdown",
+                      "markdownDescription": "The kind of lore. Only `markdown` is built."
+                    },
+                    "roots": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "default": [
+                        "."
+                      ],
+                      "markdownDescription": "Folders, relative to the workspace, this content is read from. `.` is the whole workspace."
+                    },
+                    "excludes": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      },
+                      "markdownDescription": "Gitignore-style patterns this content leaves out, on top of `loreMaster.ignore`."
+                    },
+                    "template": {
+                      "type": "string",
+                      "enum": [
+                        "default"
+                      ],
+                      "default": "default",
+                      "markdownDescription": "How the pages are laid out. Only `default` is built (#97)."
+                    }
+                  }
+                }
+              },
+              "mermaidMode": {
+                "type": "string",
+                "enum": [
+                  "image",
+                  "code",
+                  "html-macro"
+                ],
+                "enumDescriptions": [
+                  "A code macro plus an SVG attachment rendered by the editor.",
+                  "A code macro only.",
+                  "The SVG inline in an HTML macro (nothing is attached), above a collapsed code macro. For sites that do not draw SVG attachments; a Confluence administrator must enable the HTML macro."
+                ],
+                "markdownDescription": "How Mermaid diagrams are stored. Empty uses `loreMaster.defaults.mermaidMode`."
+              },
+              "mermaidMaxWidth": {
+                "type": "string",
+                "default": "800px",
+                "examples": [
+                  "800px",
+                  "50%",
+                  "40em",
+                  "min(800px, 100%)"
+                ],
+                "markdownDescription": "The widest an inline Mermaid diagram is shown (`html-macro` mode): any CSS `max-width`, such as `800px`, `50%`, `40em` or `min(800px, 100%)`. A number alone is pixels. It shrinks to fit a narrower page and is never larger than it was drawn."
+              },
+              "titleCollision": {
+                "type": "string",
+                "enum": [
+                  "fail",
+                  "adopt"
+                ],
+                "enumDescriptions": [
+                  "Stop when an unsynced file's title already exists on the platform.",
+                  "Adopt the existing page."
+                ],
+                "markdownDescription": "What to do when an unsynced file's title already exists. Empty uses `loreMaster.defaults.titleCollision`."
+              },
+              "prune": {
+                "type": "boolean",
+                "default": false,
+                "markdownDescription": "Confluence: on a full sync, move the pages LoreMaster made whose Markdown file was deleted to the Confluence trash. Off (the default) only reports them. Pages a person made are never touched."
+              },
+              "linkMode": {
+                "type": "string",
+                "enum": [
+                  "title",
+                  "id"
+                ],
+                "enumDescriptions": [
+                  "Link by page title.",
+                  "Link by page id."
+                ],
+                "markdownDescription": "How links between pages are written. Empty uses `loreMaster.defaults.linkMode`."
+              },
+              "repo": {
+                "type": "string",
+                "markdownDescription": "GitHub Pages or wiki: `owner/name` or a clone URL. Empty means the workspace's own `origin`."
+              },
+              "branch": {
+                "type": "string",
+                "markdownDescription": "GitHub Pages or wiki: the branch published to. Empty means `gh-pages` (Pages) or the wiki's default branch."
+              },
+              "path": {
+                "type": "string",
+                "markdownDescription": "GitHub Pages: the folder inside the branch the site is published to, so another site can share the branch. Empty owns the whole branch."
+              },
+              "include": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "markdownDescription": "Gitignore-style patterns this output reads even though an ignore or exclude list leaves them out. The most specific entry wins; on a tie the include does. See *Choosing what goes where*."
+              },
+              "exclude": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "markdownDescription": "Gitignore-style patterns this output leaves out, on top of `loreMaster.ignore`."
+              },
+              "template": {
+                "type": "string",
+                "markdownDescription": "How this output's pages are laid out. Empty is the default layout. GitHub Pages: `default`, `minimal`, `handbook` or `headless` (Markdown and a `site.json` for your own front end), or a folder holding `template.html`. Wiki: a Markdown file with `{{content}}`. Confluence: a page id or address, or a file, with `{{content}}` where the page goes. Write `./name` for a folder named like a built-in. See *Templates*."
+              }
+            }
+          },
+          "default": [],
+          "scope": "resource",
+          "markdownDescription": "The places the lore goes. Edit in `settings.json`, or use the **LoreMaster** sidebar. A folder's list replaces the user's; it is not merged."
+        },
+        "loreMaster.ignore": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [],
+          "scope": "resource",
+          "markdownDescription": "Gitignore-style patterns every output leaves out of the scan, for example `CLAUDE.md` or `internal/`."
+        },
+        "loreMaster.skipGitignored": {
+          "type": "boolean",
+          "default": true,
+          "scope": "resource",
+          "markdownDescription": "Leave out Markdown that the workspace's `.gitignore` files ignore."
+        },
+        "loreMaster.generators": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "output"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "test-results",
+                  "coverage",
+                  "markdown-docs",
+                  "notes",
+                  "go-docs",
+                  "openapi-docs",
+                  "ts-docs",
+                  "python-docs",
+                  "csharp-docs",
+                  "dart-docs",
+                  "storybook-docs"
+                ],
+                "markdownDescription": "What is turned into Markdown. Leave it out and the format is recognised from the files `input` selects (test reports, coverage, OpenAPI, Markdown, a Storybook); an output no parser reads is reported as a problem."
+              },
+              "input": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "markdownDescription": "Gitignore-style patterns selecting what to read. Empty means the type's own default."
+              },
+              "source": {
+                "type": "string",
+                "markdownDescription": "Where a generator reads from when that is not a set of files: for `storybook-docs`, the URL of a Storybook or the workspace-relative folder of its build (e.g. `storybook-static`). `input` then filters the stories by title (`Components/`, `!Internal/`)."
+              },
+              "output": {
+                "type": "string",
+                "markdownDescription": "The workspace-relative folder the pages are written to. Include it in an output's content roots for them to sync."
+              },
+              "title": {
+                "type": "string",
+                "markdownDescription": "Heads the generated index page. Empty means the type's own default."
+              },
+              "prepare": {
+                "type": "string",
+                "markdownDescription": "A shell command that produces what this generator reads (a build, a test run), run in the workspace folder. It runs only when you ask: the **Run generators** command (see `loreMaster.runPrepareSteps`), or `lore-master-engine generate --prepare` on CI. Leave empty when the files already exist."
+              },
+              "executeOnly": {
+                "type": "boolean",
+                "default": false,
+                "markdownDescription": "Only run `prepare`: the command writes the Markdown into `output` itself, so LoreMaster reads, converts and copies nothing. Needs `prepare`; `type` and `input` are not used. The command still runs only when prepare commands are allowed."
+              }
+            }
+          },
+          "default": [],
+          "scope": "resource",
+          "markdownDescription": "Generators write Markdown into the workspace from other project artifacts (test reports, source documentation) so it syncs like any other page."
+        },
+        "loreMaster.defaults.direction": {
+          "type": "string",
+          "enum": [
+            "",
+            "to-platform",
+            "two-way"
+          ],
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "The direction of an output that does not set `direction`. Empty means `to-platform`."
+        },
+        "loreMaster.defaults.mermaidMode": {
+          "type": "string",
+          "enum": [
+            "",
+            "image",
+            "code",
+            "html-macro"
+          ],
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "How Mermaid diagrams are stored in an output that does not set `mermaidMode`. Empty means `image`."
+        },
+        "loreMaster.defaults.linkMode": {
+          "type": "string",
+          "enum": [
+            "",
+            "title",
+            "id"
+          ],
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "How links are written in an output that does not set `linkMode`. Empty means `title`."
+        },
+        "loreMaster.defaults.titleCollision": {
+          "type": "string",
+          "enum": [
+            "",
+            "fail",
+            "adopt"
+          ],
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "What an output that does not set `titleCollision` does when a title already exists. Empty means `fail`."
+        },
+        "loreMaster.credentials.useKeychain": {
+          "type": "boolean",
+          "default": false,
+          "scope": "application",
+          "markdownDescription": "Remember connections in the operating system's keychain (Windows Credential Manager, macOS Keychain, the Linux Secret Service), so every VS Code profile and `lore-master-engine` on the command line share them and a token is entered once. Off by default: connections stay in this editor profile's secret storage. Turning it on also remembers the connections you already have; removing a connection forgets it there too."
+        },
+        "loreMaster.defaults.titlePrefix": {
+          "type": "string",
+          "default": "",
+          "scope": "resource",
+          "markdownDescription": "The title prefix of an output that does not set `titlePrefix`: its pages are titled `<prefix>: <first heading>`. Empty means the first sync asks for one (the selected parent page's title by default)."
+        }
+      }
+    },
+    "markdown.markdownItPlugins": true,
+    "markdown.previewScripts": [
+      "./dist/assets/preview/diagram-preview.js",
+      "./dist/assets/preview/diagram-viewer.js",
+      "./dist/assets/preview/action-bar.js"
+    ],
+    "markdown.previewStyles": [
+      "./dist/assets/preview/diagram-preview.css",
+      "./dist/assets/preview/callout-preview.css",
+      "./dist/assets/preview/diagram-viewer.css",
+      "./dist/assets/preview/action-bar-preview.css",
+      "./dist/assets/preview/task-list-preview.css"
+    ]
+  },
+  "nx": {
+    "targets": {
+      "build": {
+        "executor": "@nx/esbuild:esbuild",
+        "outputs": [
+          "{options.outputPath}"
+        ],
+        "defaultConfiguration": "production",
+        "options": {
+          "platform": "node",
+          "outputPath": "apps/loregic-vscode/dist",
+          "format": [
+            "cjs"
+          ],
+          "bundle": true,
+          "main": "apps/loregic-vscode/src/main.ts",
+          "tsConfig": "apps/loregic-vscode/tsconfig.app.json",
+          "assets": [
+            {
+              "input": "apps/loregic-vscode/src/assets",
+              "glob": "**/*",
+              "output": "assets"
+            }
+          ],
+          "esbuildOptions": {
+            "sourcemap": true,
+            "outExtension": {
+              ".js": ".js"
+            }
+          },
+          "thirdParty": true,
+          "external": [
+            "vscode"
+          ],
+          "generatePackageJson": false
+        },
+        "configurations": {
+          "development": {},
+          "production": {
+            "esbuildOptions": {
+              "sourcemap": false,
+              "outExtension": {
+                ".js": ".js"
+              }
+            }
+          }
+        },
+        "dependsOn": [
+          "build-webview"
+        ]
+      },
+      "test": {
+        "options": {
+          "passWithNoTests": true
+        }
+      },
+      "test-integration": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "options": {
+          "command": "node apps/loregic-vscode/integration/run.js"
+        }
+      },
+      "package": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "build"
+        ],
+        "outputs": [
+          "{workspaceRoot}/dist/drop/lore-master-vscode-win32-x64.vsix",
+          "{workspaceRoot}/dist/drop/lore-master-vscode-win32-arm64.vsix",
+          "{workspaceRoot}/dist/drop/lore-master-vscode-linux-x64.vsix",
+          "{workspaceRoot}/dist/drop/lore-master-vscode-linux-arm64.vsix",
+          "{workspaceRoot}/dist/drop/lore-master-vscode-alpine-x64.vsix",
+          "{workspaceRoot}/dist/drop/lore-master-vscode-alpine-arm64.vsix",
+          "{workspaceRoot}/dist/drop/lore-master-vscode-darwin-x64.vsix",
+          "{workspaceRoot}/dist/drop/lore-master-vscode-darwin-arm64.vsix"
+        ],
+        "options": {
+          "command": "node tools/vscode-extension.cjs package apps/loregic-vscode --sidecar lore-master-engine"
+        }
+      },
+      "nx-release-publish": {
+        "executor": "nx:run-commands",
+        "dependsOn": [
+          "package"
+        ],
+        "options": {
+          "command": "node tools/vscode-extension.cjs publish apps/loregic-vscode --sidecar lore-master-engine"
+        }
+      },
+      "build-webview": {
+        "executor": "nx:run-commands",
+        "outputs": [
+          "{projectRoot}/src/assets/webview/mermaid.min.js"
+        ],
+        "options": {
+          "cwd": "apps/loregic-vscode",
+          "command": "node -e \"require('fs').mkdirSync('src/assets/webview',{recursive:true});require('fs').copyFileSync(require.resolve('mermaid/dist/mermaid.min.js'),'src/assets/webview/mermaid.min.js')\""
+        }
+      }
+    },
+    "name": "lore-master-vscode",
+    "implicitDependencies": [
+      "lore-master-engine"
+    ],
+    "tags": [
+      "type:vscode-extension"
+    ]
+  },
+  "description": "Docs as code: sync Markdown to Confluence, GitHub Pages or the wiki, and generate pages from test results, coverage, OpenAPI, Storybook and your source. In VS Code and on CI.",
+  "keywords": [
+    "documentation",
+    "docs as code",
+    "markdown",
+    "confluence",
+    "atlassian",
+    "github pages",
+    "github wiki",
+    "mermaid",
+    "d2",
+    "diagrams",
+    "junit",
+    "test report",
+    "code coverage",
+    "lcov",
+    "cobertura",
+    "openapi",
+    "swagger",
+    "storybook",
+    "godoc",
+    "typedoc",
+    "api documentation",
+    "mcp",
+    "ai agent",
+    "sync",
+    "publish",
+    "ci"
+  ],
+  "galleryBanner": {
+    "color": "#1c1740",
+    "theme": "dark"
+  },
+  "homepage": "https://github.com/LoreMaster-App/LoreMaster#readme",
+  "bugs": {
+    "url": "https://github.com/LoreMaster-App/LoreMaster/issues"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/LoreMaster-App/LoreMaster.git"
+  }
+}

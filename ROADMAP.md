@@ -44,7 +44,7 @@ files as attachments), #102 (content nested under task items). Next: E4, the eng
 E5 has started. #58 is the skeleton: `mnci add vscode-extension lore-master-vscode
 --sidecar lore-master-engine --publisher russoedu`, renamed to `lore-master` ("Lore
 Master"), one command (`loreMaster.syncWorkspace`), the slice lint on for
-`apps/lore-master-vscode/src`, and one `.vsix` per Marketplace target with the engine in
+`apps/loregic-vscode/src`, and one `.vsix` per Marketplace target with the engine in
 `bin/`. Getting there took three more mnci fixes (#247, #249; #243 for the first
 release). The publisher is `LoreMaster` (#197, renamed from the #44 `russoedu` proposal
 after the org move). Publishing now goes through
@@ -53,7 +53,7 @@ a federated credential for `main`, and the `AZURE_CLIENT_ID`/`AZURE_TENANT_ID` r
 variables — all in place — let the release run `vsce publish --azure-credential`
 (MoNecromanCi#253, in mnci 4.13.0). The extension ships as a preview (`"preview": true`).
 
-E4 is built except #57: `apps/lore-master-engine` speaks JSON-RPC 2.0 over stdio
+E4 is built except #57: `apps/loregic-engine` speaks JSON-RPC 2.0 over stdio
 (`rpcprotocol`, `rpcserver`, #51) and routes sessions (#52), the catalog (#53),
 plan/execute (#54), the editor-side diagram renderer and progress (#55) and settings,
 merged through PR #116. #56 runs on `@mnci/cli@4.11.0` (mnci #226): `build-all` writes one
@@ -73,8 +73,8 @@ Done in E0 since: #43 (the repository), #157 (moved to the `LoreMaster-App` org,
 | E1 `libs/markdown-workspace` ✅ | #2 | #12 discovery · #13 parsing · #14 link/image inventory · #15 annotation (contract frozen) · #16 nesting 1–2 · #17 nesting 3–4 + tree · #18 duplicate titles | — |
 | E2 `libs/confluence-client` (built; #29/#30 need a tenant) | #3 | #19 connection+auth · #20 http transport · #21 edition+credential checks · #22 spaces · #23 page read · #24 page write · #25 descendants/marker/trash · #26 attachments · #27 storage format base · #28 macros · #29 Cloud fixtures · #30 DC fixtures | tenant for #29/#30 |
 | E3 `libs/documentation-sync` (built; #101/#102 follow-ups) | #4 | #31 ports+adapter · #32 settings · #33 planning · #34 link/image resolution · #35 executor · #36 annotation write-back · #37 orphans/prune · #38 id-link mode · #101 linked local files · #102 nested task content · #107 render hash | #15 |
-| E4 `apps/lore-master-engine` (built; #57 after #58) | #5 | #51 RPC skeleton · #52 sessions · #53 catalog · #54 plan/execute · #55 host bridge · #56 multi-platform build · #57 contract mirror | mnci #226 for #56 |
-| E5 `apps/lore-master-vscode` (#58 skeleton built) | #6 | #58 skeleton · #59 engine process · #60 secrets/workspace/connection · #61 sync target · #62 sync commands · #63 diagram rendering · #64 settings decision · #65 packaging/publish | mnci #225, #229 |
+| E4 `apps/loregic-engine` (built; #57 after #58) | #5 | #51 RPC skeleton · #52 sessions · #53 catalog · #54 plan/execute · #55 host bridge · #56 multi-platform build · #57 contract mirror | mnci #226 for #56 |
+| E5 `apps/loregic-vscode` (#58 skeleton built) | #6 | #58 skeleton · #59 engine process · #60 secrets/workspace/connection · #61 sync target · #62 sync commands · #63 diagram rendering · #64 settings decision · #65 packaging/publish | mnci #225, #229 |
 | E6 Mermaid modes | #7 | #39 `image` (spike first) · #40 `html-macro` + `marketplace-macro` | #28 |
 | ~~E7 OAuth~~ removed (#208) | #8 | Shipped on DC in v0.0.11 (#42 PKCE, interactive sign-in, refresh/re-auth) then **removed entirely in #208**: OAuth 2.0 is a global Confluence config many sites don't enable, so DC/Server use a PAT (or basic) instead. #41 stands: Cloud is API-token only. Kept: the `vscode.authentication` Accounts-menu provider | — |
 | E8 End-to-end sync test ✅ | #9 | #139 fake-Confluence integration test (replaced the live CI dogfood #67) · #66 tenant for fixtures | E4 |
@@ -117,7 +117,7 @@ Done in E0 since: #43 (the repository), #157 (moved to the `LoreMaster-App` org,
 | #243 | First GitHub Release in a tagless repo died in the changelog step (released 4.12.0) | the first extension release |
 | #244 | `@vscode/test-cli` integration tests for the extension kind | E5 integration suites |
 | #245 | C# publish target ignores `--dryRun` (would push to NuGet) | — (found here) |
-| #247 | Extension `name` could not differ from the project name (released 4.12.1) | #58 (`lore-master` in `apps/lore-master-vscode`) |
+| #247 | Extension `name` could not differ from the project name (released 4.12.1) | #58 (`lore-master` in `apps/loregic-vscode`) |
 | #249 | Generated `tools/vscode-extension.cjs` failed the workspace lint | #58 |
 
 ## Build order

@@ -1,0 +1,115 @@
+{
+  "name": "lore-master-engine",
+  "$schema": "../../node_modules/nx/schemas/project-schema.json",
+  "projectType": "application",
+  "sourceRoot": "apps/loregic-engine",
+  "tags": [
+    "type:go-app"
+  ],
+  "targets": {
+    "build": {
+      "executor": "@nx-go/nx-go:build",
+      "outputs": [
+        "{workspaceRoot}/dist/apps/loregic-engine"
+      ],
+      "options": {
+        "outputPath": "../../dist/apps/loregic-engine/lore-master-engine"
+      }
+    },
+    "test": {
+      "executor": "@nx-go/nx-go:test"
+    },
+    "lint": {
+      "executor": "@nx-go/nx-go:lint",
+      "parallelism": false,
+      "options": {
+        "linter": "golangci-lint",
+        "args": [
+          "run"
+        ]
+      },
+      "dependsOn": [
+        "slice-check"
+      ]
+    },
+    "package": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "build"
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/drop/go-app-lore-master-engine.zip"
+      ],
+      "options": {
+        "command": "node -e \"const fs=require('node:fs');fs.mkdirSync('dist/drop',{recursive:true});const A=require('adm-zip');const z=new A();z.addLocalFolder('dist/apps/loregic-engine');z.writeZip('dist/drop/go-app-lore-master-engine.zip')\""
+      }
+    },
+    "start": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "command": "go run .",
+        "cwd": "apps/loregic-engine"
+      }
+    },
+    "build-all": {
+      "executor": "nx:run-commands",
+      "inputs": [
+        "default",
+        "^default",
+        "{workspaceRoot}/go.mod",
+        "{workspaceRoot}/go.sum",
+        {
+          "env": "VERSION"
+        }
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/platforms/lore-master-engine"
+      ],
+      "options": {
+        "command": "node -e \"const{spawnSync}=require('node:child_process');const v=process.env.VERSION||'dev';for(const p of ['windows/amd64','windows/arm64','linux/amd64','linux/arm64','darwin/amd64','darwin/arm64']){const[os,arch]=p.split('/');const out='../../dist/platforms/lore-master-engine/'+os+'-'+arch+'/lore-master-engine'+(os==='windows'?'.exe':'');const r=spawnSync('go',['build','-trimpath','-ldflags','-s -w -X main.version='+v,'-o',out,'.'],{cwd:'apps/loregic-engine',stdio:'inherit',env:{...process.env,CGO_ENABLED:'0',GOOS:os,GOARCH:arch}});if(r.status!==0)process.exit(r.status??1)}\""
+      }
+    },
+    "package-all": {
+      "executor": "nx:run-commands",
+      "dependsOn": [
+        "build-all"
+      ],
+      "outputs": [
+        "{workspaceRoot}/dist/drop/go-app-lore-master-engine-*.zip"
+      ],
+      "options": {
+        "command": "node -e \"const fs=require('node:fs');const A=require('adm-zip');fs.mkdirSync('dist/drop',{recursive:true});for(const d of fs.readdirSync('dist/platforms/lore-master-engine')){const z=new A();z.addLocalFolder('dist/platforms/lore-master-engine/'+d);z.writeZip('dist/drop/go-app-lore-master-engine-'+d+'.zip')}\""
+      }
+    },
+    "build-dev": {
+      "executor": "nx:run-commands",
+      "outputs": [
+        "{workspaceRoot}/dist/dev/apps/loregic-engine"
+      ],
+      "options": {
+        "command": "go build \"-gcflags=all=-N -l\" -o ../../dist/dev/apps/loregic-engine/lore-master-engine .",
+        "cwd": "apps/loregic-engine"
+      }
+    },
+    "dev": {
+      "executor": "nx:run-commands",
+      "continuous": true,
+      "options": {
+        "command": "go run github.com/air-verse/air@v1.61.7 --build.cmd \"go build ./...\" --build.bin \"go run .\" --build.exclude_dir tmp",
+        "cwd": "apps/loregic-engine"
+      }
+    },
+    "slice-check": {
+      "executor": "nx:run-commands",
+      "cache": true,
+      "inputs": [
+        "{projectRoot}/**/*.go",
+        "{workspaceRoot}/tools/go-slice-check.cjs"
+      ],
+      "options": {
+        "command": "node tools/go-slice-check.cjs apps/loregic-engine"
+      }
+    }
+  }
+}

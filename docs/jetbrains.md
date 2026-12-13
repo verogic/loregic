@@ -76,13 +76,13 @@ VS Code extension are not repeated here.
 ## Build it yourself
 
 ```bash
-cd apps/lore-master-jetbrains
+cd apps/loregic-jetbrains
 ./gradlew test                                              # unit tests, and a headless IDE
 LORE_MASTER_ENGINE=<a built engine> ./gradlew test          # also drives the real engine (sync, pages, export)
 VERSION=0.2.0 npx nx run lore-master-engine:build-all       # the six engines
 ./gradlew buildPlugin                                       # build/distributions/lore-master-jetbrains-<pluginVersion>.zip
 ```
 
-Releasing is a version bump: `pluginVersion` in `apps/lore-master-jetbrains/gradle.properties`. On `main` the
+Releasing is a version bump: `pluginVersion` in `apps/loregic-jetbrains/gradle.properties`. On `main` the
 `JetBrains plugin` workflow tags `lore-master-jetbrains@<version>`, attaches the zip to a GitHub Release, and publishes to the
 JetBrains Marketplace when the `JETBRAINS_MARKETPLACE_TOKEN` secret is set.

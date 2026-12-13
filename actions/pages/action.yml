@@ -68,7 +68,7 @@ runs:
         exe=""
         if [ "$RUNNER_OS" = "Windows" ]; then exe=".exe"; fi
         go build -trimpath -ldflags "-X main.version=${ACTION_REF:-local}" \
-          -o "$RUNNER_TEMP/lore-master-engine$exe" ./apps/lore-master-engine
+          -o "$RUNNER_TEMP/lore-master-engine$exe" ./apps/loregic-engine
         echo "LORE_MASTER_ENGINE=$RUNNER_TEMP/lore-master-engine$exe" >> "$GITHUB_ENV"
 
     - name: Let git push in publish mode

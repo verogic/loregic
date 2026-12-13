@@ -5,7 +5,7 @@ Status: accepted (2026-10-01). Issues: #5 (engine), #6 (VS Code), #10 (Visual St
 ## Decision
 
 All logic that touches Markdown or a documentation platform lives in Go libraries
-(`libs/*`) behind one binary, `lore-master-engine` (`apps/lore-master-engine`). Each editor
+(`libs/*`) behind one binary, `lore-master-engine` (`apps/loregic-engine`). Each editor
 extension spawns that binary and talks JSON-RPC 2.0 over stdin/stdout: the
 language-server pattern. The engine never imports anything editor-specific.
 
@@ -15,7 +15,7 @@ report, errors). The kitchen (engine) is one process in one language that every 
 shares. The kitchen may ask a waiter for something only the dining room has: a browser
 to render a Mermaid diagram.
 
-## RPC surface (source of truth: `apps/lore-master-engine/rpcprotocol`)
+## RPC surface (source of truth: `apps/loregic-engine/rpcprotocol`)
 
 Framing: LSP-style `Content-Length: <bytes>\r\n\r\n` headers, `vscode-jsonrpc`'s default.
 Requests run concurrently, so `$/cancelRequest` and reverse requests are never stuck
