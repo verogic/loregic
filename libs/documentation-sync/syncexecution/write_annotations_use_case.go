@@ -110,7 +110,8 @@ func WriteAnnotations(workspaceRoot string, report SyncReport, target StateTarge
 }
 
 // WriteTargets are the workspace-relative files WriteAnnotations may change for report: each
-// written page, the files whose old annotation is migrated, and the state file.
+// written page, the files whose old annotation is migrated, and the state file (with the
+// LoreMaster one a write removes).
 func WriteTargets(report SyncReport, target StateTarget) []string {
 	var paths []string
 	seen := map[string]bool{}
@@ -135,6 +136,7 @@ func WriteTargets(report SyncReport, target StateTarget) []string {
 		}
 	}
 	add(syncstate.FileName)
+	add(syncstate.LegacyFileName)
 
 	return paths
 }

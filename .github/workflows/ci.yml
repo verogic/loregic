@@ -193,7 +193,7 @@ jobs:
       # Open VSX (VSCodium, Cursor, Windsurf, Gitpod, Theia): the same platform-specific
       # .vsix files the release just packaged. Skips itself when the OVSX_PAT secret is missing, so
       # nothing changes until the token is added. The namespace is created once with
-      # 'npx ovsx create-namespace loregic -p <token>'.
+      # 'npx ovsx create-namespace verogic -p <token>'.
       - name: Publish to Open VSX
         if: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
         env:

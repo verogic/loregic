@@ -102,3 +102,18 @@ func TestWriteSiteKeepsTheGitDirectory(t *testing.T) {
 		t.Error(".git was removed")
 	}
 }
+
+func TestWriteSiteAcceptsASiteLoreMasterBuilt(t *testing.T) {
+	for _, owned := range []string{".lore-master-site", "assets/lore-master.css"} {
+		dir := t.TempDir()
+		put(t, dir, "index.html")
+		put(t, dir, owned)
+
+		if err := WriteSite(dir, siteOf("index.html")); err != nil {
+			t.Fatalf("a site LoreMaster built (%s) must be replaceable: %v", owned, err)
+		}
+		if exists(dir, owned) {
+			t.Errorf("%s was left behind", owned)
+		}
+	}
+}

@@ -70,6 +70,7 @@ export function renderGitHubActions (needs: CiNeeds): string {
       '          git config user.email "noreply@users.noreply.github.com"',
       '          git add -u -- "*.md"',
       '          git add -- loregic.json || true',
+      '          [ -e lore-master.json ] || git rm -q --cached --ignore-unmatch -- lore-master.json',
       '          git diff --cached --quiet || git commit -m "docs: update loregic sync state [skip ci]"',
       '          git push',
     )

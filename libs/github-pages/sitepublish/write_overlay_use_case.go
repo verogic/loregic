@@ -13,6 +13,10 @@ import (
 // It is how the next run knows which files are its own to replace or remove.
 const OverlayMarkerFileName = ".loregic-wiki"
 
+// legacyOverlayMarkerFileName is the marker LoreMaster wrote before the rename (#558). The files
+// it lists are removed like those of OverlayMarkerFileName, and the marker goes with them.
+const legacyOverlayMarkerFileName = ".lore-master-wiki"
+
 // WriteOverlay lays the files over dir without owning the folder: it removes only the files
 // the previous run listed in the marker, writes the new ones and rewrites the marker. Pages
 // somebody else added are never touched, which is what a wiki needs, since its first page is
@@ -26,6 +30,15 @@ func WriteOverlay(dir string, files []siterender.SiteFile) error {
 	if err != nil && !os.IsNotExist(err) {
 		return err
 	}
+	legacyPath := filepath.Join(dir, legacyOverlayMarkerFileName)
+	legacy, err := os.ReadFile(legacyPath)
+	if err != nil && !os.IsNotExist(err) {
+		return err
+	}
+	previous = append(append(previous, '\n'), legacy...)
+	if err := os.Remove(legacyPath); err != nil && !os.IsNotExist(err) {
+		return err
+	}
 	for _, name := range strings.Split(string(previous), "\n") {
 		if safe := safeRelativePath(name); safe != "" {
 			if err := os.Remove(filepath.Join(dir, filepath.FromSlash(safe))); err != nil && !os.IsNotExist(err) {
@@ -37,7 +50,7 @@ func WriteOverlay(dir string, files []siterender.SiteFile) error {
 	written := make([]string, 0, len(files))
 	for _, file := range files {
 		safe := safeRelativePath(file.Path)
-		if safe == "" || safe == OverlayMarkerFileName {
+		if safe == "" || safe == OverlayMarkerFileName || safe == legacyOverlayMarkerFileName {
 			continue
 		}
 		target := filepath.Join(dir, filepath.FromSlash(safe))

@@ -27,6 +27,8 @@ export function commitSyncStateLines (pushCommand: string): string[] {
     'git config user.email "noreply@loregic.invalid"',
     'git add -u -- "*.md"',
     'git add -- loregic.json || true',
+    // The engine removes LoreMaster's state file once loregic.json holds its state (#558).
+    '[ -e lore-master.json ] || git rm -q --cached --ignore-unmatch -- lore-master.json',
     'git diff --cached --quiet || git commit -m "docs: update loregic sync state [skip ci]"',
     pushCommand,
   ]

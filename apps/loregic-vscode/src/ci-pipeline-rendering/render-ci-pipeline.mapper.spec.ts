@@ -31,6 +31,7 @@ describe('every pipeline', () => {
     const without = renderCiPipeline(provider, pagesOnly)
 
     expect(withState).toContain('git add -- loregic.json || true')
+    expect(withState).toContain('[ -e lore-master.json ] || git rm -q --cached --ignore-unmatch -- lore-master.json')
     expect(withState).toContain('[skip ci]')
     expect(without).not.toContain('git commit')
   })

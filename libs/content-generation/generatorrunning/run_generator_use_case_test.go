@@ -283,3 +283,20 @@ func TestRunRemovesAssetsItCopiedEarlierButLeavesStrangersAlone(t *testing.T) {
 		t.Errorf("warnings = %v, want one naming mine.png", result.Warnings)
 	}
 }
+
+func TestRunTakesOverTheAssetsLoreMasterCopied(t *testing.T) {
+	root := t.TempDir()
+	spec := generatedfile.Spec{Type: "markdown-docs", Output: "docs/api"}
+	put(t, root, "docs/api/a.png", "1")
+	put(t, root, "docs/api/.lore-master-assets.json", `{"generator": "markdown-docs", "files": ["a.png"]}`)
+
+	index := generatedfile.File{Path: "README.md", Body: []byte("# Docs\n")}
+	if _, err := Run(context.Background(), root, spec, assetGenerator([]generatedfile.File{index, {Path: "b.png", Body: []byte("2"), Asset: true}})); err != nil {
+		t.Fatal(err)
+	}
+	for name, want := range map[string]bool{"a.png": false, ".lore-master-assets.json": false, "b.png": true, ".loregic-assets.json": true} {
+		if _, err := os.Stat(filepath.Join(root, "docs", "api", name)); (err == nil) != want {
+			t.Errorf("%s exists=%v, want %v", name, err == nil, want)
+		}
+	}
+}
