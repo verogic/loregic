@@ -13,7 +13,7 @@ func TestHeadingsCarryGitHubSlugs(t *testing.T) {
 		level      int
 		text, slug string
 	}{
-		{1, "loregic", "loregic"},
+		{1, "Lore Master", "lore-master"},
 		{2, "Getting started!", "getting-started"},
 		{2, "Getting started", "getting-started-1"},
 		{3, "go test & you", "go-test--you"},
