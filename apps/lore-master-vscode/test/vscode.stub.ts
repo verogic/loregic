@@ -16,6 +16,13 @@ export const commands = {
   },
 }
 
+/** No other extension is installed unless a test replaces getExtension. */
+export const extensions = {
+  getExtension (_id: string): unknown {
+    return undefined
+  },
+}
+
 /** Test helper: a status bar item that remembers what it was given; every item created is kept here. */
 export class FakeStatusBarItem {
   text = ''

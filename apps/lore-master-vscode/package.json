@@ -1,12 +1,12 @@
 {
   "name": "loremaster",
-  "version": "0.0.1",
+  "version": "0.35.38",
   "private": true,
   "dependencies": {
     "vscode-jsonrpc": "^9.0.3",
     "mermaid": "^12.2.0"
   },
-  "displayName": "LoreMaster",
+  "displayName": "LoreMaster (deprecated: now loregic)",
   "publisher": "LoreMaster",
   "preview": true,
   "icon": "lore-master.png",
@@ -1600,7 +1600,7 @@
       "type:vscode-extension"
     ]
   },
-  "description": "Docs as code: sync Markdown to Confluence, GitHub Pages or the wiki, and generate pages from test results, coverage, OpenAPI, Storybook and your source. In VS Code and on CI.",
+  "description": "Deprecated: LoreMaster is now loregic (verogic.loregic). Install loregic for updates; your settings and synced pages carry over.",
   "keywords": [
     "documentation",
     "docs as code",
@@ -1633,13 +1633,13 @@
     "color": "#1c1740",
     "theme": "dark"
   },
-  "homepage": "https://github.com/LoreMaster-App/LoreMaster#readme",
+  "homepage": "https://github.com/verogic/loregic#readme",
   "bugs": {
-    "url": "https://github.com/LoreMaster-App/LoreMaster/issues"
+    "url": "https://github.com/verogic/loregic/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/LoreMaster-App/LoreMaster.git"
+    "url": "https://github.com/verogic/loregic.git"
   }
 }

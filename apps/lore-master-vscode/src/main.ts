@@ -32,6 +32,7 @@ import { ROLLBACK_SYNC_COMMAND, rollbackSyncCommand } from './sync-rollback'
 import { ADD_STORAGE_COMMAND, OPEN_CONFIG_COMMAND, openConfig, REFRESH_STORAGES_COMMAND, REMOVE_STORAGE_COMMAND, removeStorageCommand, type StorageNode } from './sidebar'
 import { SYNC_COMMAND, SYNC_CURRENT_FILE_COMMAND, REWRITE_ALL_COMMAND, REWRITE_CURRENT_FILE_COMMAND, SYNC_TO_COMMAND, rewriteAll, rewriteCurrentFile, syncCurrentFile, syncTo } from './sync-command'
 import { createTargetStore } from './sync-target'
+import { isLoregicInstalled, showLoregicNotice } from './sunset-notice'
 import { TOGGLE_WATCH_COMMAND, WatchMode } from './watch-mode'
 
 /** A multi-root workspace's `.code-workspace` file is a settings layer; the engine reads it
@@ -42,6 +43,13 @@ function workspaceFileEnvironment (workspaceFile: vscode.Uri | undefined): Recor
 
 /** Returns the markdown-it extension VS Code's built-in Markdown preview uses to draw Mermaid and D2. */
 export function activate (context: vscode.ExtensionContext): MarkdownItExtension {
+  // LoreMaster is now loregic. With loregic installed, LoreMaster stays off so the two do not
+  // register the same views, commands and MCP server twice; it only offers its own uninstall.
+  if (isLoregicInstalled()) {
+    showLoregicNotice(context)
+
+    return { extendMarkdownIt: md => md }
+  }
   const engine = createEngineClient({
     binaryPath: resolveEngineBinary({
       platform:       process.platform,
@@ -56,6 +64,7 @@ export function activate (context: vscode.ExtensionContext): MarkdownItExtension
   const targets = createTargetStore()
   const output = vscode.window.createOutputChannel('LoreMaster')
   context.subscriptions.push(output)
+  showLoregicNotice(context, output)
 
   // Opt in: remember connections in the operating system's keychain, shared by every editor
   // profile and by the command line (`lore-master-engine auth`).
