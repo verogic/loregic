@@ -107,3 +107,16 @@ func TestReadRejectsAnAnnotationItCannotTrust(t *testing.T) {
 		})
 	}
 }
+
+func TestReadAcceptsTheBlockLoreMasterWrote(t *testing.T) {
+	document, err := Read([]byte("<!-- lore-master\ntitle: Kept\n-->\n# H\n"))
+	if err != nil {
+		t.Fatal(err)
+	}
+	if document.Annotation == nil || document.Annotation.Title != "Kept" {
+		t.Fatalf("annotation %+v, want the title LoreMaster wrote", document.Annotation)
+	}
+	if got := string(document.Body); got != "# H\n" {
+		t.Fatalf("body %q, want the text after the block", got)
+	}
+}

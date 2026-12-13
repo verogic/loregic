@@ -14,6 +14,7 @@ func TestLocateParent(t *testing.T) {
 		{"no annotation", "# H\nparent: x.md\n", 0, "", false},
 		{"no parent line", "<!-- loregic\ntitle: T\n-->\n", 0, "", false},
 		{"parent only after the block", "<!-- loregic\ntitle: T\n-->\nparent: x.md\n", 0, "", false},
+		{"block written by LoreMaster", "<!-- lore-master\nparent: ./a.md\n-->\n# H\n", 1, "./a.md", true},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {

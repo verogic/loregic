@@ -32,6 +32,7 @@ import { ROLLBACK_SYNC_COMMAND, rollbackSyncCommand } from './sync-rollback'
 import { ADD_STORAGE_COMMAND, OPEN_CONFIG_COMMAND, openConfig, REFRESH_STORAGES_COMMAND, REMOVE_STORAGE_COMMAND, removeStorageCommand, type StorageNode } from './sidebar'
 import { SYNC_COMMAND, SYNC_CURRENT_FILE_COMMAND, REWRITE_ALL_COMMAND, REWRITE_CURRENT_FILE_COMMAND, SYNC_TO_COMMAND, rewriteAll, rewriteCurrentFile, syncCurrentFile, syncTo } from './sync-command'
 import { createTargetStore } from './sync-target'
+import { migrateLegacySettingsOnce } from './settings-migration'
 import { TOGGLE_WATCH_COMMAND, WatchMode } from './watch-mode'
 
 /** A multi-root workspace's `.code-workspace` file is a settings layer; the engine reads it
@@ -56,6 +57,11 @@ export function activate (context: vscode.ExtensionContext): MarkdownItExtension
   const targets = createTargetStore()
   const output = vscode.window.createOutputChannel('loregic')
   context.subscriptions.push(output)
+
+  // LoreMaster is now loregic (#558): copy the settings it left behind, once.
+  void migrateLegacySettingsOnce(context).catch((error: unknown) => {
+    output.appendLine(`The LoreMaster settings could not be copied: ${error instanceof Error ? error.message : String(error)}`)
+  })
 
   // Opt in: remember connections in the operating system's keychain, shared by every editor
   // profile and by the command line (`loregic-engine auth`).

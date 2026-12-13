@@ -308,3 +308,19 @@ func TestAuthorFieldsKeepOnlyWhatTheAuthorSet(t *testing.T) {
 		t.Fatal("HasState or IsEmpty is wrong")
 	}
 }
+
+// A block LoreMaster wrote stays as it is while nothing in it changes (no churn in git), and
+// becomes a loregic block on its next real change.
+func TestRenderReplacesTheBlockLoreMasterWrote(t *testing.T) {
+	old := []byte("<!-- lore-master\ntitle: Kept\n-->\n# H\n")
+	if same, err := Render(old, Annotation{Title: "Kept"}); err != nil || string(same) != string(old) {
+		t.Fatalf("unchanged annotation rewrote the file: %q, %v", same, err)
+	}
+	out, err := Render(old, Annotation{Title: "New"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(out); !strings.HasPrefix(got, OpeningLine+"\n") || strings.Contains(got, LegacyOpeningLine) || !strings.HasSuffix(got, "# H\n") {
+		t.Fatalf("got %q, want one loregic block and the body", got)
+	}
+}

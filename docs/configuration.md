@@ -107,6 +107,22 @@ first activation; upgrade through one of them first if you would rather not do i
 The decision and its trade-offs are in
 [architecture/configuration-in-editor-settings.md](architecture/configuration-in-editor-settings.md).
 
+## Moving from LoreMaster
+
+LoreMaster is now loregic (#558). The VS Code extension has a new ID, `verogic.loregic`; the
+old `LoreMaster.loremaster` is deprecated. What moves on its own and what does not:
+
+| What | After the move |
+|---|---|
+| `loreMaster.*` settings | Copied to `loregic.*` once, in every scope, when loregic first starts; the old keys stay. The command line also reads `loreMaster.*` when the `loregic.*` key is not set. |
+| Pages already on Confluence | Still found: their label (`lore-master`) and source-path property keep the old name. |
+| `<!-- lore-master` annotation blocks | Still read. A block is rewritten as `<!-- loregic` the next time its values change. |
+| Agent files and `AGENTS.md` blocks | Still recognised and replaced by "loregic: Create documentation agent". |
+| `LORE_MASTER_*` variables (CI) | Still read when the `LOREGIC_*` variable is not set. Rename them when convenient. |
+| `lore-master-engine` in pipelines | The binary is now `loregic-engine`. Run "loregic: Add to your CI pipeline" again, or rename it in the pipeline. |
+| Saved tokens | Remembered in the OS keychain: found again. Kept by the old extension only: sign in again, because VS Code does not share secrets between extensions. |
+| JetBrains plugin | The new plugin finds the old settings and tokens. |
+
 ## What can be configured
 
 Every editor builds its settings forms from the engine, not from a list of its own. The engine's

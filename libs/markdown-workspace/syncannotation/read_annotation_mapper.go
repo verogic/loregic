@@ -22,7 +22,7 @@ func Read(content []byte) (Document, error) {
 	document := Document{Body: rest, Layout: layout}
 
 	start := frontMatterEnd(rest)
-	if line, _ := lineAt(rest, start); strings.TrimRight(line, " \t") != OpeningLine {
+	if line, _ := lineAt(rest, start); !isOpeningLine(line) {
 		return document, nil
 	}
 
@@ -182,4 +182,11 @@ func lineEndingBefore(content []byte, offset int) string {
 	}
 
 	return ""
+}
+
+// isOpeningLine reports whether line opens an annotation block, in its current or former spelling.
+func isOpeningLine(line string) bool {
+	trimmed := strings.TrimRight(line, " \t")
+
+	return trimmed == OpeningLine || trimmed == LegacyOpeningLine
 }

@@ -90,3 +90,10 @@ func TestEveryEditorMethodIsRouted(t *testing.T) {
 		t.Errorf("%d methods routed; update this list when the protocol grows", len(methods))
 	}
 }
+
+func TestLegacyEnvironmentAdoptsLoreMasterVariables(t *testing.T) {
+	got := legacyEnvironment([]string{"LORE_MASTER_TOKEN=old", "LORE_MASTER_EMAIL=a@b", "LOREGIC_EMAIL=c@d", "PATH=/bin"})
+	if len(got) != 1 || got["LOREGIC_TOKEN"] != "old" {
+		t.Fatalf("got %v, want only LOREGIC_TOKEN=old", got)
+	}
+}

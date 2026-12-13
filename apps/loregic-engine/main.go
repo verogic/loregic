@@ -42,7 +42,38 @@ import (
 var version = "dev"
 
 func main() {
+	for name, value := range legacyEnvironment(os.Environ()) {
+		_ = os.Setenv(name, value)
+	}
 	os.Exit(run(context.Background(), os.Args[1:], os.Stdin, os.Stdout, os.Stderr))
+}
+
+// legacyVariablePrefix is what the engine's variables started with before the rename from
+// LoreMaster (#558).
+const legacyVariablePrefix = "LORE_MASTER_"
+
+// legacyEnvironment returns the LOREGIC_* variables to set from their LORE_MASTER_* spelling,
+// so pipelines and shells set up before the rename keep working. A LOREGIC_* variable that is
+// already set wins.
+func legacyEnvironment(environ []string) map[string]string {
+	set := map[string]bool{}
+	for _, entry := range environ {
+		name, _, _ := strings.Cut(entry, "=")
+		set[name] = true
+	}
+	adopted := map[string]string{}
+	for _, entry := range environ {
+		name, value, _ := strings.Cut(entry, "=")
+		if !strings.HasPrefix(name, legacyVariablePrefix) {
+			continue
+		}
+		current := "LOREGIC_" + strings.TrimPrefix(name, legacyVariablePrefix)
+		if !set[current] {
+			adopted[current] = value
+		}
+	}
+
+	return adopted
 }
 
 func run(ctx context.Context, args []string, stdin io.Reader, stdout io.Writer, stderr io.Writer) int {

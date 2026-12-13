@@ -22,6 +22,10 @@ screenshots**.
 > Marketplace as a preview (`verogic.loregic`) while the end-to-end sync is hardened. See
 > [`ROADMAP.md`](ROADMAP.md).
 
+> **Coming from LoreMaster?** It is now loregic. Install `verogic.loregic` and uninstall
+> `LoreMaster.loremaster`; your settings and synced pages carry over. See
+> [moving from LoreMaster](docs/configuration.md#moving-from-loremaster).
+
 ---
 
 ## Why loregic

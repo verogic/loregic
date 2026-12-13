@@ -9,8 +9,12 @@ export interface WritePlan {
   content?: string
 }
 
-/** The block the command owns in a shared file, from its begin line to its end line. */
-const BLOCK_PATTERN = /<!-- loregic:agent begin[^>]*-->[\s\S]*?<!-- loregic:agent end -->\n?/
+/** The block the command owns in a shared file, from its begin line to its end line; LoreMaster's
+ *  spelling of the block is still recognised and replaced (#558). */
+const BLOCK_PATTERN = /<!-- (?:loregic|lore-master):agent begin[^>]*-->[\s\S]*?<!-- (?:loregic|lore-master):agent end -->\n?/
+
+/** The marker of a whole file the command owns, as written before the rename from LoreMaster (#558). */
+const LEGACY_FILE_MARKER = '<!-- lore-master:agent managed by'
 
 /**
  * Decides how to write a target without losing anything the user wrote:
@@ -26,7 +30,7 @@ export function planAgentWrite (target: AgentTarget, existing: string | undefine
   }
 
   if (target.kind === 'file') {
-    if (!existing.includes(FILE_MARKER)) {
+    if (!existing.includes(FILE_MARKER) && !existing.includes(LEGACY_FILE_MARKER)) {
       return { action: 'conflict' }
     }
 

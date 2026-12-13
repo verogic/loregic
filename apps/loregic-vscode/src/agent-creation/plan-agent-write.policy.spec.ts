@@ -54,3 +54,15 @@ describe('planAgentWrite for a block in a shared file', () => {
     expect(planAgentWrite(block, olderBlock, priced)).toEqual({ action: 'update', content: priced })
   })
 })
+
+describe('planAgentWrite for what LoreMaster wrote before the rename', () => {
+  it('updates a whole file that carries the LoreMaster marker', () => {
+    const legacy = '---\nname: x\n---\n\n<!-- lore-master:agent managed by "LoreMaster: Create documentation agent"; run it again to refresh it -->\n\nold\n'
+    expect(planAgentWrite(file, legacy, rendered)).toEqual({ action: 'update', content: rendered })
+  })
+
+  it('replaces the LoreMaster block in a shared file, keeping what is around it', () => {
+    const legacy = '# Mine\n\n<!-- lore-master:agent begin (managed by "LoreMaster") -->\nold\n<!-- lore-master:agent end -->\n\nAfter\n'
+    expect(planAgentWrite(block, legacy, mineBlock)).toEqual({ action: 'update', content: `# Mine\n\n${mineBlock}\nAfter\n` })
+  })
+})

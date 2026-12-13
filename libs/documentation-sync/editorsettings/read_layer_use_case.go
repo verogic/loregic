@@ -79,7 +79,7 @@ func ParseOverridesLayer(text string) (Layer, error) {
 func layerFromKeys(path string, all map[string]json.RawMessage) (Layer, error) {
 	layer := Layer{Source: path, Values: map[string]json.RawMessage{}}
 	var unknown []string
-	for key, value := range all {
+	for key, value := range withLegacyKeys(all) {
 		if !strings.HasPrefix(key, keyPrefix) || isExtensionOnly(key) {
 			continue
 		}

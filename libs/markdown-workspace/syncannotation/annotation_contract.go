@@ -26,6 +26,9 @@ import "time"
 const (
 	OpeningLine = "<!-- loregic"
 	ClosingLine = "-->"
+	// LegacyOpeningLine opened the block before the rename from LoreMaster (#558). It is still
+	// read, so files annotated before the rename keep their place; Write always uses OpeningLine.
+	LegacyOpeningLine = "<!-- lore-master"
 )
 
 // Keys of the contract, in the order they are written.
