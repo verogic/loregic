@@ -32,7 +32,7 @@ Command Palette (`Ctrl`/`Cmd`+`Shift`+`P`) → **loregic: Add Connection** — o
 
 ## 4. Sync
 
-Command Palette → **loregic: Sync** (or **Sync Current File** for just the
+Command Palette → **loregic: Sync All Storages** (or **Sync Current File** for just the
 open file).
 
 The **first** sync asks where things go — the space, the parent page everything nests

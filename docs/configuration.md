@@ -2,7 +2,7 @@
 
 loregic is configured in your editor's settings, under `loregic.*`. Open them from
 **Settings**, filtered with `@ext:verogic.loregic`, or from the command
-**loregic: Open settings**. Every option has a description, its allowed values and a
+**loregic: loregic Config**. Every option has a description, its allowed values and a
 default.
 
 Secrets are never settings. The Confluence token is asked for once and kept in the editor's

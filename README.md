@@ -1,7 +1,5 @@
 # loregic
 
-![loregic](./assets/loregic-concept-md.jpg)
-
 **Your project already knows everything your team needs to read. loregic publishes it.**
 
 Write Markdown in your repository. loregic turns it into a clean page tree on **Confluence**
@@ -43,7 +41,7 @@ screenshots**.
 
 1. Install **loregic** from the VS Code Marketplace (`verogic.loregic`). The engine is
    bundled; there is nothing else to install.
-2. Open a folder with Markdown and run **loregic: Sync**. It asks where to publish, shows the
+2. Open a folder with Markdown and run **loregic: Sync All Storages**. It asks where to publish, shows the
    plan, then writes.
 3. Add a generator from the **Generators** view when you want test results, coverage or API
    pages. Then run it, or turn on `loregic.generateBeforeSync`.
@@ -221,7 +219,7 @@ Credentials never touch this repository or your settings files. They live in the
 ## Configuration: the editor's settings
 
 loregic is configured in your editor's settings, under `loregic.*`, with descriptions, allowed
-values and defaults in the Settings UI (**loregic: Open settings**). Settings layer
+values and defaults in the Settings UI (**loregic: loregic Config**). Settings layer
 **folder > workspace > user**, so a Confluence address set once in your user settings serves every
 workspace. The sync reads the folder's `.vscode/settings.json`, for example:
 
