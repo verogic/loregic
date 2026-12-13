@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-const loreMasterAction = "loremaster-app/loremaster/actions/pages"
+const loregicAction = "loregic-app/loregic/actions/pages"
 
 var (
 	valueAfterKey = regexp.MustCompile(`^\s*(?:-\s*)?([A-Za-z_-]+)\s*:\s*['"]?([^'"#]*?)['"]?\s*(?:#.*)?$`)
@@ -30,7 +30,7 @@ func DetectDeployment(workflows map[string]string) Deployment {
 	for _, path := range paths {
 		text := workflows[path]
 		lower := strings.ToLower(text)
-		if strings.Contains(lower, loreMasterAction) {
+		if strings.Contains(lower, loregicAction) {
 			usesAction = true
 		}
 		lines := strings.Split(strings.ReplaceAll(text, "\r\n", "\n"), "\n")
@@ -50,7 +50,7 @@ func DetectDeployment(workflows map[string]string) Deployment {
 		}
 	}
 
-	result := Deployment{Kind: KindNone, UsesLoreMasterAction: usesAction}
+	result := Deployment{Kind: KindNone, UsesLoregicAction: usesAction}
 	switch {
 	case len(actionsFiles) > 0:
 		result.Kind = KindActionsSource

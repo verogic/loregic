@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/connection"
 )
 
 // recorded is one request as "METHOD path?query body".

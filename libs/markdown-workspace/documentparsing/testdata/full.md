@@ -2,7 +2,7 @@
 tags: [guide]
 owner: docs
 ---
-<!-- lore-master
+<!-- loregic
 page-id: 42
 version: 3
 -->

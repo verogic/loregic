@@ -33,12 +33,12 @@ func withHeadBefore(page, markup string) string {
 // shorter than the one the page was opened in. The browser prints the page's markup when asked to dump it,
 // and the tag is read back from there. A page that draws diagrams records it when they are drawn.
 const heightProbe = `<script>
-window.recordHeight=function(){if(document.querySelector('meta[name="lore-master-height"]')){return}var m=document.createElement('meta');m.name='lore-master-height';m.content=String(Math.ceil(document.body.getBoundingClientRect().bottom));document.head.appendChild(m)}
+window.recordHeight=function(){if(document.querySelector('meta[name="loregic-height"]')){return}var m=document.createElement('meta');m.name='loregic-height';m.content=String(Math.ceil(document.body.getBoundingClientRect().bottom));document.head.appendChild(m)}
 function loaded(){if(!window.lmWaitForDiagrams){window.recordHeight()}}
 if(document.readyState==='complete'){loaded()}else{window.addEventListener('load',loaded)}
 </script>`
 
-var recordedHeight = regexp.MustCompile(`name="lore-master-height"\s+content="(\d+)"|content="(\d+)"\s+name="lore-master-height"`)
+var recordedHeight = regexp.MustCompile(`name="loregic-height"\s+content="(\d+)"|content="(\d+)"\s+name="loregic-height"`)
 
 // pageHeight reads the height the probe recorded from a dump of the page.
 func pageHeight(dump string) (int, bool) {

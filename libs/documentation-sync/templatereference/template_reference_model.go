@@ -4,7 +4,7 @@ package templatereference
 type Kind string
 
 const (
-	// Builtin is a template shipped with LoreMaster, by name.
+	// Builtin is a template shipped with loregic, by name.
 	Builtin Kind = "builtin"
 	// Page is a Confluence page used as the template.
 	Page Kind = "page"

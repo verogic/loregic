@@ -3,8 +3,8 @@ package syncjournal
 import (
 	"time"
 
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // ChangeKind says what a sync did to a page.

@@ -12,7 +12,7 @@ import (
 
 func TestRenderWithBodyReplacesTheBodyKeepsLayoutAndAnnotationKeys(t *testing.T) {
 	// BOM, CRLF, a title override and an unknown key — all must survive a pull.
-	content := []byte("\xef\xbb\xbf<!-- lore-master\r\npage-id: 7\r\nversion: 3\r\ntitle: Custom\r\nweird: keep\r\n-->\r\n# Old\r\n\r\nold body\r\n")
+	content := []byte("\xef\xbb\xbf<!-- loregic\r\npage-id: 7\r\nversion: 3\r\ntitle: Custom\r\nweird: keep\r\n-->\r\n# Old\r\n\r\nold body\r\n")
 	document, err := Read(content)
 	if err != nil {
 		t.Fatal(err)
@@ -48,7 +48,7 @@ func TestRenderWithBodyReplacesTheBodyKeepsLayoutAndAnnotationKeys(t *testing.T)
 }
 
 func TestRenderWithBodyKeepsFrontMatterAboveTheAnnotation(t *testing.T) {
-	content := []byte("---\ntitle: Front\n---\n<!-- lore-master\npage-id: 7\n-->\nold\n")
+	content := []byte("---\ntitle: Front\n---\n<!-- loregic\npage-id: 7\n-->\nold\n")
 	document, err := Read(content)
 	if err != nil {
 		t.Fatal(err)
@@ -57,7 +57,7 @@ func TestRenderWithBodyKeepsFrontMatterAboveTheAnnotation(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	if got := string(out); !strings.HasPrefix(got, "---\ntitle: Front\n---\n<!-- lore-master") || !strings.HasSuffix(got, "-->\nnew body\n") {
+	if got := string(out); !strings.HasPrefix(got, "---\ntitle: Front\n---\n<!-- loregic") || !strings.HasSuffix(got, "-->\nnew body\n") {
 		t.Fatalf("front matter not preserved above a replaced body: %q", got)
 	}
 }
@@ -72,7 +72,7 @@ func fullAnnotation() Annotation {
 	}
 }
 
-const fullBlockLF = "<!-- lore-master\n" +
+const fullBlockLF = "<!-- loregic\n" +
 	"platform: confluence\n" +
 	"base-url: https://acme.atlassian.net/wiki\n" +
 	"space: ENG\n" +
@@ -95,7 +95,7 @@ func TestRenderRoundTrip(t *testing.T) {
 		{"empty file", "", fullBlockLF},
 		{"front matter", "---\ntags: [a]\n---\n# Title\n", "---\ntags: [a]\n---\n" + fullBlockLF + "# Title\n"},
 		{"front matter, nothing after it", "---\na: b\n---", "---\na: b\n---\n" + strings.TrimSuffix(fullBlockLF, "\n")},
-		{"replaces an existing block", "<!-- lore-master\npage-id: 1\nversion: 1\n-->\n# Title\n", fullBlockLF + "# Title\n"},
+		{"replaces an existing block", "<!-- loregic\npage-id: 1\nversion: 1\n-->\n# Title\n", fullBlockLF + "# Title\n"},
 	}
 	for _, tc := range cases {
 		t.Run(tc.name, func(t *testing.T) {
@@ -137,11 +137,11 @@ func TestRenderRoundTrip(t *testing.T) {
 }
 
 func TestRenderLeavesAnEquivalentBlockAlone(t *testing.T) {
-	content := "<!--   lore-master\n" // not the opening line: no annotation at all
+	content := "<!--   loregic\n" // not the opening line: no annotation at all
 	if _, err := Render([]byte(content), Annotation{PageID: "1"}); err != nil {
 		t.Fatal(err)
 	}
-	authored := "<!-- lore-master  \ntitle:   Override \npage-id:123456\n\n-->\n# Title\n"
+	authored := "<!-- loregic  \ntitle:   Override \npage-id:123456\n\n-->\n# Title\n"
 	rendered, err := Render([]byte(authored), Annotation{PageID: "123456", Title: "Override"})
 	if err != nil {
 		t.Fatal(err)
@@ -152,17 +152,17 @@ func TestRenderLeavesAnEquivalentBlockAlone(t *testing.T) {
 }
 
 func TestRenderKeepsUnknownKeys(t *testing.T) {
-	document, err := Read([]byte("<!-- lore-master\nowner: docs-team\npage-id: 1\n-->\n# Title\n"))
+	document, err := Read([]byte("<!-- loregic\nowner: docs-team\npage-id: 1\n-->\n# Title\n"))
 	if err != nil {
 		t.Fatal(err)
 	}
 	annotation := *document.Annotation
 	annotation.Version = 2
-	rendered, err := Render([]byte("<!-- lore-master\nowner: docs-team\npage-id: 1\n-->\n# Title\n"), annotation)
+	rendered, err := Render([]byte("<!-- loregic\nowner: docs-team\npage-id: 1\n-->\n# Title\n"), annotation)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := "<!-- lore-master\npage-id: 1\nversion: 2\nowner: docs-team\n-->\n# Title\n"; string(rendered) != want {
+	if want := "<!-- loregic\npage-id: 1\nversion: 2\nowner: docs-team\n-->\n# Title\n"; string(rendered) != want {
 		t.Fatalf("rendered %q, want %q", rendered, want)
 	}
 }
@@ -198,7 +198,7 @@ func TestWrite(t *testing.T) {
 		t.Fatalf("first write: changed=%v err=%v", changed, err)
 	}
 	content, _ := os.ReadFile(path)
-	if string(content) != "<!-- lore-master\r\npage-id: 1\r\n-->\r\n# Title\r\n" {
+	if string(content) != "<!-- loregic\r\npage-id: 1\r\n-->\r\n# Title\r\n" {
 		t.Fatalf("content %q", content)
 	}
 	if info, _ := os.Stat(path); info.Mode().Perm() != 0o640 {
@@ -222,7 +222,7 @@ func TestWrite(t *testing.T) {
 }
 
 func TestReadKnowsTheGeneratedKeyAndDoesNotWarnAboutIt(t *testing.T) {
-	document, err := Read([]byte("<!-- lore-master\ngenerated:  go-docs \npage-id: 7\n-->\n# Title\n"))
+	document, err := Read([]byte("<!-- loregic\ngenerated:  go-docs \npage-id: 7\n-->\n# Title\n"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -240,7 +240,7 @@ func TestRenderWritesTheGeneratedKeyAfterTheOthersAndKeepsItOnRewrite(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
-	want := "<!-- lore-master\npage-id: 9\nversion: 2\ngenerated: test-results\n-->\n# Title\n"
+	want := "<!-- loregic\npage-id: 9\nversion: 2\ngenerated: test-results\n-->\n# Title\n"
 	if string(rendered) != want {
 		t.Fatalf("rendered %q, want %q", rendered, want)
 	}
@@ -255,13 +255,13 @@ func TestRenderWritesTheGeneratedKeyAfterTheOthersAndKeepsItOnRewrite(t *testing
 	if err != nil {
 		t.Fatal(err)
 	}
-	if want := "<!-- lore-master\npage-id: 9\nversion: 3\ngenerated: test-results\n-->\n# Title\n"; string(again) != want {
+	if want := "<!-- loregic\npage-id: 9\nversion: 3\ngenerated: test-results\n-->\n# Title\n"; string(again) != want {
 		t.Fatalf("rewritten %q, want %q", again, want)
 	}
 }
 
 func TestRenderLeavesABlockWithTheSameGeneratedKeyUntouched(t *testing.T) {
-	content := []byte("<!-- lore-master\ngenerated: test-results\n-->\n# Title\n")
+	content := []byte("<!-- loregic\ngenerated: test-results\n-->\n# Title\n")
 	document, err := Read(content)
 	if err != nil {
 		t.Fatal(err)
@@ -306,5 +306,21 @@ func TestAuthorFieldsKeepOnlyWhatTheAuthorSet(t *testing.T) {
 	}
 	if !HasState(full) || IsEmpty(full) || !IsEmpty(Annotation{}) {
 		t.Fatal("HasState or IsEmpty is wrong")
+	}
+}
+
+// A block LoreMaster wrote stays as it is while nothing in it changes (no churn in git), and
+// becomes a loregic block on its next real change.
+func TestRenderReplacesTheBlockLoreMasterWrote(t *testing.T) {
+	old := []byte("<!-- lore-master\ntitle: Kept\n-->\n# H\n")
+	if same, err := Render(old, Annotation{Title: "Kept"}); err != nil || string(same) != string(old) {
+		t.Fatalf("unchanged annotation rewrote the file: %q, %v", same, err)
+	}
+	out, err := Render(old, Annotation{Title: "New"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := string(out); !strings.HasPrefix(got, OpeningLine+"\n") || strings.Contains(got, LegacyOpeningLine) || !strings.HasSuffix(got, "# H\n") {
+		t.Fatalf("got %q, want one loregic block and the body", got)
 	}
 }

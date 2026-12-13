@@ -3,9 +3,9 @@ package syncplanning
 import (
 	"sync"
 
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 // prefetchWorkers is how many page lookups are in flight at once: enough to hide a slow server's

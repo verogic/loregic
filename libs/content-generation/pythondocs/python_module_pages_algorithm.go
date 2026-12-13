@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 // modulePage is the documentation of one module as pydoc-markdown printed it.

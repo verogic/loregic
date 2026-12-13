@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 // Render writes the document's text. Headings stand on their own line (the first two levels

@@ -3,7 +3,11 @@ package syncstate
 import "slices"
 
 // FileName is the state file, at the workspace root.
-const FileName = "lore-master.json"
+const FileName = "loregic.json"
+
+// LegacyFileName is the state file LoreMaster wrote before the rename (#558). Read takes it
+// when FileName is missing, and the first Write that changes the state removes it.
+const LegacyFileName = "lore-master.json"
 
 // CurrentVersion is the layout this build reads and writes.
 const CurrentVersion = 1

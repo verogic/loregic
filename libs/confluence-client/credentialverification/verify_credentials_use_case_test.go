@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 func verify(t *testing.T, status int, body string) (User, error) {

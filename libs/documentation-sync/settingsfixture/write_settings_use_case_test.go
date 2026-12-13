@@ -20,7 +20,7 @@ func TestAYamlConfigurationIsWrittenAsTheEditorsSettings(t *testing.T) {
 	if err := json.Unmarshal(raw, &settings); err != nil {
 		t.Fatal(err)
 	}
-	if _, kept := settings["loreMaster.version"]; kept || settings["loreMaster.ignore"] == nil || settings["loreMaster.outputs"] == nil {
+	if _, kept := settings["loregic.version"]; kept || settings["loregic.ignore"] == nil || settings["loregic.outputs"] == nil {
 		t.Fatalf("settings: %v", settings)
 	}
 }

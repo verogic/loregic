@@ -1,6 +1,6 @@
-name: LoreMaster docs site
+name: loregic docs site
 description: Build the GitHub Pages site of a repository's Markdown into a folder (to deploy beside another site) or publish it to a branch.
-author: LoreMaster
+author: loregic
 
 branding:
   icon: book-open
@@ -12,30 +12,30 @@ inputs:
     default: build
   out:
     description: "build mode: the folder to write the site into, relative to the working directory. Created, replaced when an earlier build wrote it, refused when it holds other files."
-    default: lore-master-site
+    default: loregic-site
   workspace:
-    description: The folder to document, relative to the working directory. Its .vscode/settings.json (loreMaster.* keys) is read unless the inputs below say it all.
+    description: The folder to document, relative to the working directory. Its .vscode/settings.json (loregic.* keys) is read unless the inputs below say it all.
     default: .
   settings:
-    description: 'Settings that win over the folder''s, as JSON of loreMaster.* keys, e.g. {"loreMaster.ignore": ["internal/"]}. The inputs below are merged on top of it.'
+    description: 'Settings that win over the folder''s, as JSON of loregic.* keys, e.g. {"loregic.ignore": ["internal/"]}. The inputs below are merged on top of it.'
     default: ""
   outputs:
-    description: 'The loreMaster.outputs setting, as a JSON array. With it the action needs no settings file in the repository.'
+    description: 'The loregic.outputs setting, as a JSON array. With it the action needs no settings file in the repository.'
     default: ""
   ignore:
-    description: "The loreMaster.ignore setting: gitignore-style patterns to leave out, one per line."
+    description: "The loregic.ignore setting: gitignore-style patterns to leave out, one per line."
     default: ""
   skip-gitignored:
-    description: "The loreMaster.skipGitignored setting (true or false). Empty keeps the setting's value."
+    description: "The loregic.skipGitignored setting (true or false). Empty keeps the setting's value."
     default: ""
   generators:
-    description: 'The loreMaster.generators setting, as a JSON array.'
+    description: 'The loregic.generators setting, as a JSON array.'
     default: ""
   output:
     description: "Position of the github-pages output in the outputs list. Needed only when the settings have several."
     default: ""
   generate:
-    description: "Run the generators of the loreMaster.generators setting (code documentation, test results) before building. Their own toolchains must be installed by earlier steps."
+    description: "Run the generators of the loregic.generators setting (code documentation, test results) before building. Their own toolchains must be installed by earlier steps."
     default: "false"
   token:
     description: "publish mode: the token git uses to push. The job needs `permissions: contents: write`."
@@ -59,7 +59,7 @@ runs:
         go-version-file: ${{ github.action_path }}/../../go.mod
         cache-dependency-path: ${{ github.action_path }}/../../go.sum
 
-    - name: Build the LoreMaster engine
+    - name: Build the loregic engine
       shell: bash
       working-directory: ${{ github.action_path }}/../..
       env:
@@ -68,8 +68,8 @@ runs:
         exe=""
         if [ "$RUNNER_OS" = "Windows" ]; then exe=".exe"; fi
         go build -trimpath -ldflags "-X main.version=${ACTION_REF:-local}" \
-          -o "$RUNNER_TEMP/lore-master-engine$exe" ./apps/lore-master-engine
-        echo "LORE_MASTER_ENGINE=$RUNNER_TEMP/lore-master-engine$exe" >> "$GITHUB_ENV"
+          -o "$RUNNER_TEMP/loregic-engine$exe" ./apps/loregic-engine
+        echo "LOREGIC_ENGINE=$RUNNER_TEMP/loregic-engine$exe" >> "$GITHUB_ENV"
 
     - name: Let git push in publish mode
       if: inputs.mode == 'publish'
@@ -104,12 +104,12 @@ runs:
         if [ -n "$OUTPUTS$GENERATORS$SKIP_GITIGNORED$IGNORE" ]; then
           # jq ships on GitHub-hosted runners; a self-hosted runner needs it for these inputs.
           command -v jq > /dev/null || { echo "::error::the outputs, generators, skip-gitignored and ignore inputs need jq on the runner"; exit 1; }
-          if [ -n "$OUTPUTS" ];         then overrides=$(jq -c --argjson v "$OUTPUTS" '. + {"loreMaster.outputs": $v}' <<< "$overrides"); fi
-          if [ -n "$GENERATORS" ];      then overrides=$(jq -c --argjson v "$GENERATORS" '. + {"loreMaster.generators": $v}' <<< "$overrides"); fi
-          if [ -n "$SKIP_GITIGNORED" ]; then overrides=$(jq -c --argjson v "$SKIP_GITIGNORED" '. + {"loreMaster.skipGitignored": $v}' <<< "$overrides"); fi
-          if [ -n "$IGNORE" ];          then overrides=$(jq -c --arg v "$IGNORE" '. + {"loreMaster.ignore": ($v | split("\n") | map(select(length > 0)))}' <<< "$overrides"); fi
+          if [ -n "$OUTPUTS" ];         then overrides=$(jq -c --argjson v "$OUTPUTS" '. + {"loregic.outputs": $v}' <<< "$overrides"); fi
+          if [ -n "$GENERATORS" ];      then overrides=$(jq -c --argjson v "$GENERATORS" '. + {"loregic.generators": $v}' <<< "$overrides"); fi
+          if [ -n "$SKIP_GITIGNORED" ]; then overrides=$(jq -c --argjson v "$SKIP_GITIGNORED" '. + {"loregic.skipGitignored": $v}' <<< "$overrides"); fi
+          if [ -n "$IGNORE" ];          then overrides=$(jq -c --arg v "$IGNORE" '. + {"loregic.ignore": ($v | split("\n") | map(select(length > 0)))}' <<< "$overrides"); fi
         fi
-        export LORE_MASTER_SETTINGS="$overrides"
+        export LOREGIC_SETTINGS="$overrides"
 
         case "$MODE" in
           build | publish) ;;
@@ -120,15 +120,15 @@ runs:
         if [ -n "$OUTPUT" ]; then select=(--output "$OUTPUT"); fi
 
         if [ "$GENERATE" = "true" ]; then
-          "$LORE_MASTER_ENGINE" generate --workspace "$WORKSPACE"
+          "$LOREGIC_ENGINE" generate --workspace "$WORKSPACE"
         fi
 
-        report="$RUNNER_TEMP/lore-master-pages.json"
+        report="$RUNNER_TEMP/loregic-pages.json"
         code=0
         if [ "$MODE" = "build" ]; then
-          "$LORE_MASTER_ENGINE" pages build --workspace "$WORKSPACE" --out "$OUT" ${select[@]+"${select[@]}"} --json > "$report" || code=$?
+          "$LOREGIC_ENGINE" pages build --workspace "$WORKSPACE" --out "$OUT" ${select[@]+"${select[@]}"} --json > "$report" || code=$?
         else
-          "$LORE_MASTER_ENGINE" pages publish --workspace "$WORKSPACE" ${select[@]+"${select[@]}"} --json > "$report" || code=$?
+          "$LOREGIC_ENGINE" pages publish --workspace "$WORKSPACE" ${select[@]+"${select[@]}"} --json > "$report" || code=$?
         fi
 
         cat "$report"

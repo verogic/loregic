@@ -6,15 +6,15 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/markdown-export/browserexport"
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/browserexport"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 const diagramDocument = "# D\n\n```mermaid\ngraph TD\n  A[Start] --> B[Done]\n```\n\n- item\n\n  ```mermaid\n  graph TD\n    A[Start] --> B[Done]\n  ```\n\n```mermaid\nnot a diagram\n```\n"
 
 func bundledMermaid(t *testing.T) string {
 	t.Helper()
-	path, err := filepath.Abs(filepath.Join("..", "..", "..", "apps", "lore-master-vscode", "dist", "assets", "webview", "mermaid.min.js"))
+	path, err := filepath.Abs(filepath.Join("..", "..", "..", "apps", "loregic-vscode", "dist", "assets", "webview", "mermaid.min.js"))
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -193,7 +193,7 @@ jobs:
       # Open VSX (VSCodium, Cursor, Windsurf, Gitpod, Theia): the same platform-specific
       # .vsix files the release just packaged. Skips itself when the OVSX_PAT secret is missing, so
       # nothing changes until the token is added. The namespace is created once with
-      # 'npx ovsx create-namespace LoreMaster -p <token>'.
+      # 'npx ovsx create-namespace verogic -p <token>'.
       - name: Publish to Open VSX
         if: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
         env:
@@ -204,7 +204,7 @@ jobs:
           files=(dist/drop/*.vsix)
           if [ ${#files[@]} -eq 0 ]; then echo 'No .vsix to publish.'; exit 0; fi
           for file in "${files[@]}"; do
-            base="$(basename "$file" .vsix)"; target="${base#lore-master-vscode-}"
+            base="$(basename "$file" .vsix)"; target="${base#loregic-vscode-}"
             npx --yes ovsx@1.2.0 publish "$file" --target "$target" --skip-duplicate
           done
       # mnci:slot-end after-release

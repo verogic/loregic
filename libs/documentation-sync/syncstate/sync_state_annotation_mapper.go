@@ -4,7 +4,7 @@ import (
 	"maps"
 	"time"
 
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // PageFrom is the state an annotation carries.

@@ -18,13 +18,13 @@ window.lmWaitForDiagrams = true;
     let count = 0;
     for (const block of document.querySelectorAll('pre > code.language-mermaid')) {
       try {
-        const { svg } = await mermaid.render('lore-master-diagram-' + count, block.textContent);
+        const { svg } = await mermaid.render('loregic-diagram-' + count, block.textContent);
         const holder = document.createElement('div');
         holder.className = 'diagram';
         holder.innerHTML = svg;
         block.parentElement.replaceWith(holder);
       } catch (error) {
-        for (const leftover of [document.getElementById('lore-master-diagram-' + count), document.getElementById('dlore-master-diagram-' + count)]) {
+        for (const leftover of [document.getElementById('loregic-diagram-' + count), document.getElementById('dloregic-diagram-' + count)]) {
           if (leftover) { leftover.remove(); }
         }
       }

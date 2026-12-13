@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 const companyStyles = xmlHeader + `<office:document-styles ` + namespaces + `><office:styles>` +

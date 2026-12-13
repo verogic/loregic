@@ -7,7 +7,7 @@ import (
 )
 
 // SettingsJSON turns a configuration written as YAML (version, outputs, generators, ignore, skipGitignored) into the content of a
-// settings.json: each key becomes the loreMaster.* setting of that name. The version is dropped, as the editor has none.
+// settings.json: each key becomes the loregic.* setting of that name. The version is dropped, as the editor has none.
 // A configuration that lists no outputs gets an empty list, so it still reads as configured.
 func SettingsJSON(configuration string) (string, error) {
 	var tree map[string]any
@@ -17,12 +17,12 @@ func SettingsJSON(configuration string) (string, error) {
 	settings := map[string]any{}
 	for key, value := range tree {
 		if key != "version" {
-			settings["loreMaster."+key] = value
+			settings["loregic."+key] = value
 		}
 	}
 	// A configuration with no outputs is still a configuration (the user has set up only generators, say), as an empty list.
-	if _, has := settings["loreMaster.outputs"]; !has {
-		settings["loreMaster.outputs"] = []any{}
+	if _, has := settings["loregic.outputs"]; !has {
+		settings["loregic.outputs"] = []any{}
 	}
 	content, err := json.MarshalIndent(settings, "", "  ")
 	if err != nil {

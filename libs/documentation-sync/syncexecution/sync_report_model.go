@@ -1,9 +1,9 @@
 package syncexecution
 
 import (
-	"lore-master/libs/documentation-sync/syncplanning"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/syncplanning"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // SyncReport is the outcome of every planned action, in plan order.

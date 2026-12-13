@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 func confluence(prefix string, direction string, mermaid string, roots []string, excludes []string) workspacesettings.Output {

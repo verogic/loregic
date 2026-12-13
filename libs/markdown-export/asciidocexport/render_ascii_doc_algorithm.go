@@ -6,7 +6,7 @@ import (
 	"path"
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 // Render writes the document as AsciiDoc.

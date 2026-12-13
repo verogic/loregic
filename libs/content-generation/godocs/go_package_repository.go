@@ -10,7 +10,7 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/content-generation/inputselection"
+	"loregic/libs/content-generation/inputselection"
 )
 
 // skippedFolders are never searched: dependencies, version control, vendored code, test data,

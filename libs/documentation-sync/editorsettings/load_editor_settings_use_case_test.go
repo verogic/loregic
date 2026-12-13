@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 func writeSettings(t *testing.T, path, content string) {
@@ -24,13 +24,13 @@ func TestFolderOverridesUserAndUserFillsTheGaps(t *testing.T) {
 	user := filepath.Join(t.TempDir(), "settings.json")
 	writeSettings(t, user, `{
   // set once, every workspace inherits it
-  "loreMaster.confluence.baseUrl": "https://user.atlassian.net/wiki",
-  "loreMaster.defaults.mermaidMode": "code",
-  "loreMaster.ignore": ["user-only/"],
+  "loregic.confluence.baseUrl": "https://user.atlassian.net/wiki",
+  "loregic.defaults.mermaidMode": "code",
+  "loregic.ignore": ["user-only/"],
 }`)
 	writeSettings(t, FolderSettingsPath(root), `{
-  "loreMaster.ignore": ["folder-only/"],
-  "loreMaster.outputs": [{ "platform": "confluence", "space": "DOC", "parentPageId": "123", "titlePrefix": "Lore" }]
+  "loregic.ignore": ["folder-only/"],
+  "loregic.outputs": [{ "platform": "confluence", "space": "DOC", "parentPageId": "123", "titlePrefix": "Lore" }]
 }`)
 
 	result, err := LoadEditorSettings(root, user)
@@ -58,8 +58,8 @@ func TestFolderOverridesUserAndUserFillsTheGaps(t *testing.T) {
 func TestAnOutputsBaseURLBeatsTheUserDefault(t *testing.T) {
 	root := t.TempDir()
 	user := filepath.Join(t.TempDir(), "settings.json")
-	writeSettings(t, user, `{"loreMaster.confluence.baseUrl": "https://user.atlassian.net/wiki"}`)
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.outputs": [{"baseUrl": "https://other.example.com/wiki", "space": "X", "parentPageId": "1", "titlePrefix": "P"}]}`)
+	writeSettings(t, user, `{"loregic.confluence.baseUrl": "https://user.atlassian.net/wiki"}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.outputs": [{"baseUrl": "https://other.example.com/wiki", "space": "X", "parentPageId": "1", "titlePrefix": "P"}]}`)
 
 	result, err := LoadEditorSettings(root, user)
 	if err != nil {
@@ -83,7 +83,7 @@ func TestNoOutputsMeansNotConfigured(t *testing.T) {
 
 func TestASecretKeyIsRefusedAndNamed(t *testing.T) {
 	root := t.TempDir()
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.confluence.token": "abc"}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.confluence.token": "abc"}`)
 
 	_, err := LoadEditorSettings(root, "")
 	if err == nil || !strings.Contains(err.Error(), "looks like a secret") {
@@ -93,12 +93,12 @@ func TestASecretKeyIsRefusedAndNamed(t *testing.T) {
 
 func TestAnUnknownKeyAndAMisspeltFieldAreErrorsNamingTheirFile(t *testing.T) {
 	root := t.TempDir()
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.outputz": []}`)
-	if _, err := LoadEditorSettings(root, ""); err == nil || !strings.Contains(err.Error(), "loreMaster.outputz") {
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.outputz": []}`)
+	if _, err := LoadEditorSettings(root, ""); err == nil || !strings.Contains(err.Error(), "loregic.outputz") {
 		t.Fatalf("err = %v", err)
 	}
 
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.outputs": [{"platfrom": "confluence"}]}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.outputs": [{"platfrom": "confluence"}]}`)
 	if _, err := LoadEditorSettings(root, ""); err == nil || !strings.Contains(err.Error(), "platfrom") {
 		t.Fatalf("err = %v", err)
 	}
@@ -106,7 +106,7 @@ func TestAnUnknownKeyAndAMisspeltFieldAreErrorsNamingTheirFile(t *testing.T) {
 
 func TestExtensionOnlySettingsAreIgnored(t *testing.T) {
 	root := t.TempDir()
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.pages.label": "title", "loreMaster.watchDebounceSeconds": 5, "loreMaster.engine.path": ""}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.pages.label": "title", "loregic.watchDebounceSeconds": 5, "loregic.engine.path": ""}`)
 	if _, err := LoadEditorSettings(root, ""); err != nil {
 		t.Fatal(err)
 	}
@@ -135,11 +135,11 @@ const oneOutput = `[{"platform":"confluence","space":"ENG","parentPageId":"1","t
 func TestWorkspaceFileSitsBetweenUserAndFolder(t *testing.T) {
 	root := t.TempDir()
 	user := filepath.Join(t.TempDir(), "settings.json")
-	writeSettings(t, user, `{"loreMaster.ignore": ["user/"], "loreMaster.skipGitignored": false}`)
+	writeSettings(t, user, `{"loregic.ignore": ["user/"], "loregic.skipGitignored": false}`)
 	workspaceFile := filepath.Join(t.TempDir(), "team.code-workspace")
 	writeSettings(t, workspaceFile, `{
   "folders": [{"path": "."}],
-  "settings": {"loreMaster.outputs": `+oneOutput+`, "loreMaster.ignore": ["workspace/"]}
+  "settings": {"loregic.outputs": `+oneOutput+`, "loregic.ignore": ["workspace/"]}
 }`)
 	t.Setenv(WorkspaceFileVariable, workspaceFile)
 
@@ -154,7 +154,7 @@ func TestWorkspaceFileSitsBetweenUserAndFolder(t *testing.T) {
 		t.Errorf("the workspace file must override the user's ignore, got %v", got)
 	}
 
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.ignore": ["folder/"]}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.ignore": ["folder/"]}`)
 	result, err = LoadEditorSettings(root, user)
 	if err != nil {
 		t.Fatal(err)
@@ -166,8 +166,8 @@ func TestWorkspaceFileSitsBetweenUserAndFolder(t *testing.T) {
 
 func TestOverridesAreTheMostSpecificLayer(t *testing.T) {
 	root := t.TempDir()
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.outputs": `+oneOutput+`, "loreMaster.ignore": ["folder/"]}`)
-	t.Setenv(OverridesVariable, `{"loreMaster.ignore": ["ci/"]}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.outputs": `+oneOutput+`, "loregic.ignore": ["folder/"]}`)
+	t.Setenv(OverridesVariable, `{"loregic.ignore": ["ci/"]}`)
 
 	result, err := LoadEditorSettings(root, "")
 	if err != nil {
@@ -184,7 +184,7 @@ func TestOverridesAreTheMostSpecificLayer(t *testing.T) {
 func TestOverridesCanCarryTheWholeConfigurationFromAFile(t *testing.T) {
 	root := t.TempDir()
 	file := filepath.Join(t.TempDir(), "ci.json")
-	writeSettings(t, file, `{"loreMaster.outputs": `+oneOutput+`}`)
+	writeSettings(t, file, `{"loregic.outputs": `+oneOutput+`}`)
 	t.Setenv(OverridesVariable, "@"+file)
 
 	result, err := LoadEditorSettings(root, "")
@@ -198,8 +198,8 @@ func TestOverridesCanCarryTheWholeConfigurationFromAFile(t *testing.T) {
 
 func TestOverridesRefuseASecretAndAnUnknownKey(t *testing.T) {
 	for name, text := range map[string]string{
-		"secret":  `{"loreMaster.confluence.token": "abc"}`,
-		"unknown": `{"loreMaster.outputz": []}`,
+		"secret":  `{"loregic.confluence.token": "abc"}`,
+		"unknown": `{"loregic.outputz": []}`,
 		"broken":  `{`,
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -214,8 +214,8 @@ func TestOverridesRefuseASecretAndAnUnknownKey(t *testing.T) {
 func TestTheTitlePrefixDefaultFillsAnOutputThatSetsNone(t *testing.T) {
 	root := t.TempDir()
 	user := filepath.Join(t.TempDir(), "settings.json")
-	writeSettings(t, user, `{"loreMaster.defaults.titlePrefix": "Docs"}`)
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.outputs": [
+	writeSettings(t, user, `{"loregic.defaults.titlePrefix": "Docs"}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.outputs": [
   {"space": "A", "parentPageId": "1"},
   {"space": "B", "parentPageId": "2", "titlePrefix": "Own"}
 ]}`)
@@ -235,9 +235,9 @@ func TestTheTitlePrefixDefaultFillsAnOutputThatSetsNone(t *testing.T) {
 func TestAnEmptyOutputsListInTheFolderEmptiesWhatAnotherLayerSet(t *testing.T) {
 	root := t.TempDir()
 	workspaceFile := filepath.Join(t.TempDir(), "app.code-workspace")
-	writeSettings(t, workspaceFile, `{"settings": {"loreMaster.outputs": [{"space": "AUT", "parentPageId": "1", "titlePrefix": "QM", "baseUrl": "https://x.atlassian.net/wiki"}]}}`)
+	writeSettings(t, workspaceFile, `{"settings": {"loregic.outputs": [{"space": "AUT", "parentPageId": "1", "titlePrefix": "QM", "baseUrl": "https://x.atlassian.net/wiki"}]}}`)
 	t.Setenv(WorkspaceFileVariable, workspaceFile)
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.outputs": []}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.outputs": []}`)
 
 	result, err := LoadEditorSettings(root, "")
 	if err != nil {
@@ -251,7 +251,7 @@ func TestAnEmptyOutputsListInTheFolderEmptiesWhatAnotherLayerSet(t *testing.T) {
 func TestSavingNoOutputsKeepsTheKeyAndTheRestOfTheFile(t *testing.T) {
 	root := t.TempDir()
 	t.Setenv(UserSettingsOverrideVariable, filepath.Join(t.TempDir(), "none.json"))
-	writeSettings(t, FolderSettingsPath(root), "{\n  // keep\n  \"editor.tabSize\": 2,\n  \"loreMaster.outputs\": [{\"space\": \"AUT\", \"parentPageId\": \"1\", \"titlePrefix\": \"QM\", \"baseUrl\": \"https://x.atlassian.net/wiki\"}]\n}\n")
+	writeSettings(t, FolderSettingsPath(root), "{\n  // keep\n  \"editor.tabSize\": 2,\n  \"loregic.outputs\": [{\"space\": \"AUT\", \"parentPageId\": \"1\", \"titlePrefix\": \"QM\", \"baseUrl\": \"https://x.atlassian.net/wiki\"}]\n}\n")
 
 	if err := SaveFolderSettings(root, workspacesettings.Settings{Version: workspacesettings.CurrentVersion, Outputs: nil}); err != nil {
 		t.Fatal(err)
@@ -262,7 +262,7 @@ func TestSavingNoOutputsKeepsTheKeyAndTheRestOfTheFile(t *testing.T) {
 		t.Fatal(err)
 	}
 	text := string(saved)
-	if !strings.Contains(text, "// keep") || !strings.Contains(text, `"loreMaster.outputs": []`) || strings.Contains(text, "AUT") {
+	if !strings.Contains(text, "// keep") || !strings.Contains(text, `"loregic.outputs": []`) || strings.Contains(text, "AUT") {
 		t.Fatalf("saved:\n%s", text)
 	}
 }

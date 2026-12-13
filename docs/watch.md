@@ -1,7 +1,7 @@
 # Watch mode
 
 Watch mode keeps the storage up to date while you work. It watches the Markdown, the generators'
-inputs (source files, test reports, API descriptions) and your LoreMaster settings. When files change
+inputs (source files, test reports, API descriptions) and your loregic settings. When files change
 and then stay quiet for a moment, it **regenerates only the generators that read what changed**
 and **syncs only the pages that changed or were rewritten**, a scoped sync rather than a full one.
 
@@ -11,9 +11,9 @@ rewrites that package's page and the page alone is synced.
 ## From the command line
 
 ```bash
-lore-master-engine watch --yes            # apply every batch
-lore-master-engine watch                  # only plan each batch and show it
-lore-master-engine watch --debounce 5s --poll 2s --output 0
+loregic-engine watch --yes            # apply every batch
+loregic-engine watch                  # only plan each batch and show it
+loregic-engine watch --debounce 5s --poll 2s --output 0
 ```
 
 | Flag | Meaning |
@@ -29,11 +29,11 @@ until interrupted with Ctrl+C.
 
 ## From the editor
 
-Run **LoreMaster: Toggle watch mode** from the command palette, or the eye button in the
-Generators view. The status bar shows `LoreMaster: watching`, `syncing`, or a warning when a sync
-failed and is being retried; the **LoreMaster** output channel logs what each batch did. Nothing
+Run **loregic: Toggle watch mode** from the command palette, or the eye button in the
+Generators view. The status bar shows `loregic: watching`, `syncing`, or a warning when a sync
+failed and is being retried; the **loregic** output channel logs what each batch did. Nothing
 is asked: plans run as planned, and a page edited on the platform is left alone rather than
-overwritten. The setting `loreMaster.watchDebounceSeconds` (default 2) sets the quiet time.
+overwritten. The setting `loregic.watchDebounceSeconds` (default 2) sets the quiet time.
 
 Watch mode needs a storage already set up, so run **Sync** once first.
 
@@ -45,7 +45,7 @@ Watch mode needs a storage already set up, so run **Sync** once first.
 - **Settings.** Changing `.vscode/settings.json` runs every generator and syncs everything.
 - **Bursts.** Changes are gathered until nothing has changed for the debounce time. Changes made
   while a sync runs wait for the next one; two syncs never overlap.
-- **Our own writes.** The pages a generator writes and the `lore-master.json` a sync updates
+- **Our own writes.** The pages a generator writes and the `loregic.json` a sync updates
   are not taken for your edits, so a sync does not trigger the next one.
 - **Failures.** A sync that fails is tried again with the same files (and any that changed since),
   after a wait that doubles from the debounce time up to a minute. A generator that fails is

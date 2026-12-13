@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // VerifyCredentials asks GET /rest/api/user/current, the same v1 endpoint on every

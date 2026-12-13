@@ -7,9 +7,9 @@ import (
 	"strconv"
 	"strings"
 
-	"lore-master/libs/github-pages/siterender"
-	"lore-master/libs/markdown-workspace/childrenmarker"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/github-pages/siterender"
+	"loregic/libs/markdown-workspace/childrenmarker"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 const (

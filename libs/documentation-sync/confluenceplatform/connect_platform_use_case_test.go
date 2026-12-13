@@ -8,8 +8,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/confluence-client/storageformat"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/confluence-client/storageformat"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // fakeSite is a fake Data Center 8.5.4 site that accepts the PAT "good-token".

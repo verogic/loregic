@@ -5,7 +5,7 @@ import (
 	"bytes"
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 // Options say where the document lives.

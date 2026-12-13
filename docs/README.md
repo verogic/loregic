@@ -1,4 +1,4 @@
-# LoreMaster documentation
+# loregic documentation
 
 Start here, then dive into the architecture decisions.
 
@@ -10,12 +10,12 @@ Start here, then dive into the architecture decisions.
 
 - [Getting started](getting-started.md): install, connect, and run your first sync.
 - [JetBrains IDEs](jetbrains.md): the same engine in IntelliJ IDEA, WebStorm, PyCharm and the rest.
-- [Configuration](configuration.md): every `loreMaster.*` setting and how the layers combine.
+- [Configuration](configuration.md): every `loregic.*` setting and how the layers combine.
 - [Choosing what goes where](choosing-what-goes-where.md): send some pages to Pages, some to
   Confluence and some to the wiki, with exclude and include lists.
 - [The `[children]` tag](children-tag.md): list a page's child pages with Confluence's children
   macro, or as links on a site or wiki.
-- [Sync state](sync-state.md): the one `lore-master.json` that records which page each file became
+- [Sync state](sync-state.md): the one `loregic.json` that records which page each file became
 - [Page templates](templates.md): lay out each output's pages with a built-in or your own
   template: a site shell, a wiki Markdown file or a Confluence page.
 

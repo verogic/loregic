@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 func TestDecideCollision(t *testing.T) {

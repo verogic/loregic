@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/url"
 
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // listPageSize is how many attachments a page of the v1 listing returns; a page rarely has

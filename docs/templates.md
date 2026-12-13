@@ -1,10 +1,10 @@
 # Page templates
 
-A template decides how an output's pages are laid out around the content LoreMaster writes.
+A template decides how an output's pages are laid out around the content loregic writes.
 Every output has one `template` value; empty is the platform's own layout.
 
 ```jsonc
-"loreMaster.outputs": [
+"loregic.outputs": [
   { "platform": "github-pages", "template": "handbook" },
   { "platform": "github-wiki",  "template": "templates/wiki.md" },
   { "platform": "confluence", "space": "ENG", "template": "98765" }
@@ -13,7 +13,7 @@ Every output has one `template` value; empty is the platform's own layout.
 
 You can also set it in the storage form (**Page template**).
 
-A template is a shell with a slot: it holds `{{content}}`, and LoreMaster puts each page's
+A template is a shell with a slot: it holds `{{content}}`, and loregic puts each page's
 content there. `{{content}}` is the only required placeholder.
 
 ## GitHub Pages
@@ -60,7 +60,7 @@ A folder with a `template.html`. Every other file in the folder is published und
 | `{{style}}` | A link to the styles of the rendered Markdown. Leave it out to style the content yourself. |
 | `{{source}}` | The Markdown file the page came from. |
 
-A placeholder LoreMaster does not know is an error, so a typo is found when you build, not in
+A placeholder loregic does not know is an error, so a typo is found when you build, not in
 the browser. A folder whose name is also a built-in's (`./minimal`) is written with the `./`.
 
 ### Building your own front end
@@ -105,7 +105,7 @@ is replaced by the page's title.
 - **Two-way pull keeps working.** The content sits between two invisible anchor macros, and a
   pull reads only what is between them; the template's own text never reaches your Markdown.
   Do not delete the anchors.
-- A template page is not synced; it is only read. Keep it outside the parent page LoreMaster owns.
+- A template page is not synced; it is only read. Keep it outside the parent page loregic owns.
 
 ## Not yet
 

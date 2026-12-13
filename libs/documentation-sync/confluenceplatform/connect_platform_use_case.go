@@ -8,13 +8,13 @@ import (
 	"net/http"
 	"strings"
 
-	"lore-master/libs/confluence-client/authentication"
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/credentialverification"
-	"lore-master/libs/confluence-client/editiondetection"
-	"lore-master/libs/confluence-client/httptransport"
-	"lore-master/libs/confluence-client/storageformat"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/confluence-client/authentication"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/credentialverification"
+	"loregic/libs/confluence-client/editiondetection"
+	"loregic/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/storageformat"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // ConnectOptions is what a person types to connect to a Confluence site.

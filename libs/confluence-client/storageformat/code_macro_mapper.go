@@ -38,7 +38,7 @@ func (r *renderer) codeMacro(info string, code string, collapse bool, diagram st
 		r.out.WriteString(`<ac:parameter ac:name="collapse">true</ac:parameter>`)
 	}
 	if diagram != "" {
-		r.out.WriteString(`<ac:parameter ac:name="lore-master">` + diagram + `</ac:parameter>`)
+		r.out.WriteString(`<ac:parameter ac:name="loregic">` + diagram + `</ac:parameter>`)
 	}
 	r.out.WriteString(`<ac:plain-text-body><![CDATA[` + cdata(code) + `]]></ac:plain-text-body></ac:structured-macro>`)
 }

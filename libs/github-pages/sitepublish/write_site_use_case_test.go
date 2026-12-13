@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"lore-master/libs/github-pages/siterender"
+	"loregic/libs/github-pages/siterender"
 )
 
 func siteOf(paths ...string) []siterender.SiteFile {
@@ -81,10 +81,10 @@ func TestWriteSiteRefusesAFolderWithOtherContentAndLeavesItAlone(t *testing.T) {
 func TestWriteSiteAcceptsASiteWrittenBeforeTheMarkerExisted(t *testing.T) {
 	dir := t.TempDir()
 	put(t, dir, "index.html")
-	put(t, dir, "assets/lore-master.css")
+	put(t, dir, "assets/loregic.css")
 
 	if err := WriteSite(dir, siteOf("index.html")); err != nil {
-		t.Fatalf("an earlier LoreMaster site must be replaceable: %v", err)
+		t.Fatalf("an earlier loregic site must be replaceable: %v", err)
 	}
 	if !exists(dir, MarkerFileName) {
 		t.Error("the marker was not added")
@@ -100,5 +100,20 @@ func TestWriteSiteKeepsTheGitDirectory(t *testing.T) {
 	}
 	if !exists(dir, ".git/HEAD") {
 		t.Error(".git was removed")
+	}
+}
+
+func TestWriteSiteAcceptsASiteLoreMasterBuilt(t *testing.T) {
+	for _, owned := range []string{".lore-master-site", "assets/lore-master.css"} {
+		dir := t.TempDir()
+		put(t, dir, "index.html")
+		put(t, dir, owned)
+
+		if err := WriteSite(dir, siteOf("index.html")); err != nil {
+			t.Fatalf("a site LoreMaster built (%s) must be replaceable: %v", owned, err)
+		}
+		if exists(dir, owned) {
+			t.Errorf("%s was left behind", owned)
+		}
 	}
 }

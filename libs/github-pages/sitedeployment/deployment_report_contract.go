@@ -26,8 +26,8 @@ type Deployment struct {
 	// KeepsOtherFiles is true when a branch-push deploy is configured to leave files it did
 	// not write (keep_files: true, clean: false).
 	KeepsOtherFiles bool `json:"keepsOtherFiles,omitempty"`
-	// UsesLoreMasterAction is true when a workflow already uses the LoreMaster pages action.
-	UsesLoreMasterAction bool `json:"usesLoreMasterAction,omitempty"`
+	// UsesLoregicAction is true when a workflow already uses the loregic pages action.
+	UsesLoregicAction bool `json:"usesLoregicAction,omitempty"`
 	// Notes are facts the detection could not settle, for the caller to show.
 	Notes []string `json:"notes,omitempty"`
 }
@@ -49,7 +49,7 @@ type Plan struct {
 	OutDir string `json:"outDir,omitempty"`
 	// Path is the folder inside the branch, for the publish approach.
 	Path string `json:"path,omitempty"`
-	// OutputSnippet is the loreMaster.outputs entry to have; WorkflowSnippet is the workflow
+	// OutputSnippet is the loregic.outputs entry to have; WorkflowSnippet is the workflow
 	// step to add. Either may be empty when it does not apply.
 	OutputSnippet   string   `json:"outputSnippet,omitempty"`
 	WorkflowSnippet string   `json:"workflowSnippet,omitempty"`

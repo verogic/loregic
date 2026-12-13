@@ -3,7 +3,7 @@ package authentication
 import (
 	"testing"
 
-	"lore-master/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/connection"
 )
 
 func TestSupports(t *testing.T) {

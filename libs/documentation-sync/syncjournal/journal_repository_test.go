@@ -5,7 +5,7 @@ import (
 	"testing"
 	"time"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 func TestJournalsAreSavedLoadedAndListedNewestFirst(t *testing.T) {

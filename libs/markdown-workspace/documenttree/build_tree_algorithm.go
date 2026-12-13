@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
 )
 
 // BuildTree places every document by the nesting rules and returns the tree. Siblings

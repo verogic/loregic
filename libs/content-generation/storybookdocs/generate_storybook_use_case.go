@@ -6,8 +6,8 @@ import (
 	"strings"
 	"sync"
 
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/content-generation/inputselection"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/inputselection"
 )
 
 // workers is how many stories are rendered at once, each in a tab of the one browser.

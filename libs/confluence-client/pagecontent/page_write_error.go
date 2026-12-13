@@ -22,5 +22,5 @@ type TitleTakenError struct {
 }
 
 func (e *TitleTakenError) Error() string {
-	return fmt.Sprintf("another page in this space is already titled %q; give the document a \"title:\" override in its lore-master annotation", e.Title)
+	return fmt.Sprintf("another page in this space is already titled %q; give the document a \"title:\" override in its loregic annotation", e.Title)
 }

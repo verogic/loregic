@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 // DefaultTitle heads the index page when the generator is not given one.

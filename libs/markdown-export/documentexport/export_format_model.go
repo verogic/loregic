@@ -1,4 +1,4 @@
-// Package documentexport exports one Markdown document to any of the formats LoreMaster writes,
+// Package documentexport exports one Markdown document to any of the formats loregic writes,
 // and says which formats those are.
 package documentexport
 

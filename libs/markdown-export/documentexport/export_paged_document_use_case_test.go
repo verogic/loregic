@@ -5,7 +5,7 @@ import (
 	"image/png"
 	"testing"
 
-	"lore-master/libs/markdown-export/browserexport"
+	"loregic/libs/markdown-export/browserexport"
 )
 
 // withBrowser skips a test where there is no Chrome, Edge or Chromium to print with.

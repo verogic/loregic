@@ -10,10 +10,10 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/confluence-client/authentication"
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/storageformat"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/confluence-client/authentication"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/storageformat"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 func TestGetPageContentParsesTheStorageBody(t *testing.T) {

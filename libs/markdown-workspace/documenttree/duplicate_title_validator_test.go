@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 func treeOf(t *testing.T, files map[string]string) DocumentTree {
@@ -21,7 +21,7 @@ func treeOf(t *testing.T, files map[string]string) DocumentTree {
 func TestPageTitles(t *testing.T) {
 	tree := treeOf(t, map[string]string{
 		"README.md":     "# Home\n",
-		"setup.md":      "<!-- lore-master\ntitle:   Installing  \n-->\n# Setup\n",
+		"setup.md":      "<!-- loregic\ntitle:   Installing  \n-->\n# Setup\n",
 		"docs/faq.md":   "#   Questions   and answers\n",
 		"no-heading.md": "Text only\n",
 	})
@@ -54,7 +54,7 @@ func TestPageTitlesRejectsClashes(t *testing.T) {
 	tree := treeOf(t, map[string]string{
 		"a/setup.md":   "# Setup\n",
 		"b/setup.md":   "# setup\n",
-		"c/install.md": "<!-- lore-master\ntitle: Setup\n-->\n# Install\n",
+		"c/install.md": "<!-- loregic\ntitle: Setup\n-->\n# Install\n",
 		"x/guide.md":   "# Guide\n",
 		"y/guide.md":   "# Guide\n",
 		"unique.md":    "# Unique\n",
@@ -63,7 +63,7 @@ func TestPageTitlesRejectsClashes(t *testing.T) {
 	want := "These documents would get the same page title, and Confluence allows a title only once per space:\n" +
 		"  a/setup.md, b/setup.md, c/install.md → \"MNCI: Setup\"\n" +
 		"  x/guide.md, y/guide.md → \"MNCI: Guide\"\n" +
-		"Give all but one of each a \"title:\" line in its lore-master annotation, or change its H1."
+		"Give all but one of each a \"title:\" line in its loregic annotation, or change its H1."
 	if err == nil || err.Error() != want {
 		t.Fatalf("error\n got: %v\nwant: %s", err, want)
 	}
@@ -79,11 +79,11 @@ func TestPageTitlesRejectsOverlongTitles(t *testing.T) {
 	_, err := PageTitles(tree, "P")
 	want := "These documents would get the same page title, and Confluence allows a title only once per space:\n" +
 		"  also-long.md, too-long.md → \"P: " + exactly + "x\"\n" +
-		"Give all but one of each a \"title:\" line in its lore-master annotation, or change its H1.\n\n" +
+		"Give all but one of each a \"title:\" line in its loregic annotation, or change its H1.\n\n" +
 		"These page titles are longer than Confluence's 255 characters:\n" +
 		"  also-long.md → 256 characters\n" +
 		"  too-long.md → 256 characters\n" +
-		"Shorten the H1, set a shorter \"title:\" in the lore-master annotation, or choose a shorter title prefix."
+		"Shorten the H1, set a shorter \"title:\" in the loregic annotation, or choose a shorter title prefix."
 	if err == nil || err.Error() != want {
 		t.Fatalf("error\n got: %v\nwant: %s", err, want)
 	}

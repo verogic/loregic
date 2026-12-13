@@ -54,7 +54,7 @@ const renderScript = `(function () {
 })();`
 
 // contentCSS is what every template shares: the colour variables and the look of the rendered
-// Markdown. It is assets/lore-master.css, which {{style}} links.
+// Markdown. It is assets/loregic.css, which {{style}} links.
 const contentCSS = `:root {
   --lm-sidebar: 18rem;
   --lm-text: #1f2328;

@@ -7,11 +7,11 @@ import (
 	"maps"
 	"slices"
 
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documenttree"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // Input is what a plan is made from.

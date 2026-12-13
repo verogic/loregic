@@ -9,7 +9,7 @@ import (
 
 	"github.com/yuin/goldmark/ast"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 var update = flag.Bool("update", false, "rewrite the golden files from the current output")
@@ -66,8 +66,8 @@ func TestFrontMatterStaysOutOfTheTree(t *testing.T) {
 }
 
 func TestParseDocumentRejectsABrokenAnnotation(t *testing.T) {
-	_, err := ParseDocument("docs/a.md", []byte("<!-- lore-master\npage-id: 1\n"))
-	want := `docs/a.md: the lore-master annotation opened on line 1 is never closed with "-->"`
+	_, err := ParseDocument("docs/a.md", []byte("<!-- loregic\npage-id: 1\n"))
+	want := `docs/a.md: the loregic annotation opened on line 1 is never closed with "-->"`
 	if err == nil || err.Error() != want {
 		t.Fatalf("error %v, want %q", err, want)
 	}

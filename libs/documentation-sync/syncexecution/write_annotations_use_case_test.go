@@ -7,10 +7,10 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/syncstate"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/syncstate"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 func writeIn(t *testing.T, root string, path string, content string) {
@@ -55,7 +55,7 @@ func TestWriteAnnotationsRecordsTheStateInOneFileAndLeavesTheMarkdownAlone(t *te
 		{Outcome: Trashed, PageID: "p3"},
 	}}, technical)
 
-	if !slices.Equal(result.Rewritten, []documentdiscovery.DocumentPath{"lore-master.json"}) {
+	if !slices.Equal(result.Rewritten, []documentdiscovery.DocumentPath{"loregic.json"}) {
 		t.Fatalf("rewritten %q (the Markdown must not change)", result.Rewritten)
 	}
 	if got := readIn(t, root, "docs/new.md"); got != "# New\r\n\r\nWindows line endings.\r\n" {
@@ -170,13 +170,13 @@ func TestAFileSyncedToAnotherTargetKeepsItsOwnAnnotation(t *testing.T) {
 
 func TestAnUnreadableStateFileIsNeverOverwritten(t *testing.T) {
 	root := t.TempDir()
-	writeIn(t, root, "lore-master.json", "{ not json")
+	writeIn(t, root, "loregic.json", "{ not json")
 	page := syncannotation.Annotation{PageID: "p1"}
 	writeIn(t, root, "a.md", "# A\n")
 
 	result := WriteAnnotations(root, SyncReport{Pages: []PageResult{{Path: "a.md", Outcome: Written, Annotation: &page}}}, technical)
 
-	if got := readIn(t, root, "lore-master.json"); got != "{ not json" {
+	if got := readIn(t, root, "loregic.json"); got != "{ not json" {
 		t.Fatalf("the file was overwritten: %q", got)
 	}
 	if len(result.Warnings) != 1 || !strings.Contains(result.Warnings[0], "not valid JSON") {

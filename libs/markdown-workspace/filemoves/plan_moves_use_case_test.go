@@ -13,7 +13,7 @@ func TestPlanWorkspaceMovesReadsParentLinesFromDisk(t *testing.T) {
 	files := map[string]string{
 		"docs/guide.md":       "# Guide\n",
 		"docs/guide.setup.md": "# Setup\n",
-		"docs/other.md":       "<!-- lore-master\ntitle: Other\nparent: ./guide.md\n-->\n# Other\n",
+		"docs/other.md":       "<!-- loregic\ntitle: Other\nparent: ./guide.md\n-->\n# Other\n",
 	}
 	for name, content := range files {
 		target := filepath.Join(root, filepath.FromSlash(name))

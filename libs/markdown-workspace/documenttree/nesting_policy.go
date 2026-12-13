@@ -6,7 +6,7 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 // NestingPolicy decides each document's parent among a fixed set of documents.

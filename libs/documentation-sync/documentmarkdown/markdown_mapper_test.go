@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/documentmarkdown"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/documentmarkdown"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 func text(s string) platformport.Text { return platformport.Text{Value: s} }

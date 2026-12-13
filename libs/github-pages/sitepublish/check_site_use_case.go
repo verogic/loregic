@@ -5,7 +5,7 @@ import (
 	"sort"
 	"strings"
 
-	"lore-master/libs/github-pages/siterender"
+	"loregic/libs/github-pages/siterender"
 )
 
 // CheckSite answers "would a publish change anything?" without publishing. It stages the

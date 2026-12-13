@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"fmt"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 type outputWire struct {
@@ -48,7 +48,7 @@ type generatorWire struct {
 }
 
 // toSettings turns the merged keys into settings. The user-level defaults
-// (loreMaster.confluence.baseUrl and loreMaster.defaults.*) fill an output's empty
+// (loregic.confluence.baseUrl and loregic.defaults.*) fill an output's empty
 // fields, so a base URL set once in the user's settings reaches every workspace. It
 // does not validate; workspacesettings.ResolveSettings does, as for a file.
 func toSettings(values map[string]merged) (workspacesettings.Settings, error) {

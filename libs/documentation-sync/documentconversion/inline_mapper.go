@@ -8,8 +8,8 @@ import (
 	"github.com/yuin/goldmark/ast"
 	extast "github.com/yuin/goldmark/extension/ast"
 
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/markdown-workspace/documentparsing"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/markdown-workspace/documentparsing"
 )
 
 func (c *converter) inlines(parent ast.Node) []platformport.Inline {

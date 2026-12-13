@@ -6,9 +6,9 @@ import (
 
 	"github.com/yuin/goldmark/ast"
 
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
 )
 
 // ConvertDocument maps a parsed document onto a platform-neutral page body. It is pure:

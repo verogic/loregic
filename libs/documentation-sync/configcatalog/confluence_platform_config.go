@@ -1,6 +1,6 @@
 package configcatalog
 
-import "lore-master/libs/documentation-sync/templatereference"
+import "loregic/libs/documentation-sync/templatereference"
 
 func confluencePlatform() Platform {
 	return Platform{
@@ -16,21 +16,21 @@ func confluencePlatform() Platform {
 					ID: "apitoken", Label: "Email and API token", Editions: []string{"cloud"},
 					Help: "Atlassian Cloud: create the token at id.atlassian.com under Security > API tokens.",
 					Fields: []CredentialField{
-						{Key: "email", Label: "Email", Env: "LORE_MASTER_EMAIL", Help: "The Atlassian account email of the API token."},
-						{Key: "token", Label: "API token", Env: "LORE_MASTER_TOKEN", Secret: true, Help: "An Atlassian API token for that account."},
+						{Key: "email", Label: "Email", Env: "LOREGIC_EMAIL", Help: "The Atlassian account email of the API token."},
+						{Key: "token", Label: "API token", Env: "LOREGIC_TOKEN", Secret: true, Help: "An Atlassian API token for that account."},
 					},
 				},
 				{
 					ID: "pat", Label: "Personal access token", Editions: []string{"datacenter", "server"},
 					Help:   "Data Center, and Server 7.9 or later: create it in your profile under Personal Access Tokens.",
-					Fields: []CredentialField{{Key: "token", Label: "Token", Env: "LORE_MASTER_PAT", Secret: true, Help: "A personal access token."}},
+					Fields: []CredentialField{{Key: "token", Label: "Token", Env: "LOREGIC_PAT", Secret: true, Help: "A personal access token."}},
 				},
 				{
 					ID: "basic", Label: "User and password", Editions: []string{"server"},
 					Help: "Server before 7.9, which has no personal access tokens.",
 					Fields: []CredentialField{
-						{Key: "user", Label: "User", Env: "LORE_MASTER_USER", Help: "The user name."},
-						{Key: "password", Label: "Password", Env: "LORE_MASTER_PASSWORD", Secret: true, Help: "The password."},
+						{Key: "user", Label: "User", Env: "LOREGIC_USER", Help: "The user name."},
+						{Key: "password", Label: "Password", Env: "LOREGIC_PASSWORD", Secret: true, Help: "The password."},
 					},
 				},
 			},
@@ -83,7 +83,7 @@ func confluencePlatform() Platform {
 			},
 			{
 				Key: "prune", Label: "Trash pages whose file is gone", Type: FieldBool, Default: "false", Advanced: true,
-				Help: "On a full sync, move the pages LoreMaster made whose Markdown file was deleted to the Confluence trash. Off: they are only reported. Pages a person made are never touched.",
+				Help: "On a full sync, move the pages loregic made whose Markdown file was deleted to the Confluence trash. Off: they are only reported. Pages a person made are never touched.",
 			},
 			{
 				Key: "titleCollision", Label: "Title already exists", Type: FieldChoice, Default: "fail", Advanced: true,

@@ -11,8 +11,8 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/content-generation/inputselection"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/inputselection"
 )
 
 // headBytes is how much of a file is looked at: enough for a root element or a version key.

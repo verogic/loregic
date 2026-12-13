@@ -1,9 +1,9 @@
 package syncplanning
 
 import (
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // LocalStatus is what a file alone says about its page, with no connection: it never

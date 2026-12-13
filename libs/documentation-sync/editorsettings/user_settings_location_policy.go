@@ -4,7 +4,7 @@ import "path/filepath"
 
 // UserSettingsOverrideVariable names the environment variable that points at the user
 // settings file directly: for CI, for another editor (VSCodium, Insiders), or a test.
-const UserSettingsOverrideVariable = "LORE_MASTER_USER_SETTINGS"
+const UserSettingsOverrideVariable = "LOREGIC_USER_SETTINGS"
 
 // UserSettingsPath is where VS Code keeps the user's settings.json on this system. env
 // reads an environment variable (os.Getenv in production); goos is runtime.GOOS. It

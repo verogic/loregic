@@ -1,20 +1,20 @@
 # Using the MCP server
 
-The MCP server lets an AI agent ask LoreMaster how to name and place a Markdown file before
+The MCP server lets an AI agent ask loregic how to name and place a Markdown file before
 it creates one. How it is built is in [the architecture note](architecture/mcp-server.md).
 
 ## In VS Code
 
-Nothing to set up. The LoreMaster extension registers the server itself, so the editor's
+Nothing to set up. The loregic extension registers the server itself, so the editor's
 agent (for example Copilot Chat in agent mode) can see it:
 
 1. Install the extension and open the folder you document.
-2. Open the chat's tools list (or run **MCP: List Servers**). A server named **LoreMaster**
+2. Open the chat's tools list (or run **MCP: List Servers**). A server named **loregic**
    is listed. Start it if the editor asks.
 3. Ask the agent to write documentation. It can now call the eight tools below.
 
 The server reads the **first workspace folder**. It uses the engine bundled with the
-extension, or the one named by the `loreMaster.engine.path` setting.
+extension, or the one named by the `loregic.engine.path` setting.
 
 ## From another MCP client
 
@@ -22,7 +22,7 @@ Claude Desktop, Claude Code and other clients take an `mcpServers` entry. With t
 extension installed:
 
 1. Open the folder you document in VS Code.
-2. Run **LoreMaster: Copy MCP Server Config** from the Command Palette.
+2. Run **loregic: Copy MCP Server Config** from the Command Palette.
 3. Paste the result into the client's MCP configuration.
 
 The copied config looks like this (the paths are yours):
@@ -30,23 +30,23 @@ The copied config looks like this (the paths are yours):
 ```json
 {
   "mcpServers": {
-    "loremaster": {
-      "command": "<path to lore-master-engine>",
+    "loregic": {
+      "command": "<path to loregic-engine>",
       "args": ["--mcp", "--workspace", "<path to your workspace>"]
     }
   }
 }
 ```
 
-Without VS Code, run the engine yourself: `lore-master-engine --mcp --workspace <folder>`.
+Without VS Code, run the engine yourself: `loregic-engine --mcp --workspace <folder>`.
 `--workspace` defaults to the working directory the process starts in.
 
 ## The tools
 
-### `loremaster_nesting_rules`
+### `loregic_nesting_rules`
 
 No input. Returns the rules the sync applies, in order, so the agent can follow them while
-it writes: a `parent:` line in the file's `<!-- lore-master -->` annotation wins; then a dotted file name
+it writes: a `parent:` line in the file's `<!-- loregic -->` annotation wins; then a dotted file name
 (`readme.architecture.md` under `readme.md`); then the directory's `README.md` or
 `index.md`; otherwise the page goes under the parent you picked for the sync. Titles are the
 first `# H1` (or a `title:` line in the annotation), published as `<titlePrefix>: <title>`, and must be
@@ -73,11 +73,11 @@ what it returns.
 
 ### `site_publishing_plan`
 
-No input. Reads the repository's `.github/workflows` and LoreMaster settings and says how the
+No input. Reads the repository's `.github/workflows` and loregic settings and says how the
 repository deploys to GitHub Pages and which setting puts the docs site **beside** that deploy:
 build into the app's artifact folder (an Actions-source deploy), publish into a `path` folder of
 the branch (a branch push), or own the branch (nothing else deploys). Returns the
-`loreMaster.outputs` entry and the workflow step to use, and warns about what would go wrong: an
+`loregic.outputs` entry and the workflow step to use, and warns about what would go wrong: an
 app deploy that deletes the docs folder, a branch publish without `path`, a workflow `paths:`
 filter that will not redeploy on a docs change. It **writes nothing**.
 
@@ -86,12 +86,12 @@ filter that will not redeploy on a docs change. It **writes nothing**.
 Input: `output` (optional: the position of the github-pages output; needed only when there are
 several). Renders the site in memory and returns how many pages and files it would contain, the
 file list, and the Markdown problems that would stop a build. It **writes nothing**; the build
-itself is `lore-master-engine pages build --out DIR` or the
+itself is `loregic-engine pages build --out DIR` or the
 [GitHub Action](github-action.md).
 
 ### `list_generators`
 
-No input. Lists every [generator](generators.md) LoreMaster has (test results, coverage, OpenAPI,
+No input. Lists every [generator](generators.md) loregic has (test results, coverage, OpenAPI,
 Markdown imports, Storybook, and the code documenters for Go, TypeScript, Python, C# and Dart)
 with what each reads and writes and what it needs installed, and the generators this
 workspace configures with the **folder each one writes to**. Pages in those folders are
@@ -120,6 +120,6 @@ cycle of `parent:` lines, a path listed twice) it says so instead of planning th
   `--workspace` and outside a folder. Pass `--workspace`, or start it from the folder.
 - **A file you expect is missing from `preview_tree`.** It is outside the `roots`, matched by
   `excludes` or `ignore`, or ignored by a `.gitignore` while `skipGitignored` is on. See
-  [Configuration](../README.md#configuration--lore-masteryaml).
+  [Configuration](../README.md#configuration--loregicyaml).
 - **The server is not listed in VS Code.** Update the extension and VS Code: MCP server
   registration needs a recent VS Code release.

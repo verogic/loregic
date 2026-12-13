@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 const header = `{\rtf1\ansi\ansicpg1252\deff0{\fonttbl{\f0 Calibri;}{\f1 Consolas;}}\fs22` + "\n"

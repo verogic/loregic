@@ -4,7 +4,7 @@ import "time"
 
 // The annotation is one HTML comment block, invisible in every Markdown renderer:
 //
-//	<!-- lore-master
+//	<!-- loregic
 //	platform: confluence
 //	base-url: https://acme.atlassian.net/wiki
 //	space: ENG
@@ -24,8 +24,11 @@ import "time"
 // in the order above, empty ones omitted, unknown ones kept after them in their
 // original order. A value never spans lines and never contains "-->".
 const (
-	OpeningLine = "<!-- lore-master"
+	OpeningLine = "<!-- loregic"
 	ClosingLine = "-->"
+	// LegacyOpeningLine opened the block before the rename from LoreMaster (#558). It is still
+	// read, so files annotated before the rename keep their place; Write always uses OpeningLine.
+	LegacyOpeningLine = "<!-- lore-master"
 )
 
 // Keys of the contract, in the order they are written.

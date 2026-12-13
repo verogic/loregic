@@ -10,7 +10,7 @@ How the system fits together.
 [children]
 ```
 
-The tag follows the page tree LoreMaster already builds (explicit `parent:`, dotted file names,
+The tag follows the page tree loregic already builds (explicit `parent:`, dotted file names,
 directory indexes; see [choosing what goes where](choosing-what-goes-where.md)), so it lists what
 is nested under the page, in the tree's order.
 

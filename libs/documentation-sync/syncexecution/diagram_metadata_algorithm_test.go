@@ -1,6 +1,7 @@
 package syncexecution
 
 import (
+	"encoding/base64"
 	"strings"
 	"testing"
 )
@@ -11,7 +12,7 @@ func TestInjectAndExtractDiagramSource(t *testing.T) {
 	for language, source := range cases {
 		t.Run(language, func(t *testing.T) {
 			injected := injectDiagramSource(svg, language, source)
-			if !strings.Contains(string(injected), `<svg xmlns="http://www.w3.org/2000/svg"><!--lore-master:`+language+`=`) {
+			if !strings.Contains(string(injected), `<svg xmlns="http://www.w3.org/2000/svg"><!--loregic:`+language+`=`) {
 				t.Fatalf("the comment was not placed just inside <svg>: %s", injected)
 			}
 			gotLanguage, got, ok := extractDiagramSource(injected)
@@ -31,5 +32,14 @@ func TestExtractDiagramSourceIsFalseWithoutMetadata(t *testing.T) {
 func TestInjectLeavesNonSVGUnchanged(t *testing.T) {
 	if got := injectDiagramSource([]byte("not an svg"), "mermaid", "x"); string(got) != "not an svg" {
 		t.Fatalf("non-SVG bytes should be unchanged, got %q", got)
+	}
+}
+
+func TestExtractDiagramSourceReadsWhatLoreMasterEmbedded(t *testing.T) {
+	svg := []byte(`<svg><!--lore-master:d2=` + base64.StdEncoding.EncodeToString([]byte("a -> b")) + `--></svg>`)
+
+	language, source, ok := extractDiagramSource(svg)
+	if !ok || language != "d2" || source != "a -> b" {
+		t.Fatalf("got %q %q %v", language, source, ok)
 	}
 }

@@ -23,7 +23,7 @@ type ParentField struct {
 func LocateParent(content []byte) (ParentField, bool) {
 	rest := bytes.TrimPrefix(content, byteOrderMark)
 	start := frontMatterEnd(rest)
-	if line, _ := lineAt(rest, start); strings.TrimRight(line, " \t") != OpeningLine {
+	if line, _ := lineAt(rest, start); !isOpeningLine(line) {
 		return ParentField{}, false
 	}
 

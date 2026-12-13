@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 func parseDocument(t *testing.T, content string) documentparsing.MarkdownDocument {
@@ -24,7 +24,7 @@ func parseDocument(t *testing.T, content string) documentparsing.MarkdownDocumen
 func syncedDocument(t *testing.T, body string, fields ...string) documentparsing.MarkdownDocument {
 	t.Helper()
 	hash := syncannotation.ContentHash(parseDocument(t, body).Body)
-	block := "<!-- lore-master\npage-id: 42\nversion: 3\ncontent-hash: " + hash + "\n" + strings.Join(fields, "\n") + "\n-->\n"
+	block := "<!-- loregic\npage-id: 42\nversion: 3\ncontent-hash: " + hash + "\n" + strings.Join(fields, "\n") + "\n-->\n"
 
 	return parseDocument(t, block+body)
 }
@@ -42,7 +42,7 @@ func TestLocalStatusOf(t *testing.T) {
 		want     LocalStatus
 	}{
 		{"no annotation", parseDocument(t, body), LocalNew},
-		{"annotation without a page id", parseDocument(t, "<!-- lore-master\nversion: 1\n-->\n"+body), LocalNew},
+		{"annotation without a page id", parseDocument(t, "<!-- loregic\nversion: 1\n-->\n"+body), LocalNew},
 		{"matches the last sync", syncedDocument(t, body), LocalSynced},
 		{"same site and space written out", syncedDocument(t, body, "base-url: https://acme.atlassian.net/wiki", "space: ENG"), LocalSynced},
 		{"edited since the last sync", edited, LocalChanged},

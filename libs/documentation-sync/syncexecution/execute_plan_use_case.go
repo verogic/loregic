@@ -11,14 +11,14 @@ import (
 	"strings"
 	"time"
 
-	"lore-master/libs/documentation-sync/documentconversion"
-	"lore-master/libs/documentation-sync/documentmarkdown"
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/syncplanning"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/documentconversion"
+	"loregic/libs/documentation-sync/documentmarkdown"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/syncplanning"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // Options are the user's choices for one run.
@@ -97,7 +97,7 @@ func (run *execution) relinkPages(ctx context.Context, results []PageResult) {
 		}
 		remote, err := run.platform.UpdatePage(ctx, platformport.PageUpdate{
 			ID: result.PageID, ExpectedVersion: result.Version, Title: page.action.Title, ParentID: page.parentID,
-			Body: platformport.Document{Blocks: blocks}, Message: "Links updated by LoreMaster",
+			Body: platformport.Document{Blocks: blocks}, Message: "Links updated by loregic",
 		})
 		if err != nil {
 			run.warn("%s: the page was written, but its links could not be updated to the new pages (%s); the next sync tries again", page.action.Path, describe(err))
@@ -480,7 +480,7 @@ func (run *execution) write(ctx context.Context, action syncplanning.Action, res
 	} else {
 		remote, err = run.platform.UpdatePage(ctx, platformport.PageUpdate{
 			ID: action.PageID, ExpectedVersion: action.RemoteVersion, Title: action.Title, ParentID: parentID, Body: body,
-			Message: "Synced by LoreMaster from " + string(action.Path),
+			Message: "Synced by loregic from " + string(action.Path),
 		})
 	}
 	if err != nil {

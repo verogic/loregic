@@ -5,22 +5,22 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 // Compose writes the instructions as Markdown, without a top-level heading, so each tool's
 // file can frame them its own way. exists says whether the workspace has a
-// LoreMaster configuration; without one the workspace section says so instead of guessing. The
+// loregic configuration; without one the workspace section says so instead of guessing. The
 // result depends only on its arguments.
 func Compose(settings workspacesettings.Settings, exists bool, conventions []documenttree.Convention) string {
 	var out strings.Builder
 
-	out.WriteString("You write and edit this project's documentation as Markdown files. LoreMaster syncs those files " +
+	out.WriteString("You write and edit this project's documentation as Markdown files. loregic syncs those files " +
 		"to a documentation platform and turns the file tree into the page tree, so where a file lives, what it is " +
 		"called and how it starts decide where its page ends up. Follow the rules below exactly.\n\n")
 
-	out.WriteString("## How LoreMaster organises pages\n\n")
+	out.WriteString("## How loregic organises pages\n\n")
 	out.WriteString("The nesting rules are tried in this order; the first that applies decides a page's parent. Titles follow.\n\n")
 	for i, convention := range conventions {
 		fmt.Fprintf(&out, "%d. **%s** — %s\n", i+1, convention.Key, convention.Summary)
@@ -38,7 +38,7 @@ func Compose(settings workspacesettings.Settings, exists bool, conventions []doc
 func writeWorkspace(out *strings.Builder, settings workspacesettings.Settings, exists bool) {
 	out.WriteString("## This workspace\n\n")
 	if !exists {
-		out.WriteString("There is no LoreMaster configuration yet; the first sync writes `loreMaster.outputs` to `.vscode/settings.json` and asks where the pages go. Until then, " +
+		out.WriteString("There is no loregic configuration yet; the first sync writes `loregic.outputs` to `.vscode/settings.json` and asks where the pages go. Until then, " +
 			"write pages anywhere under the workspace following the rules above.\n\n")
 
 		return
@@ -63,9 +63,9 @@ func writeWorkspace(out *strings.Builder, settings workspacesettings.Settings, e
 	}
 
 	if len(settings.Generators) > 0 {
-		out.WriteString("**Generated pages.** These folders are written by LoreMaster generators from other project artifacts. " +
+		out.WriteString("**Generated pages.** These folders are written by loregic generators from other project artifacts. " +
 			"Never edit a file in them by hand: your change is overwritten the next time the generator runs. Change the source " +
-			"instead, then ask the user to run **LoreMaster: Run generators**.\n\n")
+			"instead, then ask the user to run **loregic: Run generators**.\n\n")
 		for _, generator := range settings.Generators {
 			fmt.Fprintf(out, "- `%s` — written by the `%s` generator.\n", strings.TrimRight(generator.Output, "/"), generator.Type)
 		}
@@ -86,10 +86,10 @@ func writeSite(out *strings.Builder, settings workspacesettings.Settings) {
 		return
 	}
 
-	out.WriteString("**The site.** The GitHub Pages output is built by LoreMaster, never by copying files into a deploy folder. " +
+	out.WriteString("**The site.** The GitHub Pages output is built by loregic, never by copying files into a deploy folder. " +
 		"To change how it is deployed (beside a web app, or into a folder of a branch), call `site_publishing_plan`: it reads the " +
-		"repository's workflows and returns the `loreMaster.outputs` entry and the workflow step to use. Call `preview_site` to check " +
-		"that the site builds. The build is `lore-master-engine pages build --out DIR` or the `LoreMaster-App/LoreMaster/actions/pages` " +
+		"repository's workflows and returns the `loregic.outputs` entry and the workflow step to use. Call `preview_site` to check " +
+		"that the site builds. The build is `loregic-engine pages build --out DIR` or the `verogic/loregic/actions/pages` " +
 		"action; the output's `path` keeps a branch publish inside one folder. Ask the user before editing a deploy workflow.\n\n")
 }
 
@@ -174,14 +174,14 @@ func codeList(values []string) string {
 
 func writeWorkflow(out *strings.Builder) {
 	out.WriteString("## How to work\n\n")
-	out.WriteString("1. **Look before you write.** If the LoreMaster tools are available, call `loremaster_nesting_rules` once and `preview_tree` " +
+	out.WriteString("1. **Look before you write.** If the loregic tools are available, call `loregic_nesting_rules` once and `preview_tree` " +
 		"to see the pages that exist and how they nest. Otherwise read the existing `.md` files and follow the rules above.\n")
 	out.WriteString("2. **Place the page.** Use `place_document` with the page's title and, if you know it, its parent: it returns the file path " +
-		"and, when a dotted name cannot do it, the `<!-- lore-master ... -->` block with a `parent:` line to put at the very top of the file. " +
+		"and, when a dotted name cannot do it, the `<!-- loregic ... -->` block with a `parent:` line to put at the very top of the file. " +
 		"Without the tool, name the file so a rule puts it there (a dotted name such as `readme.setup.md` under `readme.md`, or a file in " +
 		"the folder whose `README.md` is its parent), or add the `parent:` line yourself.\n")
 	out.WriteString("3. **Write the page.** Start with one `# Title` heading; it becomes the page title and must be unique among the pages. " +
-		"Link to other pages with relative `.md` paths, and to images and files with relative paths: LoreMaster resolves them. " +
+		"Link to other pages with relative `.md` paths, and to images and files with relative paths: loregic resolves them. " +
 		"Keep one topic per page and nest by meaning, not by habit.\n")
 	out.WriteString("4. **Check it.** Call `validate_document` on every file you wrote or moved and fix what it reports: a title that clashes " +
 		"with another page, a missing heading, a parent that does not exist, a file the sync would not include.\n")
@@ -189,9 +189,9 @@ func writeWorkflow(out *strings.Builder) {
 		"that must move with them (a page's dotted children), the `parent:` lines to rewrite and, for each page, where it nests now and where it " +
 		"will nest afterwards. Move the files, apply those edits, then check each moved page. Folders listed by `list_generators` hold pages a " +
 		"generator writes, so change their source instead and never move or edit them by hand.\n")
-	out.WriteString("6. **Leave the sync alone.** In a file's `<!-- lore-master ... -->` block you may write only `parent:` and `title:`; the other " +
+	out.WriteString("6. **Leave the sync alone.** In a file's `<!-- loregic ... -->` block you may write only `parent:` and `title:`; the other " +
 		"keys (page id, version, hashes, `generated`) belong to the sync, so never write or change them. YAML front matter does not " +
-		"set a parent or a title. Do not run the sync yourself unless you are asked to; tell the user to run **LoreMaster: Sync** " +
+		"set a parent or a title. Do not run the sync yourself unless you are asked to; tell the user to run **loregic: Sync** " +
 		"when the pages are ready.\n\n")
 }
 

@@ -7,9 +7,9 @@ import (
 	"context"
 	"fmt"
 
-	"lore-master/libs/code-notes/notescanning"
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/content-generation/inputselection"
+	"loregic/libs/code-notes/notescanning"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/inputselection"
 )
 
 // DefaultTitle heads the page when the generator is not given one.

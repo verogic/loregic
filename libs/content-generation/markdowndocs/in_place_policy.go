@@ -8,7 +8,7 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 // IsInPlace reports whether the Markdown is already where it should be: the input is empty, or it

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 func workspace(t *testing.T, files map[string][]byte) string {
@@ -53,7 +53,7 @@ func TestGenerateFindsReportsAnywhereByTheirUsualNames(t *testing.T) {
 	if len(output.Warnings) != 0 {
 		t.Fatalf("warnings %q", output.Warnings)
 	}
-	want := []string{"README.md", "lore-master-libs-confluence-client-storageformat.md", "lore-master-libs-markdown-workspace-documentparsing.md", "pages-view.md", "status-policy.md"}
+	want := []string{"README.md", "loregic-libs-confluence-client-storageformat.md", "loregic-libs-markdown-workspace-documentparsing.md", "pages-view.md", "status-policy.md"}
 	if got := pathsOf(output); !slices.Equal(got, want) {
 		t.Fatalf("pages %q, want %q", got, want)
 	}

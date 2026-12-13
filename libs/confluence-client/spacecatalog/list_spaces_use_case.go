@@ -8,8 +8,8 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // pageSize asks for large pages; the server may clamp it, which paging handles.

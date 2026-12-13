@@ -10,7 +10,7 @@ import (
 	"go/token"
 	"strings"
 
-	"lore-master/libs/content-generation/markdownwriting"
+	"loregic/libs/content-generation/markdownwriting"
 )
 
 // renderPackage writes a package's page: its import path, its comment, then constants,

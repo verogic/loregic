@@ -8,8 +8,8 @@ import (
 	"github.com/yuin/goldmark/ast"
 	extast "github.com/yuin/goldmark/extension/ast"
 
-	"lore-master/libs/markdown-export/exportmodel"
-	"lore-master/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-workspace/documentparsing"
 )
 
 // builder walks one document's syntax tree; body is what its segments index into.
@@ -18,7 +18,7 @@ type builder struct {
 	anchors map[*ast.Heading]string
 }
 
-// BuildDocument maps a parsed document to the export model. Front matter and the lore-master
+// BuildDocument maps a parsed document to the export model. Front matter and the loregic
 // annotation are not part of the parsed tree, so they never reach an export.
 func BuildDocument(document documentparsing.MarkdownDocument) exportmodel.Document {
 	anchors := map[*ast.Heading]string{}

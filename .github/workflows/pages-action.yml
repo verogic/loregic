@@ -6,7 +6,7 @@ on:
   pull_request:
     paths:
       - 'actions/pages/**'
-      - 'apps/lore-master-engine/**'
+      - 'apps/loregic-engine/**'
       - 'libs/github-pages/**'
       - 'libs/documentation-sync/**'
       - 'libs/markdown-workspace/**'
@@ -39,7 +39,7 @@ jobs:
           FILES: ${{ steps.docs.outputs.files }}
         run: |
           test -f "$SITE/index.html"
-          test -f "$SITE/assets/lore-master.css"
+          test -f "$SITE/assets/loregic.css"
           test "$FILES" -gt 0
 
       - name: A rebuild replaces what the first build wrote

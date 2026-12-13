@@ -208,6 +208,6 @@ type Section struct {
 	Label string `json:"label"`
 	// Scope is ScopeProject or ScopeUser.
 	Scope string `json:"scope"`
-	// Settings are the section's fields; a key is the setting's name after "loreMaster.".
+	// Settings are the section's fields; a key is the setting's name after "loregic.".
 	Settings []Field `json:"settings"`
 }

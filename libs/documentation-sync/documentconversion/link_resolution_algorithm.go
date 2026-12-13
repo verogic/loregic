@@ -3,9 +3,9 @@ package documentconversion
 import (
 	"fmt"
 
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
 )
 
 // resolvePageLink turns a link to a Markdown file into a link to its page, by the

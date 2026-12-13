@@ -6,8 +6,8 @@ import (
 	"net/http"
 	"testing"
 
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 func TestTrashPage(t *testing.T) {

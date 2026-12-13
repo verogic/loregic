@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"lore-master/libs/github-pages/siterender"
+	"loregic/libs/github-pages/siterender"
 )
 
 func TestWriteOverlayKeepsPagesItDidNotWriteAndRemovesItsOwnStaleOnes(t *testing.T) {
@@ -24,7 +24,7 @@ func TestWriteOverlayKeepsPagesItDidNotWriteAndRemovesItsOwnStaleOnes(t *testing
 	}
 
 	if _, err := os.Stat(filepath.Join(dir, "Hand-written.md")); err != nil {
-		t.Errorf("a page LoreMaster did not write must survive: %v", err)
+		t.Errorf("a page loregic did not write must survive: %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(dir, "Old.md")); !os.IsNotExist(err) {
 		t.Errorf("a stale page it wrote earlier must be removed, got %v", err)
@@ -53,5 +53,24 @@ func TestWriteOverlayNeverDeletesOutsideTheFolderWhateverTheMarkerSays(t *testin
 	}
 	if _, err := os.Stat(victim); err != nil {
 		t.Fatalf("a hand-edited marker deleted a file outside the folder: %v", err)
+	}
+}
+
+func TestWriteOverlayRemovesThePagesLoreMasterWrote(t *testing.T) {
+	dir := t.TempDir()
+	for name, content := range map[string]string{"Old.md": "old", ".lore-master-wiki": "Old.md\n", "Mine.md": "by a person"} {
+		if err := os.WriteFile(filepath.Join(dir, name), []byte(content), 0o644); err != nil {
+			t.Fatal(err)
+		}
+	}
+
+	if err := WriteOverlay(dir, []siterender.SiteFile{{Path: "Home.md", Content: []byte("v1")}}); err != nil {
+		t.Fatal(err)
+	}
+
+	for name, want := range map[string]bool{"Old.md": false, ".lore-master-wiki": false, "Mine.md": true, "Home.md": true} {
+		if _, err := os.Stat(filepath.Join(dir, name)); (err == nil) != want {
+			t.Errorf("%s exists=%v, want %v", name, err == nil, want)
+		}
 	}
 }

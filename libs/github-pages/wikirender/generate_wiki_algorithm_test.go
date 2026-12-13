@@ -4,10 +4,10 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/github-pages/siterender"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/github-pages/siterender"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 func tree(t *testing.T, files map[string]string) documenttree.DocumentTree {

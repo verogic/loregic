@@ -12,7 +12,7 @@ command line history or in a committed file** — and run:
 
 ```bash
 # an engine binary for this platform (e.g. from `go build`, or an extension's bin/)
-export LORE_MASTER_ENGINE_BIN=/path/to/lore-master-engine
+export LOREGIC_ENGINE_BIN=/path/to/loregic-engine
 
 export CONFLUENCE_DC_BASE_URL=https://atlassian.jato.com/confluence
 export CONFLUENCE_DC_PAT=<a Data Center personal access token>

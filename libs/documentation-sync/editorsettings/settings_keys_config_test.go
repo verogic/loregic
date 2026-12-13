@@ -7,13 +7,13 @@ import (
 	"slices"
 	"testing"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // The extension contributes the settings the Settings UI shows; this loader reads them.
 // The two lists must not drift, or an option is offered that nothing reads (or the reverse).
 func TestEverySettingTheLoaderReadsIsContributedByTheExtension(t *testing.T) {
-	content, err := os.ReadFile(filepath.Join("..", "..", "..", "apps", "lore-master-vscode", "package.json"))
+	content, err := os.ReadFile(filepath.Join("..", "..", "..", "apps", "loregic-vscode", "package.json"))
 	if err != nil {
 		t.Fatal(err)
 	}

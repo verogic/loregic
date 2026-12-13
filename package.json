@@ -1,5 +1,5 @@
 {
-  "name": "@lore-master/source",
+  "name": "@loregic/source",
   "version": "0.0.0",
   "license": "MIT",
   "scripts": {
@@ -16,11 +16,11 @@
     "markdown-workspace:qa": "nx run markdown-workspace:lint && nx run markdown-workspace:test",
     "confluence-client:qa": "nx run confluence-client:lint && nx run confluence-client:test",
     "documentation-sync:qa": "nx run documentation-sync:lint && nx run documentation-sync:test",
-    "lore-master-engine:qa": "nx run lore-master-engine:lint && nx run lore-master-engine:test",
-    "lore-master-engine:build": "nx run lore-master-engine:build",
-    "lore-master-engine:start": "nx run lore-master-engine:start",
-    "lore-master-vscode:qa": "nx run lore-master-vscode:lint && nx run lore-master-vscode:test",
-    "lore-master-vscode:build": "nx run lore-master-vscode:build"
+    "loregic-engine:qa": "nx run loregic-engine:lint && nx run loregic-engine:test",
+    "loregic-engine:build": "nx run loregic-engine:build",
+    "loregic-engine:start": "nx run loregic-engine:start",
+    "loregic-vscode:qa": "nx run loregic-vscode:lint && nx run loregic-vscode:test",
+    "loregic-vscode:build": "nx run loregic-vscode:build"
   },
   "private": true,
   "devDependencies": {

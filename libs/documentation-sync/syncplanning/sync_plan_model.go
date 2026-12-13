@@ -1,6 +1,6 @@
 package syncplanning
 
-import "lore-master/libs/markdown-workspace/documentdiscovery"
+import "loregic/libs/markdown-workspace/documentdiscovery"
 
 // SyncPlan is everything a sync would do, in an order the executor can follow: every
 // page after its parent, orphans last. It serialises to JSON for the editor.

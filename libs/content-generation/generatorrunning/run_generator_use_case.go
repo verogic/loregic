@@ -12,8 +12,8 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // Result is what one run did, with workspace-relative '/'-separated paths.
@@ -229,7 +229,11 @@ func isGeneratedBy(annotation *syncannotation.Annotation, generatorType string) 
 // assetManifestName is the file, inside the output folder, that lists the assets a generator
 // copied there. Assets cannot carry an annotation, so this is how a later run knows which
 // files are its own to replace or remove.
-const assetManifestName = ".lore-master-assets.json"
+const assetManifestName = ".loregic-assets.json"
+
+// legacyAssetManifestName is the manifest LoreMaster wrote before the rename (#558). It is read
+// when assetManifestName is missing, and removed once the new manifest is kept.
+const legacyAssetManifestName = ".lore-master-assets.json"
 
 type assetManifest struct {
 	Generator string   `json:"generator"`
@@ -241,10 +245,16 @@ type assetManifest struct {
 // A file that already exists and is not in the manifest is left alone and reported.
 func writeAssets(workspaceRoot, outputDir, generatorType string, assets []generatedfile.File, result *Result) {
 	manifestPath := filepath.Join(workspaceRoot, filepath.FromSlash(outputDir), assetManifestName)
+	legacyPath := filepath.Join(workspaceRoot, filepath.FromSlash(outputDir), legacyAssetManifestName)
+	defer func() { _ = os.Remove(legacyPath) }()
 	previous := map[string]bool{}
-	if data, err := os.ReadFile(manifestPath); err == nil {
+	stored, readErr := os.ReadFile(manifestPath)
+	if readErr != nil {
+		stored, readErr = os.ReadFile(legacyPath)
+	}
+	if readErr == nil {
 		var manifest assetManifest
-		if json.Unmarshal(data, &manifest) == nil && manifest.Generator == generatorType {
+		if json.Unmarshal(stored, &manifest) == nil && manifest.Generator == generatorType {
 			for _, name := range manifest.Files {
 				previous[name] = true
 			}

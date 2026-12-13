@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 func TestApplyGivesEachDocumentItsRecordedPageAndKeepsWhatTheAuthorSet(t *testing.T) {
@@ -115,5 +115,27 @@ func TestANewerLayoutIsRefused(t *testing.T) {
 
 	if _, err := Read(root); err == nil || !strings.Contains(err.Error(), "newer") {
 		t.Fatalf("err %v", err)
+	}
+}
+
+func TestTheLoreMasterStateFileIsReadAndReplacedByTheFirstWrite(t *testing.T) {
+	root := t.TempDir()
+	legacy := filepath.Join(root, LegacyFileName)
+	if err := os.WriteFile(legacy, []byte(`{"version": 1, "storages": {"A": {"pages": {"a.md": {"pageId": "7"}}}}}`), 0o600); err != nil {
+		t.Fatal(err)
+	}
+
+	state, err := Read(root)
+	if err != nil || state.Storages["A"].Pages["a.md"].PageID != "7" {
+		t.Fatalf("state %+v, err %v; want page 7 from lore-master.json", state, err)
+	}
+	if changed, err := Write(root, state); err != nil || !changed {
+		t.Fatalf("changed=%v err=%v", changed, err)
+	}
+	if _, err := os.Stat(filepath.Join(root, FileName)); err != nil {
+		t.Fatalf("loregic.json was not written: %v", err)
+	}
+	if _, err := os.Stat(legacy); !os.IsNotExist(err) {
+		t.Fatalf("lore-master.json was not removed: %v", err)
 	}
 }

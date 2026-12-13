@@ -6,7 +6,7 @@ import (
 	"reflect"
 	"testing"
 
-	"lore-master/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/connection"
 )
 
 func ids(pages []Page) []string {

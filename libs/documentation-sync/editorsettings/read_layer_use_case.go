@@ -10,7 +10,7 @@ import (
 	"strings"
 )
 
-// ReadLayer reads one settings.json and keeps its LoreMaster keys. A missing file is an
+// ReadLayer reads one settings.json and keeps its loregic keys. A missing file is an
 // empty layer, not an error. The file may hold comments and trailing commas, as an
 // editor's settings do. A key that looks like a secret is refused: credentials live in
 // the editor's secret store, never in a settings file that is synced or committed.
@@ -52,14 +52,14 @@ func ReadWorkspaceFileLayer(path string) (Layer, error) {
 }
 
 // ParseOverridesLayer reads the overrides a command line or a CI job passes in: either
-// the JSON text of `loreMaster.*` keys or "@" and the path of a file holding it. It is the
+// the JSON text of `loregic.*` keys or "@" and the path of a file holding it. It is the
 // most specific layer. Empty text is no layer.
 func ParseOverridesLayer(text string) (Layer, error) {
 	text = strings.TrimSpace(text)
 	if text == "" {
 		return Layer{}, nil
 	}
-	source := "LORE_MASTER_SETTINGS"
+	source := "LOREGIC_SETTINGS"
 	content := []byte(text)
 	if path, isFile := strings.CutPrefix(text, "@"); isFile {
 		read, err := os.ReadFile(path)
@@ -79,7 +79,7 @@ func ParseOverridesLayer(text string) (Layer, error) {
 func layerFromKeys(path string, all map[string]json.RawMessage) (Layer, error) {
 	layer := Layer{Source: path, Values: map[string]json.RawMessage{}}
 	var unknown []string
-	for key, value := range all {
+	for key, value := range withLegacyKeys(all) {
 		if !strings.HasPrefix(key, keyPrefix) || isExtensionOnly(key) {
 			continue
 		}
@@ -96,7 +96,7 @@ func layerFromKeys(path string, all map[string]json.RawMessage) (Layer, error) {
 	if len(unknown) > 0 {
 		sort.Strings(unknown)
 
-		return Layer{}, fmt.Errorf("%s: unknown LoreMaster setting %s", path, strings.Join(unknown, ", "))
+		return Layer{}, fmt.Errorf("%s: unknown loregic setting %s", path, strings.Join(unknown, ", "))
 	}
 
 	return layer, nil

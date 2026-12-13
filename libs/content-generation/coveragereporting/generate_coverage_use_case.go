@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 // Generate reads every coverage report spec selects, merges them by file and returns the pages.

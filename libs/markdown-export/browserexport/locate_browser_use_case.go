@@ -1,5 +1,5 @@
 // Package browserexport renders an HTML page to PDF or PNG with the browser already on the machine
-// (Chrome, Edge or Chromium, run headless), so no browser is bundled with LoreMaster.
+// (Chrome, Edge or Chromium, run headless), so no browser is bundled with loregic.
 package browserexport
 
 import (
@@ -11,10 +11,10 @@ import (
 )
 
 // ErrNoBrowser says no usable browser was found. Its text is what the person sees.
-var ErrNoBrowser = errors.New("PDF and PNG need Chrome, Edge or Chromium, and none was found: install one, or set the browser's path (the loreMaster.export.browserPath setting, --browser, or the LORE_MASTER_BROWSER variable)")
+var ErrNoBrowser = errors.New("PDF and PNG need Chrome, Edge or Chromium, and none was found: install one, or set the browser's path (the loregic.export.browserPath setting, --browser, or the LOREGIC_BROWSER variable)")
 
 // BrowserVariable names the environment variable that points at a browser.
-const BrowserVariable = "LORE_MASTER_BROWSER"
+const BrowserVariable = "LOREGIC_BROWSER"
 
 // machine is what the search asks of the computer, so a test can describe a computer without having one.
 type machine struct {
@@ -38,7 +38,7 @@ func realMachine() machine {
 }
 
 // LocateBrowser finds a browser to print with: the configured path when there is one, else the one the
-// LORE_MASTER_BROWSER variable names, else the first Chrome, Edge or Chromium installed in the usual place.
+// LOREGIC_BROWSER variable names, else the first Chrome, Edge or Chromium installed in the usual place.
 // A configured path that does not exist is an error, not a reason to look elsewhere, so a typo is not hidden.
 func LocateBrowser(configured string) (string, error) {
 	return locate(realMachine(), configured)

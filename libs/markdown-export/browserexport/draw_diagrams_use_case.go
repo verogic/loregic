@@ -10,7 +10,7 @@ import (
 
 // drawnDiagram is how a drawn diagram comes back out of the browser: in a script of an unknown type, whose text the browser prints
 // as it is, so the picture arrives without being changed by the HTML around it.
-var drawnDiagram = regexp.MustCompile(`(?s)<script type="text/lore-master-svg" data-index="(\d+)">(.*?)</script>`)
+var drawnDiagram = regexp.MustCompile(`(?s)<script type="text/loregic-svg" data-index="(\d+)">(.*?)</script>`)
 
 // diagramsPage is a page that draws each of the sources with the Mermaid library and leaves the pictures where DrawDiagrams
 // can read them. The sources travel as JSON, with every "<" escaped, so nothing in a diagram can end the script.
@@ -31,9 +31,9 @@ func diagramsPage(sources []string, mermaidPath string) (string, error) {
     mermaid.initialize({ startOnLoad: false, securityLevel: 'strict', theme: 'default' });
     for (let index = 0; index < sources.length; index += 1) {
       try {
-        const { svg } = await mermaid.render('lore-master-diagram-' + index, sources[index]);
+        const { svg } = await mermaid.render('loregic-diagram-' + index, sources[index]);
         const holder = document.createElement('script');
-        holder.type = 'text/lore-master-svg';
+        holder.type = 'text/loregic-svg';
         holder.setAttribute('data-index', String(index));
         holder.textContent = svg;
         document.body.appendChild(holder);

@@ -3,9 +3,9 @@ package syncexecution
 import (
 	"fmt"
 
-	"lore-master/libs/documentation-sync/documentconversion"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
+	"loregic/libs/documentation-sync/documentconversion"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
 )
 
 // PreparePages converts every document and hashes the files its page shows. titles

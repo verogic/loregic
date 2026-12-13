@@ -1,6 +1,6 @@
 package siterender
 
-// BuiltinTemplate is the template LoreMaster ships under name: default, minimal, handbook or
+// BuiltinTemplate is the template loregic ships under name: default, minimal, handbook or
 // headless. ok is false for any other name.
 func BuiltinTemplate(name string) (Template, bool) {
 	switch name {

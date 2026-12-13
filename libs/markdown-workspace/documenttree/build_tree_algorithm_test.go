@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
 )
 
 func parsed(t *testing.T, files map[string]string) []documentparsing.MarkdownDocument {
@@ -40,11 +40,11 @@ func TestBuildTreeMixesEveryRule(t *testing.T) {
 		"02-usage.md":               "# Usage\n",
 		"01-install.md":             "# Install\n",
 		"zeta.md":                   "# Alpha\n",
-		"changelog.md":              "<!-- lore-master\ntitle: Release notes\n-->\n# Changelog\n",
+		"changelog.md":              "<!-- loregic\ntitle: Release notes\n-->\n# Changelog\n",
 		"docs/index.md":             "# Docs\n",
 		"docs/guide.md":             "# Guide\n",
-		"docs/faq.md":               "<!-- lore-master\nparent: ../readme.architecture.md\n-->\n# FAQ\n",
-		"docs/broken.md":            "<!-- lore-master\nparent: ./missing.md\n-->\n# Broken parent\n",
+		"docs/faq.md":               "<!-- loregic\nparent: ../readme.architecture.md\n-->\n# FAQ\n",
+		"docs/broken.md":            "<!-- loregic\nparent: ./missing.md\n-->\n# Broken parent\n",
 	})
 	tree, err := BuildTree(documents)
 	if err != nil {
@@ -73,10 +73,10 @@ func TestBuildTreeMixesEveryRule(t *testing.T) {
 
 func TestBuildTreeRejectsParentCycles(t *testing.T) {
 	documents := parsed(t, map[string]string{
-		"a.md":        "<!-- lore-master\nparent: b.md\n-->\n# A\n",
-		"b.md":        "<!-- lore-master\nparent: a.md\n-->\n# B\n",
-		"c.md":        "<!-- lore-master\nparent: a.md\n-->\n# Leads into the cycle\n",
-		"x/README.md": "<!-- lore-master\nparent: y/deep.md\n-->\n# X\n",
+		"a.md":        "<!-- loregic\nparent: b.md\n-->\n# A\n",
+		"b.md":        "<!-- loregic\nparent: a.md\n-->\n# B\n",
+		"c.md":        "<!-- loregic\nparent: a.md\n-->\n# Leads into the cycle\n",
+		"x/README.md": "<!-- loregic\nparent: y/deep.md\n-->\n# X\n",
 		"x/y/deep.md": "# Deep, under x/README.md by rule 3\n",
 		"fine.md":     "# Fine\n",
 	})

@@ -26,7 +26,7 @@ func TestParseReadsGoStyleReportsWithFailuresErrorsAndSkips(t *testing.T) {
 	}
 
 	parsing := suites[0]
-	if parsing.Name != "lore-master/libs/markdown-workspace/documentparsing" || parsing.Source != "reports/go-junit.xml" || parsing.Timestamp != "2026-10-08T21:00:00+01:00" {
+	if parsing.Name != "loregic/libs/markdown-workspace/documentparsing" || parsing.Source != "reports/go-junit.xml" || parsing.Timestamp != "2026-10-08T21:00:00+01:00" {
 		t.Fatalf("suite %+v", parsing)
 	}
 	if parsing.Tests != 3 || parsing.Passes() != 1 || parsing.Failures != 1 || parsing.Errors != 0 || parsing.SkippedCount != 1 {

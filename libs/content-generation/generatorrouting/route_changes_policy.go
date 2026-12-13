@@ -5,9 +5,9 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/code-notes/commentsyntax"
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/content-generation/inputselection"
+	"loregic/libs/code-notes/commentsyntax"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/inputselection"
 )
 
 // Plan is what a batch of changed files calls for.

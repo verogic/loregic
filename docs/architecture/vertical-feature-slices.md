@@ -47,7 +47,7 @@ Deciding, in order, stop at the first yes: transport → `handler`; coordinates 
 `repository`; vendor → `client`; runtime state → `store`. None → rethink the
 responsibility; never invent a bucket.
 
-## TypeScript (`apps/lore-master-vscode/src`)
+## TypeScript (`apps/loregic-vscode/src`)
 
 - `<kebab-name>.<role>.ts`; tests `<basename>.spec.ts` beside the file; `fixtures/` for
   test data only.
@@ -57,7 +57,7 @@ responsibility; never invent a bucket.
   `main.ts`, not `extension.ts`.
 - Code outside `src/` (the `integration/` suites, `test/vscode.stub.ts`) is not bound.
 
-## Go (`apps/lore-master-engine`, `libs/*`)
+## Go (`apps/loregic-engine`, `libs/*`)
 
 | Rule | Go translation |
 |---|---|

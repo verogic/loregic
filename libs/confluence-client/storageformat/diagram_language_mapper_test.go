@@ -12,7 +12,7 @@ func TestD2DiagramIsAPictureAboveItsMarkedSourceAndReadsBack(t *testing.T) {
 		if err != nil {
 			t.Fatalf("mode %d: %v", mode, err)
 		}
-		for _, want := range []string{`ac:alt="D2 diagram"`, `ri:filename="d2-abc.svg"`, `<ac:parameter ac:name="lore-master">d2</ac:parameter>`} {
+		for _, want := range []string{`ac:alt="D2 diagram"`, `ri:filename="d2-abc.svg"`, `<ac:parameter ac:name="loregic">d2</ac:parameter>`} {
 			if !strings.Contains(storage, want) {
 				t.Fatalf("mode %d: storage lacks %s:\n%s", mode, want, storage)
 			}

@@ -8,7 +8,7 @@ import (
 	"sync/atomic"
 	"testing"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 // fakeRenderer answers every story with a PNG named after it, and counts the calls.

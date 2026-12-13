@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 func settingsWithOutput(space string, prefix string) workspacesettings.Settings {
@@ -46,7 +46,7 @@ func TestAWorkspaceFileReceivesTheConfigurationAndNoVSCodeFolderIsCreated(t *tes
 	}
 	saved, _ := os.ReadFile(workspaceFile)
 	text := string(saved)
-	for _, want := range []string{"// the folders", "// keep this", `"editor.tabSize": 2`, `"loreMaster.outputs"`, `"space": "AUT"`} {
+	for _, want := range []string{"// the folders", "// keep this", `"editor.tabSize": 2`, `"loregic.outputs"`, `"space": "AUT"`} {
 		if !strings.Contains(text, want) {
 			t.Fatalf("missing %q in\n%s", want, text)
 		}
@@ -76,7 +76,7 @@ func TestASecondSaveReplacesTheOutputsInTheWorkspaceFileInPlace(t *testing.T) {
 	}
 
 	saved, _ := os.ReadFile(workspaceFile)
-	if strings.Count(string(saved), `"loreMaster.outputs"`) != 1 || strings.Contains(string(saved), "AUT") || !strings.Contains(string(saved), `"space": "OPS"`) {
+	if strings.Count(string(saved), `"loregic.outputs"`) != 1 || strings.Contains(string(saved), "AUT") || !strings.Contains(string(saved), `"space": "OPS"`) {
 		t.Fatalf("workspace file:\n%s", saved)
 	}
 }
@@ -122,7 +122,7 @@ func TestAFolderThatAlreadyHoldsTheConfigurationKeepsIt(t *testing.T) {
 	workspaceFile := filepath.Join(t.TempDir(), "app.code-workspace")
 	writeSettings(t, workspaceFile, `{"folders": [{"path": "."}], "settings": {}}`)
 	t.Setenv(WorkspaceFileVariable, workspaceFile)
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.ignore": ["drafts/"]}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.ignore": ["drafts/"]}`)
 
 	target, err := SaveConfiguration(root, settingsWithOutput("AUT", "QM"))
 	if err != nil {
@@ -174,7 +174,7 @@ func TestSettingsInTheWorkspaceFileAreNotCopiedIntoWhatIsWritten(t *testing.T) {
 	root := t.TempDir()
 	t.Setenv(UserSettingsOverrideVariable, filepath.Join(t.TempDir(), "none.json"))
 	workspaceFile := filepath.Join(t.TempDir(), "app.code-workspace")
-	writeSettings(t, workspaceFile, `{"folders": [{"path": "."}], "settings": {"loreMaster.defaults.mermaidMode": "code", "loreMaster.defaults.titlePrefix": "QM"}}`)
+	writeSettings(t, workspaceFile, `{"folders": [{"path": "."}], "settings": {"loregic.defaults.mermaidMode": "code", "loregic.defaults.titlePrefix": "QM"}}`)
 	t.Setenv(WorkspaceFileVariable, workspaceFile)
 	settings := settingsWithOutput("AUT", "QM")
 	settings.Outputs[0].MermaidMode = "code"
@@ -184,7 +184,7 @@ func TestSettingsInTheWorkspaceFileAreNotCopiedIntoWhatIsWritten(t *testing.T) {
 	}
 
 	saved, _ := os.ReadFile(workspaceFile)
-	outputs := string(saved)[strings.Index(string(saved), `"loreMaster.outputs"`):]
+	outputs := string(saved)[strings.Index(string(saved), `"loregic.outputs"`):]
 	if strings.Contains(outputs, "mermaidMode") || strings.Contains(outputs, "titlePrefix") {
 		t.Fatalf("inherited values were written into the outputs:\n%s", saved)
 	}

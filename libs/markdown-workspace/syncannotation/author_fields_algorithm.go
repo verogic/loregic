@@ -7,7 +7,7 @@ import (
 
 // AuthorFields is the annotation with only what the author owns: the title and parent
 // overrides, the generator marker and any key this version does not know. Everything the
-// sync records (page id, version, hashes) is left out; it lives in lore-master.json.
+// sync records (page id, version, hashes) is left out; it lives in loregic.json.
 func AuthorFields(annotation Annotation) Annotation {
 	return Annotation{
 		Title: annotation.Title, Parent: annotation.Parent, Generated: annotation.Generated,

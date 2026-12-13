@@ -2,18 +2,18 @@ package editorsettings
 
 import "strings"
 
-// keyPrefix is what every LoreMaster setting starts with in settings.json.
-const keyPrefix = "loreMaster."
+// keyPrefix is what every loregic setting starts with in settings.json.
+const keyPrefix = "loregic."
 
 // The settings that carry configuration. Everything else under keyPrefix is either an
 // editor-only preference (extensionOnlyKeys) or a mistake.
 const (
-	keyOutputs         = "loreMaster.outputs"
-	keyIgnore          = "loreMaster.ignore"
-	keySkipGitignored  = "loreMaster.skipGitignored"
-	keyGenerators      = "loreMaster.generators"
-	keyConfluenceURL   = "loreMaster.confluence.baseUrl"
-	keyDefaultsPrefix  = "loreMaster.defaults."
+	keyOutputs         = "loregic.outputs"
+	keyIgnore          = "loregic.ignore"
+	keySkipGitignored  = "loregic.skipGitignored"
+	keyGenerators      = "loregic.generators"
+	keyConfluenceURL   = "loregic.confluence.baseUrl"
+	keyDefaultsPrefix  = "loregic.defaults."
 	keyDefaultsDirect  = keyDefaultsPrefix + "direction"
 	keyDefaultsMermaid = keyDefaultsPrefix + "mermaidMode"
 	keyDefaultsLink    = keyDefaultsPrefix + "linkMode"
@@ -30,7 +30,7 @@ var configKeys = map[string]bool{
 // extensionOnlyKeys are the editor extension's own preferences; they are not part of the
 // configuration and are ignored here.
 var extensionOnlyKeys = []string{
-	"loreMaster.engine.", "loreMaster.credentials.", "loreMaster.pages.", "loreMaster.export.", "loreMaster.markdown.", "loreMaster.preview.", "loreMaster.diagrams.", "loreMaster.notes.", "loreMaster.generateBeforeSync", "loreMaster.runPrepareSteps", "loreMaster.watchDebounceSeconds",
+	"loregic.engine.", "loregic.credentials.", "loregic.pages.", "loregic.export.", "loregic.markdown.", "loregic.preview.", "loregic.diagrams.", "loregic.notes.", "loregic.generateBeforeSync", "loregic.runPrepareSteps", "loregic.watchDebounceSeconds",
 }
 
 func isExtensionOnly(key string) bool {

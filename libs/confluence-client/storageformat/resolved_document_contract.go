@@ -112,7 +112,7 @@ type Mermaid struct {
 	SVG string
 }
 
-// diagramLanguages are the languages a diagram can be in: the values of the lore-master marker
+// diagramLanguages are the languages a diagram can be in: the values of the loregic marker
 // a code macro carries when it is a diagram's source.
 var diagramLanguages = []string{"mermaid", "d2"}
 

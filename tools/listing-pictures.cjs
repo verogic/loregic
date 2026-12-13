@@ -2,7 +2,7 @@
 // with headless Chrome, Chromium or Edge. The Marketplace refuses SVG in a README, hence PNG.
 //
 //   node tools/listing-pictures.cjs            # all of them
-//   LORE_MASTER_BROWSER=/path/to/chrome node tools/listing-pictures.cjs
+//   LOREGIC_BROWSER=/path/to/chrome node tools/listing-pictures.cjs
 
 const { execFileSync } = require('node:child_process')
 const fs = require('node:fs')
@@ -19,7 +19,7 @@ const pictures = [
 ]
 
 const candidates = [
-  process.env.LORE_MASTER_BROWSER,
+  process.env.LOREGIC_BROWSER,
   'C:/Program Files/Google/Chrome/Application/chrome.exe',
   'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
   '/usr/bin/google-chrome',
@@ -28,7 +28,7 @@ const candidates = [
 ].filter(Boolean)
 const browser = candidates.find(candidate => fs.existsSync(candidate))
 if (!browser) {
-  throw new Error('No Chrome, Chromium or Edge found; set LORE_MASTER_BROWSER.')
+  throw new Error('No Chrome, Chromium or Edge found; set LOREGIC_BROWSER.')
 }
 
 for (const { name, height } of pictures) {

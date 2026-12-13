@@ -23,7 +23,7 @@ func browserOrSkip(t *testing.T) string {
 }
 
 func TestHeightIsReadBackFromTheDump(t *testing.T) {
-	height, found := pageHeight(`<head><meta name="lore-master-height" content="1234"></head>`)
+	height, found := pageHeight(`<head><meta name="loregic-height" content="1234"></head>`)
 	if !found || height != 1234 {
 		t.Fatalf("got %d, %v", height, found)
 	}
@@ -82,7 +82,7 @@ func TestWithoutABrowserTheErrorSaysWhatToDo(t *testing.T) {
 // bundledMermaid is the library the editor extension ships, which exists once the extension has been built.
 func bundledMermaid(t *testing.T) string {
 	t.Helper()
-	path, err := filepath.Abs(filepath.Join("..", "..", "..", "apps", "lore-master-vscode", "dist", "assets", "webview", "mermaid.min.js"))
+	path, err := filepath.Abs(filepath.Join("..", "..", "..", "apps", "loregic-vscode", "dist", "assets", "webview", "mermaid.min.js"))
 	if err != nil {
 		t.Fatal(err)
 	}

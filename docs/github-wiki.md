@@ -35,17 +35,17 @@ Without it the publish stops with a message saying so.
 
 ## What is left alone
 
-A wiki is edited by people too, so LoreMaster never owns the folder. It records the files it
-wrote in `.lore-master-wiki` and, on the next publish, replaces or removes only those. A page
+A wiki is edited by people too, so loregic never owns the folder. It records the files it
+wrote in `.loregic-wiki` and, on the next publish, replaces or removes only those. A page
 somebody wrote on GitHub survives, unless a document of yours has the same page name, in which
 case yours replaces it.
 
 ## Commands
 
 ```bash
-lore-master-engine pages check   --output N [--exit-code]   # would a publish change anything?
-lore-master-engine pages publish --output N
-lore-master-engine pages build   --out DIR --output N        # the pages, into a local folder
+loregic-engine pages check   --output N [--exit-code]   # would a publish change anything?
+loregic-engine pages publish --output N
+loregic-engine pages build   --out DIR --output N        # the pages, into a local folder
 ```
 
 In VS Code the same output appears in the Sync view, **Sync** publishes it and

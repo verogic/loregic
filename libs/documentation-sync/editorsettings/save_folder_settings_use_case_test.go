@@ -5,13 +5,13 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 func TestSaveFolderSettingsRoundTripsAndDoesNotCopyInheritedValues(t *testing.T) {
 	root := t.TempDir()
 	user := t.TempDir() + "/settings.json"
-	writeSettings(t, user, `{"loreMaster.confluence.baseUrl": "https://user.atlassian.net/wiki", "loreMaster.defaults.mermaidMode": "code"}`)
+	writeSettings(t, user, `{"loregic.confluence.baseUrl": "https://user.atlassian.net/wiki", "loregic.defaults.mermaidMode": "code"}`)
 	t.Setenv(UserSettingsOverrideVariable, user)
 	writeSettings(t, FolderSettingsPath(root), "{\n  // keep me\n  \"editor.tabSize\": 2\n}\n")
 
@@ -59,7 +59,7 @@ func TestSaveFolderSettingsRoundTripsAndDoesNotCopyInheritedValues(t *testing.T)
 func TestSaveFolderSettingsKeepsAnOutputsOwnBaseURLAndDropsClearedLists(t *testing.T) {
 	root := t.TempDir()
 	t.Setenv(UserSettingsOverrideVariable, t.TempDir()+"/none.json")
-	writeSettings(t, FolderSettingsPath(root), `{"loreMaster.ignore": ["old/"]}`)
+	writeSettings(t, FolderSettingsPath(root), `{"loregic.ignore": ["old/"]}`)
 
 	settings := workspacesettings.Settings{
 		Version: workspacesettings.CurrentVersion,
@@ -77,7 +77,7 @@ func TestSaveFolderSettingsKeepsAnOutputsOwnBaseURLAndDropsClearedLists(t *testi
 	if !strings.Contains(text, "https://other.example.com/wiki") || !strings.Contains(text, `"docs"`) {
 		t.Fatalf("lost the output's own values:\n%s", text)
 	}
-	if strings.Contains(text, "loreMaster.ignore") {
+	if strings.Contains(text, "loregic.ignore") {
 		t.Fatalf("a cleared list stayed:\n%s", text)
 	}
 }
@@ -97,7 +97,7 @@ func TestSaveFolderSettingsRefusesInvalidSettings(t *testing.T) {
 func TestSaveFolderSettingsDoesNotCopyTheTitlePrefixDefault(t *testing.T) {
 	root := t.TempDir()
 	user := t.TempDir() + "/settings.json"
-	writeSettings(t, user, `{"loreMaster.confluence.baseUrl": "https://user.atlassian.net/wiki", "loreMaster.defaults.titlePrefix": "Docs"}`)
+	writeSettings(t, user, `{"loregic.confluence.baseUrl": "https://user.atlassian.net/wiki", "loregic.defaults.titlePrefix": "Docs"}`)
 	t.Setenv(UserSettingsOverrideVariable, user)
 
 	settings := workspacesettings.Settings{
