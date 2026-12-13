@@ -191,20 +191,19 @@ jobs:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node tools/engine-release-assets.cjs
       # Open VSX (VSCodium, Cursor, Windsurf, Gitpod, Theia): the same platform-specific
-      # .vsix files the release just packaged. Skips itself when the OVSX_PAT secret is missing, so
-      # nothing changes until the token is added. The namespace is created once with
-      # 'npx ovsx create-namespace verogic -p <token>'.
+      # .vsix files the release just packaged. Publishes with trusted publishing (#560): ovsx
+      # exchanges this job's OIDC token for a short-lived token, so no secret is stored. Set up
+      # once: the verogic namespace on open-vsx.org, a trusted publisher there for
+      # verogic/loregic and ci.yml, then the repository variable OPEN_VSX_PUBLISH=true. Until
+      # that variable is set, the step does nothing.
       - name: Publish to Open VSX
-        if: ${{ github.event_name == 'push' && github.ref_name == 'main' }}
-        env:
-          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        if: ${{ github.event_name == 'push' && github.ref_name == 'main' && vars.OPEN_VSX_PUBLISH == 'true' }}
         run: |
-          if [ -z "$OVSX_PAT" ]; then echo 'No OVSX_PAT secret - skipping Open VSX.'; exit 0; fi
           shopt -s nullglob
           files=(dist/drop/*.vsix)
           if [ ${#files[@]} -eq 0 ]; then echo 'No .vsix to publish.'; exit 0; fi
           for file in "${files[@]}"; do
             base="$(basename "$file" .vsix)"; target="${base#loregic-vscode-}"
-            npx --yes ovsx@1.2.0 publish "$file" --target "$target" --skip-duplicate
+            npx --yes ovsx@1.5.0 publish "$file" --target "$target" --skip-duplicate --trusted-publishing
           done
       # mnci:slot-end after-release
