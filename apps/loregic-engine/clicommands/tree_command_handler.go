@@ -7,8 +7,8 @@ import (
 	"strconv"
 	"strings"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 // treeCommand shows the page tree each output would sync, parents first, with what the files

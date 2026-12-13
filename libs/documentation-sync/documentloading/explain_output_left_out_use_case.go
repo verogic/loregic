@@ -4,8 +4,8 @@ import (
 	"context"
 	"slices"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 // ExplainOutputLeftOut says which Markdown files of the workspace output did not read and why:

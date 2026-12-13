@@ -3,17 +3,17 @@ import type { Generator, GeneratorsRunResult } from '../engine-protocol'
 import { generatorTypeOf } from './generator-type.config'
 import { type GeneratorsViewEngine, readGeneratorSettings } from './generators.use-case'
 
-/** The view id contributed in package.json (inside the LoreMaster view container). */
-export const GENERATORS_VIEW_ID = 'loreMaster.generators'
+/** The view id contributed in package.json (inside the loregic view container). */
+export const GENERATORS_VIEW_ID = 'loregic.generators'
 
-/** One generator of loreMaster.generators, with its position in the list. */
+/** One generator of loregic.generators, with its position in the list. */
 export interface GeneratorNode {
   index:     number
   generator: Generator
 }
 
 /**
- * The LoreMaster "Generators" sidebar view: one row per configured generator, with what it
+ * The loregic "Generators" sidebar view: one row per configured generator, with what it
  * reads and where its pages go, and after a run what it did. Read live from the settings,
  * so it shows the same list the engine will run.
  */
@@ -63,7 +63,7 @@ export class GeneratorsViewProvider implements vscode.TreeDataProvider<Generator
     item.id = `generator:${node.index}`
     item.description = ran === undefined ? `→ ${node.generator.output}` : `→ ${node.generator.output} · ${ran}`
     item.iconPath = new vscode.ThemeIcon(type.icon)
-    item.contextValue = 'loreMasterGenerator'
+    item.contextValue = 'loregicGenerator'
     item.tooltip = [
       type.description,
       `Writes to: ${node.generator.output}`,

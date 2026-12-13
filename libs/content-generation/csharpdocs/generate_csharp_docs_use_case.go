@@ -8,11 +8,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/libs/content-generation/externaltool"
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/content-generation/inputselection"
-	"lore-master/libs/content-generation/languagedetection"
-	"lore-master/libs/content-generation/markdownnormalising"
+	"loregic/libs/content-generation/externaltool"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/inputselection"
+	"loregic/libs/content-generation/languagedetection"
+	"loregic/libs/content-generation/markdownnormalising"
 )
 
 // DefaultTitle heads the index page when the generator is not given one.
@@ -78,7 +78,7 @@ func documentProject(ctx context.Context, runner Runner, workspaceRoot string, p
 	if err != nil {
 		return nil, fmt.Errorf("building %s: %w", path.Join(project.Dir, project.MarkerFile), err)
 	}
-	outDir, err := os.MkdirTemp("", "lore-master-defaultdoc-*")
+	outDir, err := os.MkdirTemp("", "loregic-defaultdoc-*")
 	if err != nil {
 		return nil, err
 	}

@@ -7,10 +7,10 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/libs/documentation-sync/templatereference"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/github-pages/siterender"
-	"lore-master/libs/github-pages/wikirender"
+	"loregic/libs/documentation-sync/templatereference"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/github-pages/siterender"
+	"loregic/libs/github-pages/wikirender"
 )
 
 const (

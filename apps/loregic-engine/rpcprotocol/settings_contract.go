@@ -1,6 +1,6 @@
 package rpcprotocol
 
-// MethodSettingsRead reads the LoreMaster configuration (the loreMaster.* editor settings), with defaults applied: what the editor's
+// MethodSettingsRead reads the loregic configuration (the loregic.* editor settings), with defaults applied: what the editor's
 // first-sync wizard starts from. A file that is not valid settings is an
 // invalid-settings error naming each problem.
 const MethodSettingsRead = "settings/read"
@@ -35,7 +35,7 @@ type SettingsSaveParams struct {
 	Settings      Settings `json:"settings"`
 }
 
-// Settings mirrors the loreMaster.* editor settings.
+// Settings mirrors the loregic.* editor settings.
 type Settings struct {
 	Version int `json:"version"`
 	// SkipGitignored leaves out Markdown the workspace's .gitignore files ignore; absent means true.
@@ -47,7 +47,7 @@ type Settings struct {
 	Outputs    []Output    `json:"outputs"`
 }
 
-// Generator is one generator of the loreMaster.generators setting.
+// Generator is one generator of the loregic.generators setting.
 type Generator struct {
 	Type   string   `json:"type"`
 	Input  []string `json:"input,omitempty"`

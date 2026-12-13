@@ -3,7 +3,7 @@ package documentexport
 import (
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 // mermaidSources lists the Mermaid diagrams of a document, each once, in the order they first appear: the code blocks written

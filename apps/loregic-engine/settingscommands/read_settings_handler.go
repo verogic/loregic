@@ -4,10 +4,10 @@ import (
 	"context"
 	"path/filepath"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // ReadSettings handles settings/read. A file that is not valid settings (bad YAML, an

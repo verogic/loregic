@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 type editorStub struct{ asked []string }

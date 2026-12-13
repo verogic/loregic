@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"lore-master/libs/confluence-client/storageformat"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/confluence-client/storageformat"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // toStorage maps the sync's platform-neutral document onto storageformat's contract,

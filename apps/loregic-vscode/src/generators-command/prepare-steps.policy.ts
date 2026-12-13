@@ -1,4 +1,4 @@
-/** The `loreMaster.runPrepareSteps` setting: whether generators' prepare commands run. */
+/** The `loregic.runPrepareSteps` setting: whether generators' prepare commands run. */
 export type PrepareSetting = 'ask' | 'always' | 'never'
 
 /** What to do with the prepare commands of the generators about to run. */

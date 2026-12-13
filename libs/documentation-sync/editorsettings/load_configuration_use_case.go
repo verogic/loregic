@@ -4,7 +4,7 @@ import (
 	"os"
 	"runtime"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // CurrentUserSettingsPath is where the user's settings.json is on this machine.
@@ -15,7 +15,7 @@ func CurrentUserSettingsPath() string {
 }
 
 // LoadConfiguration is what every consumer of the configuration calls: the editor's
-// settings layers when they hold loreMaster.outputs, otherwise the defaults of a workspace
+// settings layers when they hold loregic.outputs, otherwise the defaults of a workspace
 // not set up yet.
 func LoadConfiguration(workspaceRoot string) (workspacesettings.Loaded, error) {
 	result, err := LoadEditorSettings(workspaceRoot, CurrentUserSettingsPath())

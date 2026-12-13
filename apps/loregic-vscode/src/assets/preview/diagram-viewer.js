@@ -1,5 +1,5 @@
 // Runs inside VS Code's built-in Markdown preview (contributed as `markdown.previewScripts`).
-// Gives every drawn LoreMaster diagram (Mermaid and D2) two hover buttons - enlarge and copy SVG - and an enlarged view
+// Gives every drawn loregic diagram (Mermaid and D2) two hover buttons - enlarge and copy SVG - and an enlarged view
 // with wheel zoom, drag to pan, double-click to reset and Escape to close.
 (function () {
   'use strict'
@@ -10,7 +10,7 @@
   function button (label, title, onClick) {
     const made = document.createElement('button')
     made.type = 'button'
-    made.className = 'loremaster-viewer-button'
+    made.className = 'loregic-viewer-button'
     made.textContent = label
     made.title = title
     made.setAttribute('aria-label', title)
@@ -30,9 +30,9 @@
 
   function enlarge (svg, light) {
     const overlay = document.createElement('div')
-    overlay.className = 'loremaster-viewer-overlay'
+    overlay.className = 'loregic-viewer-overlay'
     const stage = document.createElement('div')
-    stage.className = light ? 'loremaster-viewer-stage loremaster-viewer-light' : 'loremaster-viewer-stage'
+    stage.className = light ? 'loregic-viewer-stage loregic-viewer-light' : 'loregic-viewer-stage'
     const copy = svg.cloneNode(true)
     copy.removeAttribute('width')
     copy.removeAttribute('height')
@@ -54,7 +54,7 @@
     }
 
     const bar = document.createElement('div')
-    bar.className = 'loremaster-viewer-bar'
+    bar.className = 'loregic-viewer-bar'
     bar.append(
       button('+', 'Zoom in', () => zoom(1.25)),
       button('-', 'Zoom out', () => zoom(0.8)),
@@ -65,7 +65,7 @@
     overlay.addEventListener('wheel', event => { event.preventDefault(); zoom(Math.exp(-event.deltaY * 0.002)) }, { passive: false })
     overlay.addEventListener('dblclick', reset)
     overlay.addEventListener('mousedown', event => {
-      if (event.target.closest('.loremaster-viewer-bar')) { return }
+      if (event.target.closest('.loregic-viewer-bar')) { return }
       const startX = event.clientX - x
       const startY = event.clientY - y
       let moved = false
@@ -86,18 +86,18 @@
 
   function decorate (block) {
     const svg = block.querySelector('svg')
-    if (!svg || block.querySelector('.loremaster-viewer-tools')) { return }
+    if (!svg || block.querySelector('.loregic-viewer-tools')) { return }
     const tools = document.createElement('div')
-    tools.className = 'loremaster-viewer-tools'
+    tools.className = 'loregic-viewer-tools'
     tools.append(
-      button('Enlarge', 'Open the diagram enlarged', () => enlarge(svg, block.classList.contains('loremaster-d2'))),
+      button('Enlarge', 'Open the diagram enlarged', () => enlarge(svg, block.classList.contains('loregic-d2'))),
       button('Copy SVG', 'Copy the diagram as SVG', made => copySvg(svg, made)),
     )
     block.appendChild(tools)
   }
 
   function decorateAll () {
-    for (const block of document.querySelectorAll('.loremaster-diagram')) { decorate(block) }
+    for (const block of document.querySelectorAll('.loregic-diagram')) { decorate(block) }
   }
 
   // Diagrams are drawn, redrawn on a theme change, and replaced as the file is edited; decorate whatever shows up.

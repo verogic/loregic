@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"lore-master/libs/content-generation/externaltool"
+	"loregic/libs/content-generation/externaltool"
 )
 
 // Runner runs an external tool. The generator takes one so that tests need no Dart.
@@ -50,7 +50,7 @@ func checkTool(ctx context.Context, runner Runner, workspaceRoot string) error {
 // parseFiles runs dartdoc_json over the project's files (project-relative), a few at a time, and
 // returns every parsed unit. The parsing is syntactic: nothing is analysed or run.
 func parseFiles(ctx context.Context, runner Runner, projectDir string, files []string) ([]unit, error) {
-	scratch, err := os.MkdirTemp("", "lore-master-dartdoc-*")
+	scratch, err := os.MkdirTemp("", "loregic-dartdoc-*")
 	if err != nil {
 		return nil, err
 	}

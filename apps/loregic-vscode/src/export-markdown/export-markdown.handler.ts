@@ -9,8 +9,8 @@ import { markdownTargets, unsavedText } from './export-targets.client'
 import { formatPicks, textFormats } from './format-picks.mapper'
 
 /** The command ids contributed in package.json. */
-export const EXPORT_MARKDOWN_COMMAND = 'loreMaster.exportMarkdown'
-export const COPY_MARKDOWN_AS_COMMAND = 'loreMaster.copyMarkdownAs'
+export const EXPORT_MARKDOWN_COMMAND = 'loregic.exportMarkdown'
+export const COPY_MARKDOWN_AS_COMMAND = 'loregic.copyMarkdownAs'
 
 /** What the export commands are given at registration. */
 export interface ExportCommandDeps {
@@ -28,7 +28,7 @@ function messageOf (error: unknown): string {
 }
 
 function setting<T> (key: string, fallback: T): T {
-  return vscode.workspace.getConfiguration('loreMaster.export').get<T>(key, fallback)
+  return vscode.workspace.getConfiguration('loregic.export').get<T>(key, fallback)
 }
 
 /** The company templates the settings name, as absolute paths: a relative one is looked for in the workspace folder. */
@@ -62,7 +62,7 @@ function printOptions (extensionPath: string | undefined, workspaceRoot: string 
 export async function exportMarkdownCommand (deps: ExportCommandDeps, clicked?: vscode.Uri, selected?: vscode.Uri[]): Promise<void> {
   const targets = await markdownTargets(clicked, selected)
   if (targets.length === 0) {
-    await vscode.window.showInformationMessage('LoreMaster: open a Markdown file, or choose one or a folder in the explorer, to export.')
+    await vscode.window.showInformationMessage('loregic: open a Markdown file, or choose one or a folder in the explorer, to export.')
 
     return
   }
@@ -71,20 +71,20 @@ export async function exportMarkdownCommand (deps: ExportCommandDeps, clicked?: 
   try {
     formats = await listExportFormats(deps.engine)
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${messageOf(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${messageOf(error)}`)
 
     return
   }
   const picked = await vscode.window.showQuickPick(formatPicks(formats, setting<string[]>('formats', ['html'])), {
     canPickMany: true,
-    title:       targets.length === 1 ? `LoreMaster: export ${vscode.workspace.asRelativePath(targets[0])}` : `LoreMaster: export ${targets.length} Markdown files`,
+    title:       targets.length === 1 ? `loregic: export ${vscode.workspace.asRelativePath(targets[0])}` : `loregic: export ${targets.length} Markdown files`,
     placeHolder: 'Choose the formats to export to',
   })
   if (!picked || picked.length === 0) {
     return
   }
 
-  const outcome = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: 'LoreMaster: exporting' }, () => exportAll(deps, targets, picked.map(pick => pick.id)))
+  const outcome = await vscode.window.withProgress({ location: vscode.ProgressLocation.Notification, title: 'loregic: exporting' }, () => exportAll(deps, targets, picked.map(pick => pick.id)))
   await report(deps, outcome)
 }
 
@@ -116,7 +116,7 @@ async function report (deps: ExportCommandDeps, outcome: ExportOutcome): Promise
   }
   if (outcome.failed.length > 0) {
     deps.output.show(true)
-    await vscode.window.showErrorMessage(`LoreMaster: ${outcome.failed.length} export(s) failed. ${outcome.failed[0].message}`)
+    await vscode.window.showErrorMessage(`loregic: ${outcome.failed.length} export(s) failed. ${outcome.failed[0].message}`)
   }
   if (outcome.written.length === 0) {
     return
@@ -124,7 +124,7 @@ async function report (deps: ExportCommandDeps, outcome: ExportOutcome): Promise
 
   const first = vscode.Uri.file(outcome.written[0].path)
   const summary = outcome.written.length === 1 ? `exported ${outcome.written[0].name}` : `exported ${outcome.written.length} files`
-  const answer = await vscode.window.showInformationMessage(`LoreMaster: ${summary}.`, OPEN, SHOW)
+  const answer = await vscode.window.showInformationMessage(`loregic: ${summary}.`, OPEN, SHOW)
   if (answer === OPEN) {
     await vscode.env.openExternal(first)
   } else if (answer === SHOW) {
@@ -139,7 +139,7 @@ async function report (deps: ExportCommandDeps, outcome: ExportOutcome): Promise
 export async function copyMarkdownAsCommand (deps: ExportCommandDeps): Promise<void> {
   const editor = vscode.window.activeTextEditor
   if (editor?.document.languageId !== 'markdown') {
-    await vscode.window.showInformationMessage('LoreMaster: open a Markdown file to copy it.')
+    await vscode.window.showInformationMessage('loregic: open a Markdown file to copy it.')
 
     return
   }
@@ -147,7 +147,7 @@ export async function copyMarkdownAsCommand (deps: ExportCommandDeps): Promise<v
   try {
     const formats = textFormats(await listExportFormats(deps.engine))
     const picked = await vscode.window.showQuickPick(formatPicks(formats, []), {
-      title:       editor.selection.isEmpty ? 'LoreMaster: copy the document as' : 'LoreMaster: copy the selection as',
+      title:       editor.selection.isEmpty ? 'loregic: copy the document as' : 'loregic: copy the selection as',
       placeHolder: 'Choose a format',
     })
     if (!picked) {
@@ -156,8 +156,8 @@ export async function copyMarkdownAsCommand (deps: ExportCommandDeps): Promise<v
     const content = editor.selection.isEmpty ? editor.document.getText() : editor.document.getText(editor.selection)
     const text = await exportDocumentAsText(deps.engine, { path: editor.document.uri.fsPath, content, format: picked.id })
     await vscode.env.clipboard.writeText(text)
-    vscode.window.setStatusBarMessage(`LoreMaster: copied as ${picked.label}`, 4000)
+    vscode.window.setStatusBarMessage(`loregic: copied as ${picked.label}`, 4000)
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${messageOf(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${messageOf(error)}`)
   }
 }

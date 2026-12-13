@@ -8,7 +8,7 @@ import { syncOutputs } from './sync-outputs.use-case'
 import { createSyncUI } from './sync-ui.client'
 
 /** The command id contributed in package.json. */
-export const SYNC_COMMAND = 'loreMaster.sync'
+export const SYNC_COMMAND = 'loregic.sync'
 
 /** What the sync commands are given at registration. */
 export interface SyncCommandDeps {
@@ -23,7 +23,7 @@ export interface SyncCommandDeps {
 export async function sync (deps: SyncCommandDeps, chosenFolder?: string, only?: number[]): Promise<void> {
   const folder = chosenFolder ?? await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder to sync.')
+    await vscode.window.showInformationMessage('loregic: open a folder to sync.')
 
     return
   }

@@ -12,8 +12,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/content-generation/externaltool"
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/externaltool"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 // workspaceWith writes the files, each with the text "x", and TypeDoc and its plugin into the

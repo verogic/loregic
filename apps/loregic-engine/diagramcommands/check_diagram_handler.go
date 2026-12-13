@@ -4,11 +4,11 @@ import (
 	"context"
 	"strings"
 
-	"lore-master/apps/loregic-engine/mermaidrendering"
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/d2rendering"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/apps/loregic-engine/mermaidrendering"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/d2rendering"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // MermaidChecker checks Mermaid source; the engine's browser renderer is one.

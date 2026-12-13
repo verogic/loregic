@@ -35,8 +35,8 @@ export const DEFAULT_RENDER_BUDGET_MS = 20_000
 
 function openEditorPanel (extensionUri: vscode.Uri): { panel: DiagramPanel, mermaidUri: string, cspSource: string } {
   const panel = vscode.window.createWebviewPanel(
-    'loreMasterDiagrams',
-    'LoreMaster diagrams',
+    'loregicDiagrams',
+    'loregic diagrams',
     { viewColumn: vscode.ViewColumn.Beside, preserveFocus: true },
     { enableScripts: true, retainContextWhenHidden: true, localResourceRoots: [vscode.Uri.joinPath(extensionUri, 'dist', 'assets')] },
   )

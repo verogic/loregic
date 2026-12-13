@@ -45,7 +45,7 @@ export async function rollbackSync (deps: RollbackDeps): Promise<void> {
 
   const list = await engine.request<SyncJournalsResult>(SYNC_JOURNALS_METHOD, { workspaceRoot })
   if (list.journals.length === 0) {
-    ui.info('LoreMaster: no sync to roll back in this workspace yet.')
+    ui.info('loregic: no sync to roll back in this workspace yet.')
 
     return
   }
@@ -84,7 +84,7 @@ async function run (deps: RollbackDeps, journal: JournalSummary, sessionId: stri
   const lines = previewLines(preview)
   if (lines.length === 0) {
     ui.report(resultLines(preview))
-    ui.info('LoreMaster: nothing of that sync can be rolled back.')
+    ui.info('loregic: nothing of that sync can be rolled back.')
 
     return
   }
@@ -96,16 +96,16 @@ async function run (deps: RollbackDeps, journal: JournalSummary, sessionId: stri
   ui.report(resultLines(done))
   const skipped = leftAlone(done)
   if (done.complete) {
-    ui.info('LoreMaster: the sync was rolled back.')
+    ui.info('loregic: the sync was rolled back.')
 
     return
   }
   if (skipped > 0 && await ui.confirmForce(`${skipped} page(s) or file(s) were edited after the sync and were left alone. Roll them back too, discarding those edits?`)) {
     const forced = await engine.request<SyncRollbackResult>(SYNC_ROLLBACK_METHOD, { ...base, force: true })
     ui.report(resultLines(forced))
-    ui.info(forced.complete ? 'LoreMaster: the sync was rolled back.' : 'LoreMaster: rolled back what could be; see the LoreMaster output for the rest.')
+    ui.info(forced.complete ? 'loregic: the sync was rolled back.' : 'loregic: rolled back what could be; see the loregic output for the rest.')
 
     return
   }
-  ui.info('LoreMaster: rolled back what could be; see the LoreMaster output for what was left.')
+  ui.info('loregic: rolled back what could be; see the loregic output for what was left.')
 }

@@ -11,14 +11,14 @@ import { createSilentSyncUI } from './silent-sync-ui.client'
 import { isWatchedPath, workspacePath } from './watched-paths.policy'
 
 /** The command id contributed in package.json. */
-export const TOGGLE_WATCH_COMMAND = 'loreMaster.toggleWatch'
+export const TOGGLE_WATCH_COMMAND = 'loregic.toggleWatch'
 
 /** The setting (in seconds) for how long nothing may change before the changes are synced. */
 export const WATCH_DEBOUNCE_SETTING = 'watchDebounceSeconds'
 
 const DEFAULT_DEBOUNCE_SECONDS = 2
 const MAX_BACKOFF_MS = 60_000
-const WATCHING = '$(eye) LoreMaster: watching'
+const WATCHING = '$(eye) loregic: watching'
 
 /** What a running watch holds, so it can be stopped. */
 interface Session {
@@ -34,7 +34,7 @@ interface Session {
  * Watch mode: while it is on, a change to a Markdown file, the settings, or a file a generator
  * reads is synced to the storage on its own once nothing has changed for a moment. Only the
  * generators that read what changed run, and only the pages that changed are synced, without
- * asking anything; the status bar shows what it is doing, and the LoreMaster output channel logs it.
+ * asking anything; the status bar shows what it is doing, and the loregic output channel logs it.
  * The command line's `watch` does the same.
  */
 export class WatchMode implements vscode.Disposable {
@@ -45,26 +45,26 @@ export class WatchMode implements vscode.Disposable {
   private async start (): Promise<void> {
     const folder = await pickWorkspaceFolder()
     if (!folder) {
-      await vscode.window.showInformationMessage('LoreMaster: open a folder to watch it.')
+      await vscode.window.showInformationMessage('loregic: open a folder to watch it.')
 
       return
     }
     try {
       const read = await this.deps.engine.request<SettingsReadResult>(SETTINGS_READ_METHOD, { workspaceRoot: folder })
       if (read.settings.outputs.length === 0) {
-        await vscode.window.showInformationMessage('LoreMaster: set up a storage first (run Sync once); watching needs somewhere to send the pages.')
+        await vscode.window.showInformationMessage('loregic: set up a storage first (run Sync once); watching needs somewhere to send the pages.')
 
         return
       }
     } catch (error) {
-      await vscode.window.showErrorMessage(`LoreMaster: ${messageOf(error)}`)
+      await vscode.window.showErrorMessage(`loregic: ${messageOf(error)}`)
 
       return
     }
 
     const item = vscode.window.createStatusBarItem(vscode.StatusBarAlignment.Left, 0)
     item.command = TOGGLE_WATCH_COMMAND
-    const seconds = vscode.workspace.getConfiguration('loreMaster').get<number>(WATCH_DEBOUNCE_SETTING, DEFAULT_DEBOUNCE_SECONDS)
+    const seconds = vscode.workspace.getConfiguration('loregic').get<number>(WATCH_DEBOUNCE_SETTING, DEFAULT_DEBOUNCE_SECONDS)
     const quietMs = Math.max(1, seconds) * 1000
     const fingerprints = new Map<string, string>()
     const batcher = new ChangeBatcher({
@@ -73,7 +73,7 @@ export class WatchMode implements vscode.Disposable {
       run:          changed => this.run(folder, item, fingerprints, changed),
       onFailure:    (error, retryInMs) => {
         this.log(`failed: ${messageOf(error)}; trying again in ${Math.round(retryInMs / 1000)}s`)
-        item.text = '$(warning) LoreMaster: sync failed, retrying'
+        item.text = '$(warning) loregic: sync failed, retrying'
         item.tooltip = messageOf(error)
       },
     })
@@ -88,7 +88,7 @@ export class WatchMode implements vscode.Disposable {
     this.showWatching(item, folder)
     item.show()
     this.log(`watching ${folder} (syncing after ${quietMs / 1000}s of quiet)`)
-    await vscode.window.showInformationMessage(`LoreMaster is watching ${folder}: changes sync to the storage on their own. Run "Toggle Watch Mode" to stop.`)
+    await vscode.window.showInformationMessage(`loregic is watching ${folder}: changes sync to the storage on their own. Run "Toggle Watch Mode" to stop.`)
   }
 
   private stop (): void {
@@ -120,7 +120,7 @@ export class WatchMode implements vscode.Disposable {
   }
 
   private async run (folder: string, item: vscode.StatusBarItem, fingerprints: Map<string, string>, changed: string[]): Promise<void> {
-    item.text = '$(sync~spin) LoreMaster: syncing'
+    item.text = '$(sync~spin) loregic: syncing'
     this.log(`changed: ${changed.join(', ')}`)
     const ui = createSilentSyncUI(this.deps.output)
     const applied = await applyChanges({
@@ -156,7 +156,7 @@ export class WatchMode implements vscode.Disposable {
   async toggle (): Promise<void> {
     if (this.session) {
       this.stop()
-      await vscode.window.showInformationMessage('LoreMaster: stopped watching.')
+      await vscode.window.showInformationMessage('loregic: stopped watching.')
 
       return
     }

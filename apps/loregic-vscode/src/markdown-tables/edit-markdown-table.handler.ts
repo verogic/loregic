@@ -5,19 +5,19 @@ import { formatAllTables } from './format-table.algorithm'
 
 /** The command ids contributed in package.json, by what they do. */
 export const TABLE_COMMANDS: Record<TableOperation, string> = {
-  format:            'loreMaster.markdown.formatTable',
-  nextCell:          'loreMaster.markdown.tableNextCell',
-  previousCell:      'loreMaster.markdown.tablePreviousCell',
-  insertRowAbove:    'loreMaster.markdown.tableInsertRowAbove',
-  insertRowBelow:    'loreMaster.markdown.tableInsertRowBelow',
-  deleteRow:         'loreMaster.markdown.tableDeleteRow',
-  insertColumnLeft:  'loreMaster.markdown.tableInsertColumnLeft',
-  insertColumnRight: 'loreMaster.markdown.tableInsertColumnRight',
-  deleteColumn:      'loreMaster.markdown.tableDeleteColumn',
+  format:            'loregic.markdown.formatTable',
+  nextCell:          'loregic.markdown.tableNextCell',
+  previousCell:      'loregic.markdown.tablePreviousCell',
+  insertRowAbove:    'loregic.markdown.tableInsertRowAbove',
+  insertRowBelow:    'loregic.markdown.tableInsertRowBelow',
+  deleteRow:         'loregic.markdown.tableDeleteRow',
+  insertColumnLeft:  'loregic.markdown.tableInsertColumnLeft',
+  insertColumnRight: 'loregic.markdown.tableInsertColumnRight',
+  deleteColumn:      'loregic.markdown.tableDeleteColumn',
 }
 
 /** The context key that says the cursor is in a table, so Tab moves between its cells there. */
-export const IN_TABLE_CONTEXT = 'loreMaster.markdown.inTable'
+export const IN_TABLE_CONTEXT = 'loregic.markdown.inTable'
 
 /** Does one operation to the table at the cursor; Tab and Shift+Tab fall back to their usual job outside a table. */
 export async function editMarkdownTable (operation: TableOperation): Promise<void> {

@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/content-generation/generatorregistry"
+	"loregic/libs/content-generation/generatorregistry"
 )
 
 func TestListGeneratorsNamesEveryGeneratorTheEngineHas(t *testing.T) {

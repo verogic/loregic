@@ -5,8 +5,8 @@ import (
 	"flag"
 	"fmt"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 // syncOptions are the flags of the sync command.
@@ -112,7 +112,7 @@ func runSync(ctx context.Context, env Environment, engine *connection, parsed co
 		return ExitFailed
 	}
 	if len(outputs) == 0 {
-		_, _ = fmt.Fprintln(env.Stderr, "error: there is no configured output to sync; run a sync from an editor first, or set loreMaster.outputs in .vscode/settings.json (or pass --settings)")
+		_, _ = fmt.Fprintln(env.Stderr, "error: there is no configured output to sync; run a sync from an editor first, or set loregic.outputs in .vscode/settings.json (or pass --settings)")
 
 		return ExitFailed
 	}

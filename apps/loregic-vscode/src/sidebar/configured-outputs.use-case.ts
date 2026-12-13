@@ -24,7 +24,7 @@ export interface OutputsEngine {
 /**
  * An output shows in the lists once it is configured: every setting its platform's description
  * requires is filled (the blank scaffold of a fresh workspace is hidden). One the description does not
- * know is shown, so a project written for a newer LoreMaster is not hidden from its user.
+ * know is shown, so a project written for a newer loregic is not hidden from its user.
  */
 export function isConfiguredOutput (description: ConfigDescription, output: Output): boolean {
   const platform = platformOf(description, output)

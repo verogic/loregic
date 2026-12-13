@@ -4,11 +4,11 @@ import (
 	"context"
 	"path/filepath"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/agentinstructions"
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/agentinstructions"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 // AgentInstructions handles agent/instructions. Settings that are not valid are an

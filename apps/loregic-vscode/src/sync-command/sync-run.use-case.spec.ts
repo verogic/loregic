@@ -133,7 +133,7 @@ describe('syncConfluenceOutput', () => {
 
     expect(ui.steps.map(step => step.message)).toEqual([`connecting to ${meta.baseUrl}`, 'reading the workspace and checking each page', 'writing'])
     expect(ui.reported[0]).toEqual(['written   A'])
-    expect(ui.statuses).toEqual(['LoreMaster: synced 1 page(s)'])
+    expect(ui.statuses).toEqual(['loregic: synced 1 page(s)'])
     expect((engine.calls.find(call => call.method === SYNC_PLAN_METHOD)?.params as { output: number }).output).toBe(0)
     expect(engine.calls.at(-1)?.method).toBe(SESSION_CLOSE_METHOD)
   })

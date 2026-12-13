@@ -2,11 +2,11 @@ import * as vscode from 'vscode'
 import { resolveEngineBinary } from '../engine-process'
 
 /** The id shared with package.json's contributes.mcpServerDefinitionProviders entry. */
-export const MCP_PROVIDER_ID = 'loreMaster.engine'
+export const MCP_PROVIDER_ID = 'loregic.engine'
 
 /**
  * Registers the bundled engine's `--mcp` mode as an MCP server, so the editor's AI agent
- * learns LoreMaster's documentation rules with no setup. The server points at the same
+ * learns loregic's documentation rules with no setup. The server points at the same
  * engine binary the sync uses and at the open workspace; it is re-advertised when the
  * workspace folders change. The returned disposable tears everything down on deactivate.
  */
@@ -32,7 +32,7 @@ export function buildServerDefinition (context: vscode.ExtensionContext): vscode
   const command = resolveEngineBinary({
     platform:       process.platform,
     extensionPath:  context.extensionPath,
-    configuredPath: vscode.workspace.getConfiguration('loreMaster').get<string>('engine.path'),
+    configuredPath: vscode.workspace.getConfiguration('loregic').get<string>('engine.path'),
   })
   const workspaceRoot = vscode.workspace.workspaceFolders?.[0]?.uri.fsPath
 
@@ -41,7 +41,7 @@ export function buildServerDefinition (context: vscode.ExtensionContext): vscode
     args.push('--workspace', workspaceRoot)
   }
 
-  const definition = new vscode.McpStdioServerDefinition('LoreMaster', command, args)
+  const definition = new vscode.McpStdioServerDefinition('loregic', command, args)
   if (workspaceRoot !== undefined) {
     definition.cwd = vscode.Uri.file(workspaceRoot)
   }

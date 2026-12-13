@@ -7,7 +7,7 @@ const indented = (lines: string[], spaces: number): string[] => lines.map(line =
 /** The Bitbucket Pipelines file for these needs. */
 export function renderBitbucketPipelines (needs: CiNeeds): string {
   const lines: string[] = [
-    '# LoreMaster: syncs the repository documentation. Bitbucket reads one file, bitbucket-pipelines.yml: if you already',
+    '# loregic: syncs the repository documentation. Bitbucket reads one file, bitbucket-pipelines.yml: if you already',
     '# have pipelines, copy this step into yours instead of replacing the file.',
     'image: atlassian/default-image:4',
     '',
@@ -15,7 +15,7 @@ export function renderBitbucketPipelines (needs: CiNeeds): string {
     '  branches:',
     '    main:',
     '      - step:',
-    '          name: Sync the documentation with LoreMaster',
+    '          name: Sync the documentation with loregic',
     '          condition:',
     '            changesets:',
     '              includePaths:',
@@ -33,8 +33,8 @@ export function renderBitbucketPipelines (needs: CiNeeds): string {
 
   lines.push(
     '            - |',
-    `              export LORE_MASTER_VERSION='${needs.version}'`,
-    ...indented(installEngineLines('$LORE_MASTER_VERSION'), 14),
+    `              export LOREGIC_VERSION='${needs.version}'`,
+    ...indented(installEngineLines('$LOREGIC_VERSION'), 14),
     `            - ./${ENGINE_BINARY} ${needs.command}`,
   )
   if (needs.commitsAnnotations) {

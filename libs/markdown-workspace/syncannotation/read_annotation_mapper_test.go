@@ -13,7 +13,7 @@ func TestReadWithoutAnnotation(t *testing.T) {
 	for name, content := range map[string]string{
 		"plain":                  "# Title\n\nText\n",
 		"bom and crlf":           bom + "# Title\r\n",
-		"comment that is not it": "<!-- lore-masterful -->\n# Title\n",
+		"comment that is not it": "<!-- loregicful -->\n# Title\n",
 		"empty":                  "",
 	} {
 		t.Run(name, func(t *testing.T) {
@@ -32,7 +32,7 @@ func TestReadWithoutAnnotation(t *testing.T) {
 }
 
 func TestReadParsesEveryKey(t *testing.T) {
-	content := "<!-- lore-master\r\n" +
+	content := "<!-- loregic\r\n" +
 		"title:   Overridden title  \r\n" +
 		"platform: confluence\r\n" +
 		"base-url: https://acme.atlassian.net/wiki\r\n" +
@@ -70,13 +70,13 @@ func TestReadParsesEveryKey(t *testing.T) {
 	if document.Layout != (Layout{ByteOrderMark: true, LineEnding: "\r\n"}) {
 		t.Fatalf("layout %+v", document.Layout)
 	}
-	if want := []string{`the lore-master annotation has an unknown key "owner"; it is kept as is`}; !reflect.DeepEqual(document.Warnings, want) {
+	if want := []string{`the loregic annotation has an unknown key "owner"; it is kept as is`}; !reflect.DeepEqual(document.Warnings, want) {
 		t.Fatalf("warnings %q", document.Warnings)
 	}
 }
 
 func TestReadFindsTheAnnotationAfterFrontMatter(t *testing.T) {
-	document, err := Read([]byte("---\ntags: [a]\n---\n<!-- lore-master\npage-id: 9\n-->\n# Title\n"))
+	document, err := Read([]byte("---\ntags: [a]\n---\n<!-- loregic\npage-id: 9\n-->\n# Title\n"))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -90,13 +90,13 @@ func TestReadFindsTheAnnotationAfterFrontMatter(t *testing.T) {
 
 func TestReadRejectsAnAnnotationItCannotTrust(t *testing.T) {
 	cases := map[string]struct{ content, message string }{
-		"unclosed":         {"<!-- lore-master\npage-id: 1\n# Title\n", `the lore-master annotation opened on line 1 is never closed with "-->"`},
-		"not key value":    {"<!-- lore-master\npage-id 1\n-->\n", `line 2 of the lore-master annotation is not "key: value": "page-id 1"`},
-		"key with a space": {"<!-- lore-master\npage id: 1\n-->\n", `line 2 of the lore-master annotation is not "key: value": "page id: 1"`},
-		"repeated key":     {"---\na: b\n---\n<!-- lore-master\npage-id: 1\npage-id: 2\n-->\n", `line 6 of the lore-master annotation repeats the key "page-id"`},
-		"version":          {"<!-- lore-master\nversion: seven\n-->\n", `the lore-master annotation's "version" value "seven" is invalid`},
-		"synced-at":        {"<!-- lore-master\nsynced-at: yesterday\n-->\n", `the lore-master annotation's "synced-at" value "yesterday" is invalid`},
-		"attachments":      {"<!-- lore-master\nattachments: a.svg\n-->\n", `the lore-master annotation's "attachments" value "a.svg" is invalid`},
+		"unclosed":         {"<!-- loregic\npage-id: 1\n# Title\n", `the loregic annotation opened on line 1 is never closed with "-->"`},
+		"not key value":    {"<!-- loregic\npage-id 1\n-->\n", `line 2 of the loregic annotation is not "key: value": "page-id 1"`},
+		"key with a space": {"<!-- loregic\npage id: 1\n-->\n", `line 2 of the loregic annotation is not "key: value": "page id: 1"`},
+		"repeated key":     {"---\na: b\n---\n<!-- loregic\npage-id: 1\npage-id: 2\n-->\n", `line 6 of the loregic annotation repeats the key "page-id"`},
+		"version":          {"<!-- loregic\nversion: seven\n-->\n", `the loregic annotation's "version" value "seven" is invalid`},
+		"synced-at":        {"<!-- loregic\nsynced-at: yesterday\n-->\n", `the loregic annotation's "synced-at" value "yesterday" is invalid`},
+		"attachments":      {"<!-- loregic\nattachments: a.svg\n-->\n", `the loregic annotation's "attachments" value "a.svg" is invalid`},
 	}
 	for name, tc := range cases {
 		t.Run(name, func(t *testing.T) {

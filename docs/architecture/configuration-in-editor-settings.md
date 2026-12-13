@@ -7,13 +7,13 @@ Status: accepted (2026-10-11). Issue: #308. Supersedes the "Config file" decisio
 
 `.lore-master.yaml` is the only place the interesting options live, and opening it shows
 bare keys: no explanation, no allowed values, no schema, no completion. The extension
-already has a few `loreMaster.*` settings, so there are two configuration surfaces and the
+already has a few `loregic.*` settings, so there are two configuration surfaces and the
 richer one is the poorer to use. Values that belong to the person, not the project (the
 Confluence base URL, the edition, the e-mail), have to be repeated in every workspace.
 
 ## Decision
 
-The editor's settings are the source of truth. Every option is a contributed `loreMaster.*`
+The editor's settings are the source of truth. Every option is a contributed `loregic.*`
 setting with a description, allowed values and a default; the structured ones (outputs,
 generators) carry a JSON Schema so `settings.json` also gives hover, completion and
 validation.
@@ -25,14 +25,14 @@ Standard VS Code layering, most specific wins:
 **folder > workspace > user > default**
 
 A base URL set once in User settings is inherited by every workspace and overridden only
-where a workspace or folder says otherwise. `loreMaster.confluence.baseUrl` is a top-level
+where a workspace or folder says otherwise. `loregic.confluence.baseUrl` is a top-level
 default; an output may override it.
 
 ### Secrets
 
 Tokens and PATs never go in settings (plaintext, uploaded by Settings Sync, committed when
 in workspace settings). They stay in the editor's secret store, keyed by base URL
-(`loreMaster.credential.<baseUrl>`), which is per user and shared by every workspace.
+(`loregic.credential.<baseUrl>`), which is per user and shared by every workspace.
 
 ### Who reads what
 

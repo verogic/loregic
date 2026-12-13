@@ -12,7 +12,7 @@ import (
 	cdpruntime "github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 var parseErrorLine = regexp.MustCompile(`(?i)\bline (\d+)`)

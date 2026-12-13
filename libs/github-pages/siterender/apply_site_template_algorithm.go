@@ -11,7 +11,7 @@ import (
 var placeholder = regexp.MustCompile(`\{\{\s*([A-Za-z_]+)\s*\}\}`)
 
 // ShellProblems says what is wrong with a template's HTML: no {{content}}, or a placeholder
-// LoreMaster does not know (a typo that would otherwise show up as literal braces).
+// loregic does not know (a typo that would otherwise show up as literal braces).
 func ShellProblems(shell string) []string {
 	var problems []string
 	found := map[string]bool{}

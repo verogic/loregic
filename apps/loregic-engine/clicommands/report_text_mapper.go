@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcprotocol"
 )
 
 // generatorLines say what each generator did, with its warnings and errors beneath it.

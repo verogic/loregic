@@ -4,9 +4,9 @@ import { NOTES_VIEW_ID, NotesViewProvider } from './notes-view.client'
 import type { FoundNote, NotesGroupBy, NotesScan } from './notes.contract'
 
 /** The command ids contributed in package.json. */
-export const REFRESH_NOTES_COMMAND = 'loreMaster.refreshNotes'
-const GROUP_BY_FILE_COMMAND = 'loreMaster.notesByFile'
-const GROUP_BY_TAG_COMMAND = 'loreMaster.notesByTag'
+export const REFRESH_NOTES_COMMAND = 'loregic.refreshNotes'
+const GROUP_BY_FILE_COMMAND = 'loregic.notesByFile'
+const GROUP_BY_TAG_COMMAND = 'loregic.notesByTag'
 
 /** How long to wait after a save or a file change before scanning again. */
 const REFRESH_DEBOUNCE_MS = 800
@@ -16,7 +16,7 @@ export interface NotesEngine {
   request<R> (method: string, params?: unknown): Promise<R>
 }
 
-const settings = (): vscode.WorkspaceConfiguration => vscode.workspace.getConfiguration('loreMaster.notes')
+const settings = (): vscode.WorkspaceConfiguration => vscode.workspace.getConfiguration('loregic.notes')
 
 const groupBy = (): NotesGroupBy => settings().get<string>('groupBy') === 'file' ? 'file' : 'tag'
 
@@ -90,9 +90,9 @@ export function registerNotesView (deps: { engine: NotesEngine }): vscode.Dispos
     vscode.workspace.onDidRenameFiles(changed),
     vscode.workspace.onDidChangeWorkspaceFolders(changed),
     vscode.workspace.onDidChangeConfiguration(event => {
-      if (event.affectsConfiguration('loreMaster.notes.tags')) {
+      if (event.affectsConfiguration('loregic.notes.tags')) {
         changed()
-      } else if (event.affectsConfiguration('loreMaster.notes.groupBy')) {
+      } else if (event.affectsConfiguration('loregic.notes.groupBy')) {
         provider.redraw()
       }
     }),

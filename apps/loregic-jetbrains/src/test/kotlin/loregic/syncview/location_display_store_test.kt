@@ -1,4 +1,4 @@
-package loremaster.syncview
+package loregic.syncview
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

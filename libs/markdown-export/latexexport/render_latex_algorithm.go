@@ -5,7 +5,7 @@ package latexexport
 import (
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 const preamble = `\documentclass{article}

@@ -78,7 +78,7 @@ export async function syncConfluenceOutput (deps: SyncDeps, ref: ConfluenceOutpu
 
   const meta = connections.list().find(connection => sameSite(connection.baseUrl, output.baseUrl))
   if (!meta) {
-    await ui.error(`No connection for ${output.baseUrl}. Add it with "LoreMaster: Add Connection", then sync again.`)
+    await ui.error(`No connection for ${output.baseUrl}. Add it with "loregic: Add Connection", then sync again.`)
 
     return
   }
@@ -92,7 +92,7 @@ export async function syncConfluenceOutput (deps: SyncDeps, ref: ConfluenceOutpu
   let session: SessionOpenResult | undefined
   let planning: Promise<SyncPlanResult> | undefined
   // Connecting and planning start only once the user has chosen, and say what they are doing.
-  const prepare = (): Promise<SyncPlanResult> => planning ??= ui.withProgress('LoreMaster: preparing the sync', async report => {
+  const prepare = (): Promise<SyncPlanResult> => planning ??= ui.withProgress('loregic: preparing the sync', async report => {
     report({ message: `connecting to ${meta.baseUrl}`, done: 0, total: 0 })
     session = await engine.request<SessionOpenResult>(SESSION_OPEN_METHOD, { baseUrl: meta.baseUrl, edition: meta.edition, credential })
     targets.set(workspaceRoot, { space: output.space, parentPageId: output.parentPageId, parentTitle: '', titlePrefix: output.titlePrefix })
@@ -151,7 +151,7 @@ function planOnce (engine: EngineClient, params: { sessionId: string; workspaceR
 }
 
 function execute (engine: EngineClient, planId: string, force: boolean, ui: SyncUI): Promise<SyncExecuteResult> {
-  return ui.withProgress('LoreMaster: syncing', async report => {
+  return ui.withProgress('loregic: syncing', async report => {
     const subscription = engine.onNotification(HOST_PROGRESS_METHOD, params => {
       const progress = params as ProgressParams
       if (progress.planId === planId) {
@@ -181,7 +181,7 @@ function reportResult (result: SyncExecuteResult, ui: SyncUI): void {
   }
   ui.report(lines)
   const failed = pages.filter(page => page.outcome === 'failed').length
-  ui.status(failed > 0 ? `LoreMaster: synced with ${failed} failure(s)` : `LoreMaster: synced ${pages.length} page(s)`)
+  ui.status(failed > 0 ? `loregic: synced with ${failed} failure(s)` : `loregic: synced ${pages.length} page(s)`)
 }
 
 /** Two base URLs point at the same site when they match but for a trailing slash or case. */

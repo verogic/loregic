@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/editorsettings"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/editorsettings"
 )
 
 func TestTheCommandsAreRecognised(t *testing.T) {
@@ -27,7 +27,7 @@ func TestHelpAndVersionNeedNoEngine(t *testing.T) {
 	double := newEngineDouble(map[string]func(rpcserver.Call) (any, error){})
 
 	help, _, code := double.run(t, nil, "help")
-	if code != ExitOK || !strings.Contains(help, "lore-master-engine sync") || !strings.Contains(help, "LORE_MASTER_TOKEN") || !strings.Contains(help, "Exit codes") {
+	if code != ExitOK || !strings.Contains(help, "loregic-engine sync") || !strings.Contains(help, "LOREGIC_TOKEN") || !strings.Contains(help, "Exit codes") {
 		t.Fatalf("help (%d): %s", code, help)
 	}
 	if bare, _, bareCode := double.run(t, nil); bareCode != ExitOK || bare != help {
@@ -80,12 +80,12 @@ func TestSettingsAndWorkspaceFileFlagsReachTheLoader(t *testing.T) {
 		rpcprotocol.MethodWorkspaceTree: treeAnswer(map[int]rpcprotocol.WorkspaceTreeResult{0: {}}),
 	})
 
-	_, _, code := double.run(t, nil, "tree", "--settings", `{"loreMaster.ignore":["ci/"]}`, "--workspace-file", "team.code-workspace")
+	_, _, code := double.run(t, nil, "tree", "--settings", `{"loregic.ignore":["ci/"]}`, "--workspace-file", "team.code-workspace")
 
 	if code != ExitOK {
 		t.Fatalf("exit %d", code)
 	}
-	if got := os.Getenv(editorsettings.OverridesVariable); got != `{"loreMaster.ignore":["ci/"]}` {
+	if got := os.Getenv(editorsettings.OverridesVariable); got != `{"loregic.ignore":["ci/"]}` {
 		t.Errorf("--settings must reach the loader, got %q", got)
 	}
 	if got := os.Getenv(editorsettings.WorkspaceFileVariable); got != "team.code-workspace" {

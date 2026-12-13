@@ -1,8 +1,8 @@
 package settingscommands
 
 import (
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 func toWire(settings workspacesettings.Settings) rpcprotocol.Settings {

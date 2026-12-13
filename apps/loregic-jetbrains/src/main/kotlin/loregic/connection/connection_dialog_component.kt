@@ -1,4 +1,4 @@
-package loremaster.connection
+package loregic.connection
 
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.DialogPanel
@@ -21,7 +21,7 @@ class ConnectionDialogComponent(project: Project?, private val form: ConnectionF
     private lateinit var content: DialogPanel
 
     init {
-        title = "Connect LoreMaster to Confluence"
+        title = "Connect loregic to Confluence"
         setOKButtonText("Connect")
         init()
     }

@@ -6,7 +6,7 @@ import (
 
 	"github.com/yuin/goldmark/ast"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 type linkRow struct {

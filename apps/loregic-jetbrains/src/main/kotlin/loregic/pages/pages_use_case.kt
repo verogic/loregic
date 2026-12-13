@@ -1,6 +1,6 @@
-package loremaster.pages
+package loregic.pages
 
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.util.concurrent.TimeUnit
 
 private const val PAGES_TIMEOUT_MINUTES = 30L

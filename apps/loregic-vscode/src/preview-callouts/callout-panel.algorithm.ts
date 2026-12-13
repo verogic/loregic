@@ -25,15 +25,15 @@ function dropMarker (inline: CalloutToken): void {
  * style draws the rest.
  */
 export function addCalloutPanels<Md extends CalloutMarkdownIt> (md: Md): Md {
-  md.core.ruler.push('loremaster_callouts', state => {
+  md.core.ruler.push('loregic_callouts', state => {
     const { tokens } = state
     for (let index = 0; index + 2 < tokens.length; index++) {
       const [quote, paragraph, inline] = [tokens[index], tokens[index + 1], tokens[index + 2]]
       if (quote.type !== 'blockquote_open' || paragraph.type !== 'paragraph_open' || inline.type !== 'inline') { continue }
       const kind = MARKER.exec(inline.content)?.[1].toLowerCase()
       if (kind === undefined) { continue }
-      quote.attrJoin('class', 'loremaster-callout')
-      quote.attrJoin('class', `loremaster-callout-${kind}`)
+      quote.attrJoin('class', 'loregic-callout')
+      quote.attrJoin('class', `loregic-callout-${kind}`)
       quote.attrSet('data-callout', TITLES[kind])
       dropMarker(inline)
     }

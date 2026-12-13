@@ -36,7 +36,7 @@ func TestABranchDeployGetsAPathAndAWarningWhenItWouldDeleteTheDocs(t *testing.T)
 	}
 }
 
-func TestNoDeployLetsLoreMasterOwnTheBranch(t *testing.T) {
+func TestNoDeployLetsLoregicOwnTheBranch(t *testing.T) {
 	plan := Recommend(Deployment{Kind: KindNone}, []Output{{}})
 
 	if plan.Approach != "publish-root" || plan.Path != "" || plan.OutDir != "" {

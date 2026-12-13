@@ -1,4 +1,4 @@
-package loremaster.engineprogress
+package loregic.engineprogress
 
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.DialogWrapper

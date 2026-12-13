@@ -1,4 +1,4 @@
-package loremaster.watch
+package loregic.watch
 
 import java.util.concurrent.Executors
 import java.util.concurrent.ScheduledExecutorService
@@ -15,7 +15,7 @@ class ChangeBatcher(
     private val maxBackoffMs: Long,
     private val run: (changed: List<String>) -> Unit,
     private val onFailure: (error: Exception, retryInMs: Long) -> Unit,
-    private val scheduler: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { task -> Thread(task, "lore-master-watch").apply { isDaemon = true } },
+    private val scheduler: ScheduledExecutorService = Executors.newSingleThreadScheduledExecutor { task -> Thread(task, "loregic-watch").apply { isDaemon = true } },
 ) : AutoCloseable {
     private val pending = linkedSetOf<String>()
     private var timer: ScheduledFuture<*>? = null

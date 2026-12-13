@@ -4,13 +4,13 @@ import (
 	"context"
 	"path/filepath"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/libs/documentation-sync/d2rendering"
-	"lore-master/libs/documentation-sync/documentloading"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/github-pages/siterender"
-	"lore-master/libs/github-pages/wikirender"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/libs/documentation-sync/d2rendering"
+	"loregic/libs/documentation-sync/documentloading"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/github-pages/siterender"
+	"loregic/libs/github-pages/wikirender"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 // RenderedSite is one github-pages or github-wiki output turned into files, before anything is

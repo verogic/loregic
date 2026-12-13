@@ -4,5 +4,5 @@
 // takes them. The Storybook is read from `source`: the URL of a running or deployed Storybook,
 // or the folder of its static build, which is served locally for the render. The browser is the
 // Chrome, Chromium or Edge installed on the machine, driven over the DevTools protocol; set
-// LORE_MASTER_BROWSER to name one.
+// LOREGIC_BROWSER to name one.
 package storybookdocs

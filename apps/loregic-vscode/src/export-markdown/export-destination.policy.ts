@@ -1,7 +1,7 @@
 import * as path from 'node:path'
 
 /**
- * The folder an export goes into, given the `loreMaster.export.folder` setting. Empty means next to
+ * The folder an export goes into, given the `loregic.export.folder` setting. Empty means next to
  * the document (undefined: the engine's default). Otherwise the document's place under the workspace
  * is mirrored below that folder, so exporting a whole folder keeps its layout and two files with
  * the same name do not collide.

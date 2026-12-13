@@ -52,7 +52,7 @@ describe('planCiSetup', () => {
   })
 
   it('knows the outputs are in the repository when the folder settings hold them', async () => {
-    const files = memoryFiles({ '.vscode/settings.json': '{ "loreMaster.outputs": [] }' })
+    const files = memoryFiles({ '.vscode/settings.json': '{ "loregic.outputs": [] }' })
     const plan = await planCiSetup({ engine: engineWith(cloud), files, workspaceRoot: '/w', version: '1.0.0' })
 
     expect(plan).toMatchObject({ kind: 'ready', needs: { settingsInRepo: true, version: '1.0.0' } })
@@ -78,30 +78,30 @@ describe('buildCiSetupGuide', () => {
   it('writes a GitHub Actions workflow with the pinned engine, the secrets and the sync-state commit', async () => {
     const { pipeline, guide } = buildCiSetupGuide(github, await needs())
 
-    expect(pipeline.path).toBe('.github/workflows/lore-master.yml')
+    expect(pipeline.path).toBe('.github/workflows/loregic.yml')
     expect(pipeline.content).toContain('VERSION: 0.15.7')
-    expect(pipeline.content).toContain('LORE_MASTER_TOKEN: ${{ secrets.LORE_MASTER_TOKEN }}')
-    expect(pipeline.content).toContain('./lore-master-engine sync --generate --prepare --yes')
+    expect(pipeline.content).toContain('LOREGIC_TOKEN: ${{ secrets.LOREGIC_TOKEN }}')
+    expect(pipeline.content).toContain('./loregic-engine sync --generate --prepare --yes')
     expect(pipeline.content).toContain('contents: write')
     expect(pipeline.content).toContain('[skip ci]')
-    expect(guide).toContain('# Run LoreMaster in GitHub Actions')
-    expect(guide).toContain('`LORE_MASTER_EMAIL`')
-    expect(guide).toContain('"loreMaster.outputs"')
+    expect(guide).toContain('# Run loregic in GitHub Actions')
+    expect(guide).toContain('`LOREGIC_EMAIL`')
+    expect(guide).toContain('"loregic.outputs"')
     expect(guide).toContain('npm test')
   })
 
   it('writes an Azure Pipelines file that maps each secret variable into the step', async () => {
     const { pipeline, guide } = buildCiSetupGuide(azure, await needs())
 
-    expect(pipeline.path).toBe('.azure-pipelines/lore-master.yml')
-    expect(pipeline.content).toContain("loreMasterVersion: '0.15.7'")
-    expect(pipeline.content).toContain('LORE_MASTER_TOKEN: $(LORE_MASTER_TOKEN)')
+    expect(pipeline.path).toBe('.azure-pipelines/loregic.yml')
+    expect(pipeline.content).toContain("loregicVersion: '0.15.7'")
+    expect(pipeline.content).toContain('LOREGIC_TOKEN: $(LOREGIC_TOKEN)')
     expect(guide).toContain('Keep this value secret')
   })
 })
 
 describe('writePipeline', () => {
-  const pipeline = { path: '.github/workflows/lore-master.yml', content: 'name: LoreMaster\n' }
+  const pipeline = { path: '.github/workflows/loregic.yml', content: 'name: loregic\n' }
 
   it('creates the file, and leaves it alone when it is already current', async () => {
     const files = memoryFiles()

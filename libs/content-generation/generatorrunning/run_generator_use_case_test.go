@@ -9,8 +9,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 func produce(files map[string]string, warnings ...string) generatedfile.GenerateFunc {
@@ -132,7 +132,7 @@ func TestRunKeepsTheSyncAnnotationWhenTheBodyChanges(t *testing.T) {
 func TestRunNeverOverwritesAFileItDidNotGenerate(t *testing.T) {
 	root := t.TempDir()
 	put(t, root, "docs/tests/README.md", "# Written by hand\n")
-	put(t, root, "docs/tests/other.md", "<!-- lore-master\ngenerated: go-docs\n-->\n# Another generator's page\n")
+	put(t, root, "docs/tests/other.md", "<!-- loregic\ngenerated: go-docs\n-->\n# Another generator's page\n")
 
 	result, err := Run(context.Background(), root, spec, produce(map[string]string{"README.md": "# Results\n", "other.md": "# Mine\n"}))
 	if err != nil {
@@ -247,7 +247,7 @@ func TestRunCopiesAssetsVerbatimAndTracksThemInAManifest(t *testing.T) {
 	if got := read(t, root, "docs/api/img/a.png"); got != "\x89PNG" {
 		t.Fatalf("asset bytes = %q, want them untouched", got)
 	}
-	if !strings.Contains(read(t, root, "docs/api/.lore-master-assets.json"), `"img/a.png"`) {
+	if !strings.Contains(read(t, root, "docs/api/.loregic-assets.json"), `"img/a.png"`) {
 		t.Fatal("the manifest does not list the asset")
 	}
 	if !slices.Contains(result.Written, "docs/api/img/a.png") {

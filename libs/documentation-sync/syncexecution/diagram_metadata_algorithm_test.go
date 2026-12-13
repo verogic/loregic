@@ -11,7 +11,7 @@ func TestInjectAndExtractDiagramSource(t *testing.T) {
 	for language, source := range cases {
 		t.Run(language, func(t *testing.T) {
 			injected := injectDiagramSource(svg, language, source)
-			if !strings.Contains(string(injected), `<svg xmlns="http://www.w3.org/2000/svg"><!--lore-master:`+language+`=`) {
+			if !strings.Contains(string(injected), `<svg xmlns="http://www.w3.org/2000/svg"><!--loregic:`+language+`=`) {
 				t.Fatalf("the comment was not placed just inside <svg>: %s", injected)
 			}
 			gotLanguage, got, ok := extractDiagramSource(injected)

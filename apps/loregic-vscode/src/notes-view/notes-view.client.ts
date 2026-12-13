@@ -5,7 +5,7 @@ import { styleOfTag } from './note-tag-style.config'
 import type { FoundNote, NoteGroup, NoteNode, NotesGroupBy, NotesScan } from './notes.contract'
 
 /** The view id contributed in package.json. */
-export const NOTES_VIEW_ID = 'loreMaster.notes'
+export const NOTES_VIEW_ID = 'loregic.notes'
 
 /** What the view needs from the rest of the extension. */
 export interface NotesViewSource {

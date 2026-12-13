@@ -1,7 +1,7 @@
-package loremaster.pluginsettings
+package loregic.pluginsettings
 
-import loremaster.configdescription.ConfigDescription
-import loremaster.configdescription.FieldDescriptor
+import loregic.configdescription.ConfigDescription
+import loregic.configdescription.FieldDescriptor
 
 /** The engine's description of a setting, wherever it is grouped. */
 fun settingDescribed(description: ConfigDescription, key: String): FieldDescriptor? =

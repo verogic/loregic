@@ -6,7 +6,7 @@ import (
 	"fmt"
 	"sync"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // Recorder wraps a platform and notes every page a sync creates, updates or trashes, taking

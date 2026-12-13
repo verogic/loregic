@@ -1,4 +1,4 @@
-package loremaster.watch
+package loregic.watch
 
 import java.util.concurrent.CountDownLatch
 import java.util.concurrent.LinkedBlockingQueue

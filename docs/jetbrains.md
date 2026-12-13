@@ -1,32 +1,32 @@
-# LoreMaster for JetBrains IDEs
+# loregic for JetBrains IDEs
 
 The same engine as the VS Code extension, in IntelliJ IDEA, WebStorm, PyCharm, GoLand, Rider and the other IntelliJ-based
 IDEs (2025.1 or newer). The plugin is a thin shell: everything that touches Markdown or a platform runs in the bundled
-`lore-master-engine`, so a sync, an export or a Pages build gives the same result in either editor.
+`loregic-engine`, so a sync, an export or a Pages build gives the same result in either editor.
 
 ## Install
 
-From the JetBrains Marketplace (search for LoreMaster), or from disk: download `lore-master-jetbrains-<version>.zip` from the
-[GitHub releases](https://github.com/LoreMaster-App/LoreMaster/releases) (tag `lore-master-jetbrains@<version>`), then
+From the JetBrains Marketplace (search for loregic), or from disk: download `loregic-jetbrains-<version>.zip` from the
+[GitHub releases](https://github.com/verogic/loregic/releases) (tag `loregic-jetbrains@<version>`), then
 **Settings > Plugins > the gear > Install Plugin from Disk**. One zip serves every platform; it carries the engine for
 Windows, Linux and macOS, on x64 and arm64.
 
 ## Configure
 
-The configuration is the same `loreMaster.*` settings as in VS Code, in the project's **`.vscode/settings.json`**
-(see [Configuration](configuration.md)). A team can use both editors on one repository. **Tools > LoreMaster: Open Project
+The configuration is the same `loregic.*` settings as in VS Code, in the project's **`.vscode/settings.json`**
+(see [Configuration](configuration.md)). A team can use both editors on one repository. **Tools > loregic: Open Project
 Settings** opens the file, and creates it when it is missing:
 
 ```jsonc
 {
-  "loreMaster.outputs": [
+  "loregic.outputs": [
     { "platform": "confluence", "baseUrl": "https://acme.atlassian.net/wiki", "space": "ENG", "parentPageId": "98306", "titlePrefix": "ENG" },
     { "platform": "github-pages", "repo": "acme/docs" }
   ]
 }
 ```
 
-The plugin's own preferences are in **Settings > Tools > LoreMaster**: the engine path (for a locally built engine), then the
+The plugin's own preferences are in **Settings > Tools > loregic**: the engine path (for a locally built engine), then the
 settings the engine describes for the user (export folder, PDF page size, PNG width, browser, Word and OpenDocument templates,
 watch mode's quiet time). That page, and the Add Output dialog, are drawn from the engine's `config/describe`, so a storage or a
 setting the engine adds shows up without a new plugin version (see [Configuration](configuration.md#what-can-be-configured)).
@@ -37,24 +37,24 @@ All of it is under **Tools**; the sync and export are also on the project view's
 
 | Action | What it does |
 |---|---|
-| **LoreMaster: Connect to Confluence...** | Asks for the address and a way to sign in (Cloud email and API token, Data Center personal access token, or user and password), has the engine verify it, and keeps the credential in the IDE's **password safe**, one entry per site. Never in a file. |
-| **LoreMaster: Sync...** | Plans the sync of an output, shows the plan (what is created, updated, moved, in conflict, orphaned), and on your yes runs it with the engine's progress in the IDE's progress bar. Select Markdown files or folders in the project view to sync only those. Asks for the credential once if there is none. |
-| **LoreMaster: Add Output...** | Offers the storages the engine knows (Confluence, GitHub Pages, GitHub Wiki, and any it learns later), draws the fields of the one you choose, and adds the output to `loreMaster.outputs`. For Confluence it signs in, lists the spaces you can see and lets you browse or search for the parent page (double-click goes deeper); the title prefix starts as the parent page's title, so there are no page ids to find by hand. Less common settings are under *Show advanced settings*. |
-| **LoreMaster: Roll Back a Sync...** | Lists the syncs that can still be undone, shows a dry run of what undoing the chosen one would do (pages to trash, pages to put back, local files to restore), and on your yes does it. If a page was edited since the sync it is left alone, unless you also choose to discard those edits. |
-| **LoreMaster: Watch Mode** | A checked item. While on, saving a Markdown file, the settings or a file a generator reads syncs just what changed to your Confluence outputs after a quiet moment (Settings > Tools > LoreMaster > Watch mode), and runs only the generators that read it. It asks nothing: it never overwrites a page edited on the platform and never trashes, and it needs a saved sign-in (use Connect first). A failed sync is retried with a growing pause. |
-| **LoreMaster: Check GitHub Pages** / **Build GitHub Pages Site...** / **Publish GitHub Pages** | What a publish would change, the static site into a folder you pick, or the site pushed to its branch with your own git. Works for `github-pages` and `github-wiki` outputs. |
-| **LoreMaster: Run Generators** | Writes Markdown from test reports and source documentation. A generator's `prepare` shell command only runs if you say so. |
-| **LoreMaster: Export Markdown As...** | On the editor, the project view and Tools: HTML, Word, OpenDocument, PDF, PNG, plain text, Jira wiki, Jira Cloud JSON and MediaWiki. Uses the editor's unsaved text. See [Export](export.md). |
-| **LoreMaster: Check Engine** | Starts the engine and shows its version. |
-| **LoreMaster: Forget Confluence Connection...** | Removes a site's credential from the password safe. |
+| **loregic: Connect to Confluence...** | Asks for the address and a way to sign in (Cloud email and API token, Data Center personal access token, or user and password), has the engine verify it, and keeps the credential in the IDE's **password safe**, one entry per site. Never in a file. |
+| **loregic: Sync...** | Plans the sync of an output, shows the plan (what is created, updated, moved, in conflict, orphaned), and on your yes runs it with the engine's progress in the IDE's progress bar. Select Markdown files or folders in the project view to sync only those. Asks for the credential once if there is none. |
+| **loregic: Add Output...** | Offers the storages the engine knows (Confluence, GitHub Pages, GitHub Wiki, and any it learns later), draws the fields of the one you choose, and adds the output to `loregic.outputs`. For Confluence it signs in, lists the spaces you can see and lets you browse or search for the parent page (double-click goes deeper); the title prefix starts as the parent page's title, so there are no page ids to find by hand. Less common settings are under *Show advanced settings*. |
+| **loregic: Roll Back a Sync...** | Lists the syncs that can still be undone, shows a dry run of what undoing the chosen one would do (pages to trash, pages to put back, local files to restore), and on your yes does it. If a page was edited since the sync it is left alone, unless you also choose to discard those edits. |
+| **loregic: Watch Mode** | A checked item. While on, saving a Markdown file, the settings or a file a generator reads syncs just what changed to your Confluence outputs after a quiet moment (Settings > Tools > loregic > Watch mode), and runs only the generators that read it. It asks nothing: it never overwrites a page edited on the platform and never trashes, and it needs a saved sign-in (use Connect first). A failed sync is retried with a growing pause. |
+| **loregic: Check GitHub Pages** / **Build GitHub Pages Site...** / **Publish GitHub Pages** | What a publish would change, the static site into a folder you pick, or the site pushed to its branch with your own git. Works for `github-pages` and `github-wiki` outputs. |
+| **loregic: Run Generators** | Writes Markdown from test reports and source documentation. A generator's `prepare` shell command only runs if you say so. |
+| **loregic: Export Markdown As...** | On the editor, the project view and Tools: HTML, Word, OpenDocument, PDF, PNG, plain text, Jira wiki, Jira Cloud JSON and MediaWiki. Uses the editor's unsaved text. See [Export](export.md). |
+| **loregic: Check Engine** | Starts the engine and shows its version. |
+| **loregic: Forget Confluence Connection...** | Removes a site's credential from the password safe. |
 
 ## The Sync tool window
 
-The **LoreMaster tool window** (right side) is the one place for your storages, laid out like the Sync view of the VS Code
+The **loregic tool window** (right side) is the one place for your storages, laid out like the Sync view of the VS Code
 extension. **Local** (every Markdown file in the repository) and each storage you have set up are rows, with their pages under
 them as the tree the sync would make, new and changed pages marked. Double-click a page to open its file.
 
-- **The toolbar on top** has what applies to every storage: **Add Sync Storage**, **LoreMaster Config**, **Refresh All Storages**,
+- **The toolbar on top** has what applies to every storage: **Add Sync Storage**, **loregic Config**, **Refresh All Storages**,
   **Sync All Storages** and **Generate and Sync All**.
 - **The toolbar under it, and a right-click on a row,** have the actions of the selected row (a tree cannot show icons on the
   row itself the way VS Code does). A storage: **Check Remote Status**, **Show File Names** (instead of page titles),
@@ -78,11 +78,11 @@ VS Code extension are not repeated here.
 ```bash
 cd apps/loregic-jetbrains
 ./gradlew test                                              # unit tests, and a headless IDE
-LORE_MASTER_ENGINE=<a built engine> ./gradlew test          # also drives the real engine (sync, pages, export)
-VERSION=0.2.0 npx nx run lore-master-engine:build-all       # the six engines
-./gradlew buildPlugin                                       # build/distributions/lore-master-jetbrains-<pluginVersion>.zip
+LOREGIC_ENGINE=<a built engine> ./gradlew test          # also drives the real engine (sync, pages, export)
+VERSION=0.2.0 npx nx run loregic-engine:build-all       # the six engines
+./gradlew buildPlugin                                       # build/distributions/loregic-jetbrains-<pluginVersion>.zip
 ```
 
 Releasing is a version bump: `pluginVersion` in `apps/loregic-jetbrains/gradle.properties`. On `main` the
-`JetBrains plugin` workflow tags `lore-master-jetbrains@<version>`, attaches the zip to a GitHub Release, and publishes to the
+`JetBrains plugin` workflow tags `loregic-jetbrains@<version>`, attaches the zip to a GitHub Release, and publishes to the
 JetBrains Marketplace when the `JETBRAINS_MARKETPLACE_TOKEN` secret is set.

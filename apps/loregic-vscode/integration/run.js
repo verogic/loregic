@@ -2,7 +2,7 @@
 // extension host (so the tests see the real `vscode` API, not the unit-test stub). This is
 // how the Accounts-menu authentication provider and command registration are verified in a
 // true runtime. Run it with `node apps/loregic-vscode/integration/run.js` after building
-// the extension (`npx nx build lore-master-vscode`). It downloads a VS Code build on first
+// the extension (`npx nx build loregic-vscode`). It downloads a VS Code build on first
 // run and caches it under .vscode-test/.
 const path = require('node:path')
 const fs = require('node:fs')
@@ -14,7 +14,7 @@ const { runTests } = require('@vscode/test-electron')
 // but activation/commands/provider still run.
 function buildEngine (extensionDevelopmentPath) {
   try {
-    const name = process.platform === 'win32' ? 'lore-master-engine.exe' : 'lore-master-engine'
+    const name = process.platform === 'win32' ? 'loregic-engine.exe' : 'loregic-engine'
     const binDir = path.join(extensionDevelopmentPath, 'bin')
     fs.mkdirSync(binDir, { recursive: true })
     const repoRoot = path.resolve(extensionDevelopmentPath, '..', '..')

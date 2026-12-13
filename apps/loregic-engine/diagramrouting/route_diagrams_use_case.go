@@ -5,8 +5,8 @@ import (
 	"errors"
 	"strings"
 
-	"lore-master/libs/documentation-sync/d2rendering"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/d2rendering"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // router sends D2 to the engine's own renderer, Mermaid to the engine's browser when it has one

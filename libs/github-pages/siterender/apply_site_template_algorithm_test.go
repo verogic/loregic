@@ -71,7 +71,7 @@ func TestBuiltinTemplatesChangeTheLookNotTheContent(t *testing.T) {
 		if !strings.Contains(string(page.Content), `data-markdown="`) {
 			t.Errorf("%s dropped the Markdown", name)
 		}
-		css, _ := fileByPath(files, "assets/lore-master.css")
+		css, _ := fileByPath(files, "assets/loregic.css")
 		if !strings.Contains(string(css.Content), ".markdown-body") {
 			t.Errorf("%s has no content styles", name)
 		}

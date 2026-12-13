@@ -1,4 +1,4 @@
-package loremaster.sync
+package loregic.sync
 
 import java.nio.file.Path
 import kotlin.test.Test

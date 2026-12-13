@@ -9,7 +9,8 @@ import (
 	"github.com/zalando/go-keyring"
 )
 
-// service is the name the entries are filed under in the keychain.
+// service is the name the entries are filed under in the keychain. It keeps the former
+// product name, LoreMaster, so credentials remembered before the rename still resolve (#558).
 const service = "LoreMaster"
 
 // indexAccount holds the list of remembered sites, because keychains cannot be enumerated.

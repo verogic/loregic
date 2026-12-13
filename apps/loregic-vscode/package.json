@@ -1,13 +1,13 @@
 {
-  "name": "loremaster",
+  "name": "loregic",
   "version": "0.0.1",
   "private": true,
   "dependencies": {
     "vscode-jsonrpc": "^9.0.3",
     "mermaid": "^12.2.0"
   },
-  "displayName": "LoreMaster",
-  "publisher": "LoreMaster",
+  "displayName": "loregic",
+  "publisher": "verogic",
   "preview": true,
   "icon": "loregic.png",
   "engines": {
@@ -29,409 +29,409 @@
     ],
     "mcpServerDefinitionProviders": [
       {
-        "id": "loreMaster.engine",
-        "label": "LoreMaster"
+        "id": "loregic.engine",
+        "label": "loregic"
       }
     ],
     "authentication": [
       {
-        "id": "lore-master-confluence",
-        "label": "Confluence (LoreMaster)"
+        "id": "loregic-confluence",
+        "label": "Confluence (loregic)"
       }
     ],
     "commands": [
       {
-        "command": "loreMaster.sync",
+        "command": "loregic.sync",
         "title": "Sync All Storages",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(sync)"
       },
       {
-        "command": "loreMaster.syncTo",
+        "command": "loregic.syncTo",
         "title": "Sync to…",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.syncCurrentFile",
+        "command": "loregic.syncCurrentFile",
         "title": "Sync Current File",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.rewriteAll",
+        "command": "loregic.rewriteAll",
         "title": "Rewrite All Pages",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.rewriteCurrentFile",
+        "command": "loregic.rewriteCurrentFile",
         "title": "Rewrite Current File's Page",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.publishPages",
+        "command": "loregic.publishPages",
         "title": "Publish to GitHub Pages",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.exportMarkdown",
+        "command": "loregic.exportMarkdown",
         "title": "Export Markdown...",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(export)"
       },
       {
-        "command": "loreMaster.copyMarkdownAs",
+        "command": "loregic.copyMarkdownAs",
         "title": "Copy Markdown As...",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.markdown.toggleBold",
+        "command": "loregic.markdown.toggleBold",
         "title": "Toggle Bold",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.toggleItalic",
+        "command": "loregic.markdown.toggleItalic",
         "title": "Toggle Italic",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.toggleStrikethrough",
+        "command": "loregic.markdown.toggleStrikethrough",
         "title": "Toggle Strikethrough",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.toggleInlineCode",
+        "command": "loregic.markdown.toggleInlineCode",
         "title": "Toggle Inline Code",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.toggleCodeBlock",
+        "command": "loregic.markdown.toggleCodeBlock",
         "title": "Toggle Code Block",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.toggleQuote",
+        "command": "loregic.markdown.toggleQuote",
         "title": "Toggle Quote",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.toggleTask",
+        "command": "loregic.markdown.toggleTask",
         "title": "Toggle Task",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.increaseHeading",
+        "command": "loregic.markdown.increaseHeading",
         "title": "Increase Heading Level",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.decreaseHeading",
+        "command": "loregic.markdown.decreaseHeading",
         "title": "Decrease Heading Level",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.listEnter",
+        "command": "loregic.markdown.listEnter",
         "title": "List: Continue on Enter",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.listIndent",
+        "command": "loregic.markdown.listIndent",
         "title": "List: Indent Item",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.listOutdent",
+        "command": "loregic.markdown.listOutdent",
         "title": "List: Outdent Item",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.formatTable",
+        "command": "loregic.markdown.formatTable",
         "title": "Format Table",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.tableNextCell",
+        "command": "loregic.markdown.tableNextCell",
         "title": "Table: Next Cell",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.tablePreviousCell",
+        "command": "loregic.markdown.tablePreviousCell",
         "title": "Table: Previous Cell",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.tableInsertRowAbove",
+        "command": "loregic.markdown.tableInsertRowAbove",
         "title": "Table: Insert Row Above",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.tableInsertRowBelow",
+        "command": "loregic.markdown.tableInsertRowBelow",
         "title": "Table: Insert Row Below",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.tableDeleteRow",
+        "command": "loregic.markdown.tableDeleteRow",
         "title": "Table: Delete Row",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.tableInsertColumnLeft",
+        "command": "loregic.markdown.tableInsertColumnLeft",
         "title": "Table: Insert Column Left",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.tableInsertColumnRight",
+        "command": "loregic.markdown.tableInsertColumnRight",
         "title": "Table: Insert Column Right",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.tableDeleteColumn",
+        "command": "loregic.markdown.tableDeleteColumn",
         "title": "Table: Delete Column",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.insertToc",
+        "command": "loregic.markdown.insertToc",
         "title": "Insert Table of Contents",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.updateToc",
+        "command": "loregic.markdown.updateToc",
         "title": "Update Table of Contents",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.addSectionNumbers",
+        "command": "loregic.markdown.addSectionNumbers",
         "title": "Add Section Numbers",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.markdown.removeSectionNumbers",
+        "command": "loregic.markdown.removeSectionNumbers",
         "title": "Remove Section Numbers",
-        "category": "LoreMaster Markdown"
+        "category": "loregic Markdown"
       },
       {
-        "command": "loreMaster.addConnection",
+        "command": "loregic.addConnection",
         "title": "Add Connection",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.addStorage",
+        "command": "loregic.addStorage",
         "title": "Add Sync Storage",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(add)"
       },
       {
-        "command": "loreMaster.openConfig",
-        "title": "LoreMaster Config",
-        "category": "LoreMaster",
+        "command": "loregic.openConfig",
+        "title": "loregic Config",
+        "category": "loregic",
         "icon": "$(gear)"
       },
       {
-        "command": "loreMaster.removeStorage",
+        "command": "loregic.removeStorage",
         "title": "Remove Storage",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(trash)"
       },
       {
-        "command": "loreMaster.copyMcpConfig",
+        "command": "loregic.copyMcpConfig",
         "title": "Copy MCP Server Config",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.refreshPages",
+        "command": "loregic.refreshPages",
         "title": "Refresh All Storages",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(refresh)"
       },
       {
-        "command": "loreMaster.checkRemote",
+        "command": "loregic.checkRemote",
         "title": "Check Remote Status",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(cloud)"
       },
       {
-        "command": "loreMaster.syncPage",
+        "command": "loregic.syncPage",
         "title": "Sync this page",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(cloud-upload)"
       },
       {
-        "command": "loreMaster.editStorage",
+        "command": "loregic.editStorage",
         "title": "Edit Storage",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(edit)"
       },
       {
-        "command": "loreMaster.runGenerators",
+        "command": "loregic.runGenerators",
         "title": "Run generators",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(run-all)"
       },
       {
-        "command": "loreMaster.createAgent",
+        "command": "loregic.createAgent",
         "title": "Create documentation agent",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.setUpCi",
+        "command": "loregic.setUpCi",
         "title": "Add to your CI pipeline",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.rollbackSync",
+        "command": "loregic.rollbackSync",
         "title": "Roll back a sync",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.addGenerator",
+        "command": "loregic.addGenerator",
         "title": "Add generator",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(add)"
       },
       {
-        "command": "loreMaster.runGenerator",
+        "command": "loregic.runGenerator",
         "title": "Run generator",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(play)"
       },
       {
-        "command": "loreMaster.editGenerator",
+        "command": "loregic.editGenerator",
         "title": "Edit generator",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(edit)"
       },
       {
-        "command": "loreMaster.removeGenerator",
+        "command": "loregic.removeGenerator",
         "title": "Remove generator",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(trash)"
       },
       {
-        "command": "loreMaster.refreshGenerators",
+        "command": "loregic.refreshGenerators",
         "title": "Refresh generators",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(refresh)"
       },
       {
-        "command": "loreMaster.refreshNotes",
+        "command": "loregic.refreshNotes",
         "title": "Refresh Notes",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(refresh)"
       },
       {
-        "command": "loreMaster.notesByFile",
+        "command": "loregic.notesByFile",
         "title": "Group Notes by File",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(file)"
       },
       {
-        "command": "loreMaster.notesByTag",
+        "command": "loregic.notesByTag",
         "title": "Group Notes by Tag",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(tag)"
       },
       {
-        "command": "loreMaster.generateAndSync",
+        "command": "loregic.generateAndSync",
         "title": "Generate and Sync All",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(debug-start)"
       },
       {
-        "command": "loreMaster.toggleWatch",
+        "command": "loregic.toggleWatch",
         "title": "Toggle watch mode",
-        "category": "LoreMaster",
+        "category": "loregic",
         "icon": "$(eye)"
       },
       {
-        "command": "loreMaster.excludeFromSync",
+        "command": "loregic.excludeFromSync",
         "title": "Do not sync...",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.includeInSync",
+        "command": "loregic.includeInSync",
         "title": "Sync this file...",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.showPageTitles",
+        "command": "loregic.showPageTitles",
         "title": "Show Page Titles",
         "icon": "$(symbol-string)",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.showFileNames",
+        "command": "loregic.showFileNames",
         "title": "Show File Names",
         "icon": "$(markdown)",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.viewTree",
+        "command": "loregic.viewTree",
         "title": "View as Tree",
         "icon": "$(list-tree)",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.viewFlat",
+        "command": "loregic.viewFlat",
         "title": "View as Flat List",
         "icon": "$(list-flat)",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.viewRepository",
+        "command": "loregic.viewRepository",
         "title": "View as Repository",
         "icon": "$(repo)",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.showIgnored",
+        "command": "loregic.showIgnored",
         "title": "Show Ignored Files",
         "icon": "$(eye)",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.hideIgnored",
+        "command": "loregic.hideIgnored",
         "title": "Hide Ignored Files",
         "icon": "$(eye-closed)",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.refreshStorage",
+        "command": "loregic.refreshStorage",
         "title": "Refresh Storage",
         "icon": "$(refresh)",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.syncStorage",
+        "command": "loregic.syncStorage",
         "title": "Sync Storage",
         "icon": "$(sync)",
-        "category": "LoreMaster"
+        "category": "loregic"
       },
       {
-        "command": "loreMaster.generateAndSyncStorage",
+        "command": "loregic.generateAndSyncStorage",
         "title": "Generate and Sync",
         "icon": "$(debug-start)",
-        "category": "LoreMaster"
+        "category": "loregic"
       }
     ],
     "viewsContainers": {
       "activitybar": [
         {
-          "id": "loreMaster",
-          "title": "LoreMaster",
+          "id": "loregic",
+          "title": "loregic",
           "icon": "media/loregic.svg"
         }
       ]
     },
     "views": {
-      "loreMaster": [
+      "loregic": [
         {
-          "id": "loreMaster.sync",
+          "id": "loregic.sync",
           "name": "Sync"
         },
         {
-          "id": "loreMaster.generators",
+          "id": "loregic.generators",
           "name": "Generators"
         },
         {
-          "id": "loreMaster.notes",
+          "id": "loregic.notes",
           "name": "Notes",
           "visibility": "collapsed"
         }
@@ -439,522 +439,522 @@
     },
     "keybindings": [
       {
-        "command": "loreMaster.markdown.toggleBold",
+        "command": "loregic.markdown.toggleBold",
         "key": "ctrl+b",
         "mac": "cmd+b",
-        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+        "when": "editorTextFocus && editorLangId == markdown && config.loregic.markdown.shortcuts"
       },
       {
-        "command": "loreMaster.markdown.toggleItalic",
+        "command": "loregic.markdown.toggleItalic",
         "key": "ctrl+i",
         "mac": "cmd+i",
-        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+        "when": "editorTextFocus && editorLangId == markdown && config.loregic.markdown.shortcuts"
       },
       {
-        "command": "loreMaster.markdown.toggleStrikethrough",
+        "command": "loregic.markdown.toggleStrikethrough",
         "key": "alt+s",
-        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+        "when": "editorTextFocus && editorLangId == markdown && config.loregic.markdown.shortcuts"
       },
       {
-        "command": "loreMaster.markdown.toggleInlineCode",
+        "command": "loregic.markdown.toggleInlineCode",
         "key": "alt+c",
-        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+        "when": "editorTextFocus && editorLangId == markdown && config.loregic.markdown.shortcuts"
       },
       {
-        "command": "loreMaster.markdown.toggleCodeBlock",
+        "command": "loregic.markdown.toggleCodeBlock",
         "key": "alt+shift+c",
-        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+        "when": "editorTextFocus && editorLangId == markdown && config.loregic.markdown.shortcuts"
       },
       {
-        "command": "loreMaster.markdown.toggleQuote",
+        "command": "loregic.markdown.toggleQuote",
         "key": "alt+q",
-        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+        "when": "editorTextFocus && editorLangId == markdown && config.loregic.markdown.shortcuts"
       },
       {
-        "command": "loreMaster.markdown.toggleTask",
+        "command": "loregic.markdown.toggleTask",
         "key": "alt+t",
-        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+        "when": "editorTextFocus && editorLangId == markdown && config.loregic.markdown.shortcuts"
       },
       {
-        "command": "loreMaster.markdown.increaseHeading",
+        "command": "loregic.markdown.increaseHeading",
         "key": "ctrl+shift+]",
         "mac": "cmd+shift+]",
-        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+        "when": "editorTextFocus && editorLangId == markdown && config.loregic.markdown.shortcuts"
       },
       {
-        "command": "loreMaster.markdown.decreaseHeading",
+        "command": "loregic.markdown.decreaseHeading",
         "key": "ctrl+shift+[",
         "mac": "cmd+shift+[",
-        "when": "editorTextFocus && editorLangId == markdown && config.loreMaster.markdown.shortcuts"
+        "when": "editorTextFocus && editorLangId == markdown && config.loregic.markdown.shortcuts"
       },
       {
-        "command": "loreMaster.markdown.listEnter",
+        "command": "loregic.markdown.listEnter",
         "key": "enter",
-        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inList && !suggestWidgetVisible && !editorHasSelection && !inSnippetMode"
+        "when": "editorTextFocus && editorLangId == markdown && loregic.markdown.inList && !suggestWidgetVisible && !editorHasSelection && !inSnippetMode"
       },
       {
-        "command": "loreMaster.markdown.listIndent",
+        "command": "loregic.markdown.listIndent",
         "key": "tab",
-        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inList && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
+        "when": "editorTextFocus && editorLangId == markdown && loregic.markdown.inList && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
       },
       {
-        "command": "loreMaster.markdown.listOutdent",
+        "command": "loregic.markdown.listOutdent",
         "key": "shift+tab",
-        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inList && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
+        "when": "editorTextFocus && editorLangId == markdown && loregic.markdown.inList && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
       },
       {
-        "command": "loreMaster.markdown.tableNextCell",
+        "command": "loregic.markdown.tableNextCell",
         "key": "tab",
-        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inTable && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
+        "when": "editorTextFocus && editorLangId == markdown && loregic.markdown.inTable && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
       },
       {
-        "command": "loreMaster.markdown.tablePreviousCell",
+        "command": "loregic.markdown.tablePreviousCell",
         "key": "shift+tab",
-        "when": "editorTextFocus && editorLangId == markdown && loreMaster.markdown.inTable && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
+        "when": "editorTextFocus && editorLangId == markdown && loregic.markdown.inTable && !suggestWidgetVisible && !inlineSuggestionVisible && !inSnippetMode && !editorTabMovesFocus"
       }
     ],
     "menus": {
       "editor/title": [
         {
-          "command": "loreMaster.exportMarkdown",
+          "command": "loregic.exportMarkdown",
           "when": "resourceLangId == markdown",
           "group": "navigation@50"
         }
       ],
       "explorer/context": [
         {
-          "command": "loreMaster.exportMarkdown",
+          "command": "loregic.exportMarkdown",
           "when": "resourceLangId == markdown || explorerResourceIsFolder",
-          "group": "loreMaster@1"
+          "group": "loregic@1"
         }
       ],
       "editor/context": [
         {
-          "command": "loreMaster.copyMarkdownAs",
+          "command": "loregic.copyMarkdownAs",
           "when": "editorLangId == markdown",
           "group": "9_cutcopypaste@99"
         }
       ],
       "view/title": [
         {
-          "command": "loreMaster.addStorage",
-          "when": "view == loreMaster.sync",
+          "command": "loregic.addStorage",
+          "when": "view == loregic.sync",
           "group": "navigation@1"
         },
         {
-          "command": "loreMaster.openConfig",
-          "when": "view == loreMaster.sync",
+          "command": "loregic.openConfig",
+          "when": "view == loregic.sync",
           "group": "navigation@2"
         },
         {
-          "command": "loreMaster.refreshPages",
-          "when": "view == loreMaster.sync",
+          "command": "loregic.refreshPages",
+          "when": "view == loregic.sync",
           "group": "navigation@3"
         },
         {
-          "command": "loreMaster.sync",
-          "when": "view == loreMaster.sync",
+          "command": "loregic.sync",
+          "when": "view == loregic.sync",
           "group": "navigation@4"
         },
         {
-          "command": "loreMaster.generateAndSync",
-          "when": "view == loreMaster.sync",
+          "command": "loregic.generateAndSync",
+          "when": "view == loregic.sync",
           "group": "navigation@5"
         },
         {
-          "command": "loreMaster.addGenerator",
-          "when": "view == loreMaster.generators",
+          "command": "loregic.addGenerator",
+          "when": "view == loregic.generators",
           "group": "navigation@1"
         },
         {
-          "command": "loreMaster.runGenerators",
-          "when": "view == loreMaster.generators",
+          "command": "loregic.runGenerators",
+          "when": "view == loregic.generators",
           "group": "navigation@3"
         },
         {
-          "command": "loreMaster.refreshGenerators",
-          "when": "view == loreMaster.generators",
+          "command": "loregic.refreshGenerators",
+          "when": "view == loregic.generators",
           "group": "navigation@4"
         },
         {
-          "command": "loreMaster.notesByFile",
-          "when": "view == loreMaster.notes && config.loreMaster.notes.groupBy != file",
+          "command": "loregic.notesByFile",
+          "when": "view == loregic.notes && config.loregic.notes.groupBy != file",
           "group": "navigation@1"
         },
         {
-          "command": "loreMaster.notesByTag",
-          "when": "view == loreMaster.notes && config.loreMaster.notes.groupBy == file",
+          "command": "loregic.notesByTag",
+          "when": "view == loregic.notes && config.loregic.notes.groupBy == file",
           "group": "navigation@1"
         },
         {
-          "command": "loreMaster.refreshNotes",
-          "when": "view == loreMaster.notes",
+          "command": "loregic.refreshNotes",
+          "when": "view == loregic.notes",
           "group": "navigation@2"
         },
         {
-          "command": "loreMaster.generateAndSync",
-          "when": "view == loreMaster.generators",
+          "command": "loregic.generateAndSync",
+          "when": "view == loregic.generators",
           "group": "navigation@2"
         },
         {
-          "command": "loreMaster.toggleWatch",
-          "when": "view == loreMaster.generators",
+          "command": "loregic.toggleWatch",
+          "when": "view == loregic.generators",
           "group": "navigation@5"
         }
       ],
       "view/item/context": [
         {
-          "command": "loreMaster.checkRemote",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "command": "loregic.checkRemote",
+          "when": "view == loregic.sync && viewItem =~ /^loregicStorage/",
           "group": "inline@1"
         },
         {
-          "command": "loreMaster.showFileNames",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /label-title/",
+          "command": "loregic.showFileNames",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && viewItem =~ /label-title/",
           "group": "inline@2"
         },
         {
-          "command": "loreMaster.showPageTitles",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /label-fileName/",
+          "command": "loregic.showPageTitles",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && viewItem =~ /label-fileName/",
           "group": "inline@2"
         },
         {
-          "command": "loreMaster.viewFlat",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /view-storage/",
+          "command": "loregic.viewFlat",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && viewItem =~ /view-storage/",
           "group": "inline@3"
         },
         {
-          "command": "loreMaster.viewTree",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /view-repo/",
+          "command": "loregic.viewTree",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && viewItem =~ /view-repo/",
           "group": "inline@3"
         },
         {
-          "command": "loreMaster.viewRepository",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /view-flat/",
+          "command": "loregic.viewRepository",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && viewItem =~ /view-flat/",
           "group": "inline@3"
         },
         {
-          "command": "loreMaster.hideIgnored",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /ignored-faded/",
+          "command": "loregic.hideIgnored",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && viewItem =~ /ignored-faded/",
           "group": "inline@4"
         },
         {
-          "command": "loreMaster.showIgnored",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && viewItem =~ /ignored-hidden/",
+          "command": "loregic.showIgnored",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && viewItem =~ /ignored-hidden/",
           "group": "inline@4"
         },
         {
-          "command": "loreMaster.refreshStorage",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/",
+          "command": "loregic.refreshStorage",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/",
           "group": "inline@5"
         },
         {
-          "command": "loreMaster.syncStorage",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "command": "loregic.syncStorage",
+          "when": "view == loregic.sync && viewItem =~ /^loregicStorage/",
           "group": "inline@6"
         },
         {
-          "command": "loreMaster.generateAndSyncStorage",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "command": "loregic.generateAndSyncStorage",
+          "when": "view == loregic.sync && viewItem =~ /^loregicStorage/",
           "group": "inline@7"
         },
         {
-          "command": "loreMaster.editStorage",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "command": "loregic.editStorage",
+          "when": "view == loregic.sync && viewItem =~ /^loregicStorage/",
           "group": "inline@8"
         },
         {
-          "command": "loreMaster.removeStorage",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMasterStorage/",
+          "command": "loregic.removeStorage",
+          "when": "view == loregic.sync && viewItem =~ /^loregicStorage/",
           "group": "inline@9"
         },
         {
-          "command": "loreMaster.viewTree",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && !(viewItem =~ /view-storage/)",
+          "command": "loregic.viewTree",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && !(viewItem =~ /view-storage/)",
           "group": "1_view@0"
         },
         {
-          "command": "loreMaster.viewFlat",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && !(viewItem =~ /view-flat/)",
+          "command": "loregic.viewFlat",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && !(viewItem =~ /view-flat/)",
           "group": "1_view@1"
         },
         {
-          "command": "loreMaster.viewRepository",
-          "when": "view == loreMaster.sync && viewItem =~ /^loreMaster(Storage|Local)/ && !(viewItem =~ /view-repo/)",
+          "command": "loregic.viewRepository",
+          "when": "view == loregic.sync && viewItem =~ /^loregic(Storage|Local)/ && !(viewItem =~ /view-repo/)",
           "group": "1_view@2"
         },
         {
-          "command": "loreMaster.syncPage",
-          "when": "view == loreMaster.sync && viewItem == loreMasterPage",
+          "command": "loregic.syncPage",
+          "when": "view == loregic.sync && viewItem == loregicPage",
           "group": "inline"
         },
         {
-          "command": "loreMaster.runGenerator",
-          "when": "view == loreMaster.generators && viewItem == loreMasterGenerator",
+          "command": "loregic.runGenerator",
+          "when": "view == loregic.generators && viewItem == loregicGenerator",
           "group": "inline@1"
         },
         {
-          "command": "loreMaster.editGenerator",
-          "when": "view == loreMaster.generators && viewItem == loreMasterGenerator",
+          "command": "loregic.editGenerator",
+          "when": "view == loregic.generators && viewItem == loregicGenerator",
           "group": "inline@2"
         },
         {
-          "command": "loreMaster.removeGenerator",
-          "when": "view == loreMaster.generators && viewItem == loreMasterGenerator",
+          "command": "loregic.removeGenerator",
+          "when": "view == loregic.generators && viewItem == loregicGenerator",
           "group": "inline@3"
         },
         {
-          "command": "loreMaster.excludeFromSync",
-          "when": "view == loreMaster.sync && viewItem =~ /^(loreMasterPage|loreMasterFolder)/",
+          "command": "loregic.excludeFromSync",
+          "when": "view == loregic.sync && viewItem =~ /^(loregicPage|loregicFolder)/",
           "group": "2_selection@1"
         },
         {
-          "command": "loreMaster.includeInSync",
-          "when": "view == loreMaster.sync && viewItem == loreMasterLeftOutFile",
+          "command": "loregic.includeInSync",
+          "when": "view == loregic.sync && viewItem == loregicLeftOutFile",
           "group": "2_selection@1"
         }
       ],
       "commandPalette": [
         {
-          "command": "loreMaster.markdown.insertToc",
+          "command": "loregic.markdown.insertToc",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.updateToc",
+          "command": "loregic.markdown.updateToc",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.addSectionNumbers",
+          "command": "loregic.markdown.addSectionNumbers",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.removeSectionNumbers",
+          "command": "loregic.markdown.removeSectionNumbers",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.listEnter",
+          "command": "loregic.markdown.listEnter",
           "when": "false"
         },
         {
-          "command": "loreMaster.markdown.listIndent",
+          "command": "loregic.markdown.listIndent",
           "when": "false"
         },
         {
-          "command": "loreMaster.markdown.listOutdent",
+          "command": "loregic.markdown.listOutdent",
           "when": "false"
         },
         {
-          "command": "loreMaster.markdown.tableNextCell",
+          "command": "loregic.markdown.tableNextCell",
           "when": "false"
         },
         {
-          "command": "loreMaster.markdown.tablePreviousCell",
+          "command": "loregic.markdown.tablePreviousCell",
           "when": "false"
         },
         {
-          "command": "loreMaster.markdown.toggleBold",
+          "command": "loregic.markdown.toggleBold",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.toggleItalic",
+          "command": "loregic.markdown.toggleItalic",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.toggleStrikethrough",
+          "command": "loregic.markdown.toggleStrikethrough",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.toggleInlineCode",
+          "command": "loregic.markdown.toggleInlineCode",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.toggleCodeBlock",
+          "command": "loregic.markdown.toggleCodeBlock",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.toggleQuote",
+          "command": "loregic.markdown.toggleQuote",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.toggleTask",
+          "command": "loregic.markdown.toggleTask",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.increaseHeading",
+          "command": "loregic.markdown.increaseHeading",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.decreaseHeading",
+          "command": "loregic.markdown.decreaseHeading",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.formatTable",
+          "command": "loregic.markdown.formatTable",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.tableInsertRowAbove",
+          "command": "loregic.markdown.tableInsertRowAbove",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.tableInsertRowBelow",
+          "command": "loregic.markdown.tableInsertRowBelow",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.tableDeleteRow",
+          "command": "loregic.markdown.tableDeleteRow",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.tableInsertColumnLeft",
+          "command": "loregic.markdown.tableInsertColumnLeft",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.tableInsertColumnRight",
+          "command": "loregic.markdown.tableInsertColumnRight",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.markdown.tableDeleteColumn",
+          "command": "loregic.markdown.tableDeleteColumn",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.exportMarkdown",
+          "command": "loregic.exportMarkdown",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.copyMarkdownAs",
+          "command": "loregic.copyMarkdownAs",
           "when": "editorLangId == markdown"
         },
         {
-          "command": "loreMaster.removeStorage",
+          "command": "loregic.removeStorage",
           "when": "false"
         },
         {
-          "command": "loreMaster.syncPage",
+          "command": "loregic.syncPage",
           "when": "false"
         },
         {
-          "command": "loreMaster.runGenerator",
+          "command": "loregic.runGenerator",
           "when": "false"
         },
         {
-          "command": "loreMaster.editGenerator",
+          "command": "loregic.editGenerator",
           "when": "false"
         },
         {
-          "command": "loreMaster.removeGenerator",
+          "command": "loregic.removeGenerator",
           "when": "false"
         },
         {
-          "command": "loreMaster.refreshGenerators",
+          "command": "loregic.refreshGenerators",
           "when": "false"
         },
         {
-          "command": "loreMaster.notesByFile",
+          "command": "loregic.notesByFile",
           "when": "false"
         },
         {
-          "command": "loreMaster.notesByTag",
+          "command": "loregic.notesByTag",
           "when": "false"
         },
         {
-          "command": "loreMaster.showPageTitles",
+          "command": "loregic.showPageTitles",
           "when": "false"
         },
         {
-          "command": "loreMaster.showFileNames",
+          "command": "loregic.showFileNames",
           "when": "false"
         },
         {
-          "command": "loreMaster.viewTree",
+          "command": "loregic.viewTree",
           "when": "false"
         },
         {
-          "command": "loreMaster.viewFlat",
+          "command": "loregic.viewFlat",
           "when": "false"
         },
         {
-          "command": "loreMaster.viewRepository",
+          "command": "loregic.viewRepository",
           "when": "false"
         },
         {
-          "command": "loreMaster.showIgnored",
+          "command": "loregic.showIgnored",
           "when": "false"
         },
         {
-          "command": "loreMaster.hideIgnored",
+          "command": "loregic.hideIgnored",
           "when": "false"
         },
         {
-          "command": "loreMaster.refreshStorage",
+          "command": "loregic.refreshStorage",
           "when": "false"
         },
         {
-          "command": "loreMaster.syncStorage",
+          "command": "loregic.syncStorage",
           "when": "false"
         },
         {
-          "command": "loreMaster.generateAndSyncStorage",
+          "command": "loregic.generateAndSyncStorage",
           "when": "false"
         }
       ]
     },
     "viewsWelcome": [
       {
-        "view": "loreMaster.generators",
-        "contents": "No generators yet. A generator writes Markdown pages from your test reports, Go packages or OpenAPI descriptions, and they sync like any other page.\n[Add generator](command:loreMaster.addGenerator)"
+        "view": "loregic.generators",
+        "contents": "No generators yet. A generator writes Markdown pages from your test reports, Go packages or OpenAPI descriptions, and they sync like any other page.\n[Add generator](command:loregic.addGenerator)"
       },
       {
-        "view": "loreMaster.sync",
-        "contents": "No sync storage yet. A storage is where your Markdown goes: Confluence, GitHub Pages or the wiki.\n[Add sync storage](command:loreMaster.addStorage)"
+        "view": "loregic.sync",
+        "contents": "No sync storage yet. A storage is where your Markdown goes: Confluence, GitHub Pages or the wiki.\n[Add sync storage](command:loregic.addStorage)"
       }
     ],
     "configuration": {
-      "title": "LoreMaster",
+      "title": "loregic",
       "properties": {
-        "loreMaster.markdown.toc.minLevel": {
+        "loregic.markdown.toc.minLevel": {
           "type": "number",
           "default": 2,
           "minimum": 1,
           "maximum": 6,
           "markdownDescription": "The shallowest heading level a table of contents lists (and section numbers start from). The default of 2 leaves out the title."
         },
-        "loreMaster.markdown.toc.maxLevel": {
+        "loregic.markdown.toc.maxLevel": {
           "type": "number",
           "default": 4,
           "minimum": 1,
           "maximum": 6,
           "markdownDescription": "The deepest heading level a table of contents lists."
         },
-        "loreMaster.markdown.toc.ordered": {
+        "loregic.markdown.toc.ordered": {
           "type": "boolean",
           "default": false,
           "markdownDescription": "Number the items of a table of contents (`1.`) instead of using bullets."
         },
-        "loreMaster.markdown.toc.updateOnSave": {
+        "loregic.markdown.toc.updateOnSave": {
           "type": "boolean",
           "default": true,
           "markdownDescription": "Bring the table of contents of a Markdown file up to date when it is saved. Only a file that has one, between `<!-- toc -->` and `<!-- /toc -->`, is touched."
         },
-        "loreMaster.markdown.shortcuts": {
+        "loregic.markdown.shortcuts": {
           "type": "boolean",
           "default": true,
           "markdownDescription": "Formatting shortcuts in Markdown files: bold `Ctrl+B`, italic `Ctrl+I`, strikethrough `Alt+S`, inline code `Alt+C`, code block `Alt+Shift+C`, quote `Alt+Q`, task `Alt+T`, heading level `Ctrl+Shift+]` and `Ctrl+Shift+[`. Every one is also a command and can be rebound."
         },
-        "loreMaster.markdown.listEditing": {
+        "loregic.markdown.listEditing": {
           "type": "boolean",
           "default": true,
           "markdownDescription": "In a Markdown list, `Enter` starts the next item (and ends the list on an empty one), and `Tab` and `Shift+Tab` nest and un-nest items and number the lists again."
         },
-        "loreMaster.markdown.tableEditing": {
+        "loregic.markdown.tableEditing": {
           "type": "boolean",
           "default": true,
           "markdownDescription": "In a Markdown table, `Tab` and `Shift+Tab` move between cells, lining the table up as they go, and `Tab` in the last cell adds a row."
         },
-        "loreMaster.markdown.formatTablesOnSave": {
+        "loregic.markdown.formatTablesOnSave": {
           "type": "boolean",
           "default": false,
           "markdownDescription": "Line up the pipes of every table in a Markdown file when it is saved."
         },
-        "loreMaster.notes.tags": {
+        "loregic.notes.tags": {
           "type": "array",
           "items": {
             "type": "string"
@@ -970,7 +970,7 @@
           ],
           "markdownDescription": "The tags the **Notes** view looks for at the start of a comment, such as `// TODO: later`, `# FIXME(alice): broken` or `<!-- NOTE: why -->`. Upper case; the order is the order of the groups. After the tag, brackets may hold an owner, an issue and a date: `TODO(alice, #12, 2026-12-01)`."
         },
-        "loreMaster.notes.groupBy": {
+        "loregic.notes.groupBy": {
           "type": "string",
           "enum": [
             "tag",
@@ -983,17 +983,17 @@
           ],
           "markdownDescription": "How the **Notes** view groups the notes. Change it with the button in the view title."
         },
-        "loreMaster.diagrams.diagnostics": {
+        "loregic.diagrams.diagnostics": {
           "type": "boolean",
           "default": true,
           "markdownDescription": "Show the errors of Mermaid and D2 diagrams in the Problems panel, on the line of the diagram the language names. D2 is checked as you type; Mermaid when the file is opened or saved, and only on a machine that has Chrome, Edge or Chromium."
         },
-        "loreMaster.preview.actionBar": {
+        "loregic.preview.actionBar": {
           "type": "boolean",
           "default": true,
-          "markdownDescription": "Show LoreMaster's action bar at the top of the Markdown preview: the sync status, an Export button and switches for LoreMaster's additions to the preview."
+          "markdownDescription": "Show loregic's action bar at the top of the Markdown preview: the sync status, an Export button and switches for loregic's additions to the preview."
         },
-        "loreMaster.export.formats": {
+        "loregic.export.formats": {
           "type": "array",
           "items": {
             "type": "string",
@@ -1021,9 +1021,9 @@
           "default": [
             "html"
           ],
-          "markdownDescription": "The formats ticked by default when you export a Markdown file with **LoreMaster: Export Markdown...**."
+          "markdownDescription": "The formats ticked by default when you export a Markdown file with **loregic: Export Markdown...**."
         },
-        "loreMaster.export.pageSize": {
+        "loregic.export.pageSize": {
           "type": "string",
           "enum": [
             "A4",
@@ -1035,39 +1035,39 @@
           "default": "A4",
           "markdownDescription": "The paper a PDF export is printed on."
         },
-        "loreMaster.export.pngWidth": {
+        "loregic.export.pngWidth": {
           "type": "number",
           "default": 1000,
           "minimum": 320,
           "maximum": 4000,
           "markdownDescription": "The width in pixels of a PNG export. The image is as tall as the page."
         },
-        "loreMaster.export.docxTemplate": {
+        "loregic.export.docxTemplate": {
           "type": "string",
           "default": "",
           "markdownDescription": "A Word file used as the company template for DOCX exports: the document takes its styles, numbering, headers, footers and page setup, and the template's own text is not used. Relative to the workspace folder, or absolute."
         },
-        "loreMaster.export.odtTemplate": {
+        "loregic.export.odtTemplate": {
           "type": "string",
           "default": "",
           "markdownDescription": "An OpenDocument file used as the company template for ODT exports: the document takes its page, headers, footers and styles, and the template's own text is not used. Relative to the workspace folder, or absolute."
         },
-        "loreMaster.export.browserPath": {
+        "loregic.export.browserPath": {
           "type": "string",
           "default": "",
-          "markdownDescription": "The Chrome, Edge or Chromium that prints PDF and PNG exports. Leave blank to use the one installed in the usual place. The `LORE_MASTER_BROWSER` environment variable does the same."
+          "markdownDescription": "The Chrome, Edge or Chromium that prints PDF and PNG exports. Leave blank to use the one installed in the usual place. The `LOREGIC_BROWSER` environment variable does the same."
         },
-        "loreMaster.export.folder": {
+        "loregic.export.folder": {
           "type": "string",
           "default": "",
           "markdownDescription": "Where exported files go. Leave blank to write each next to its Markdown file. A folder (relative to the workspace, or absolute) receives the exports with the document's own folders mirrored below it, so `docs/guide.md` exported to `dist` becomes `dist/docs/guide.html`."
         },
-        "loreMaster.engine.path": {
+        "loregic.engine.path": {
           "type": "string",
           "default": "",
-          "markdownDescription": "Absolute path to a locally built `lore-master-engine` binary, for development. Leave blank to use the engine bundled with the extension."
+          "markdownDescription": "Absolute path to a locally built `loregic-engine` binary, for development. Leave blank to use the engine bundled with the extension."
         },
-        "loreMaster.pages.label": {
+        "loregic.pages.label": {
           "type": "string",
           "enum": [
             "title",
@@ -1080,7 +1080,7 @@
           ],
           "markdownDescription": "How the **Pages** view names each page. The other name is shown beside it. Switch with the button in the view title."
         },
-        "loreMaster.pages.view": {
+        "loregic.pages.view": {
           "type": "string",
           "enum": [
             "storage",
@@ -1095,7 +1095,7 @@
           ],
           "markdownDescription": "How the **Pages** view arranges files. Change it with the button in the view title."
         },
-        "loreMaster.pages.excluded": {
+        "loregic.pages.excluded": {
           "type": "string",
           "enum": [
             "faded",
@@ -1108,7 +1108,7 @@
           ],
           "markdownDescription": "What the **Pages** view does with the files a storage leaves out. Switch with the eye button in the view title."
         },
-        "loreMaster.pages.updateOnMove": {
+        "loregic.pages.updateOnMove": {
           "type": "string",
           "enum": [
             "prompt",
@@ -1123,12 +1123,12 @@
           ],
           "markdownDescription": "When you move or rename a Markdown file, keep the nesting intact: rename the dotted files that nest under it (`readme.api.md` and `readme.api.config.md`) and rewrite the `parent:` lines that name it. Links are updated by VS Code's own `markdown.updateLinksOnFileMove.enabled`."
         },
-        "loreMaster.generateBeforeSync": {
+        "loregic.generateBeforeSync": {
           "type": "boolean",
           "default": false,
           "markdownDescription": "Run the generators (test results, API documentation) before every **Sync**, so the pages they write are as fresh as the code. **Generate and sync documentation** always does."
         },
-        "loreMaster.runPrepareSteps": {
+        "loregic.runPrepareSteps": {
           "type": "string",
           "enum": [
             "ask",
@@ -1136,22 +1136,22 @@
             "never"
           ],
           "default": "ask",
-          "markdownDescription": "Whether a generator's `prepare` command (the build or test run that produces what it reads) runs when you generate. `ask` shows the exact commands first; nothing runs in an untrusted workspace. CI uses `lore-master-engine generate --prepare` instead."
+          "markdownDescription": "Whether a generator's `prepare` command (the build or test run that produces what it reads) runs when you generate. `ask` shows the exact commands first; nothing runs in an untrusted workspace. CI uses `loregic-engine generate --prepare` instead."
         },
-        "loreMaster.watchDebounceSeconds": {
+        "loregic.watchDebounceSeconds": {
           "type": "number",
           "default": 2,
           "minimum": 1,
           "maximum": 300,
           "markdownDescription": "In **watch mode**, how many seconds nothing may change before the changes are synced, so a burst of saves is one sync."
         },
-        "loreMaster.confluence.baseUrl": {
+        "loregic.confluence.baseUrl": {
           "type": "string",
           "default": "",
           "scope": "resource",
           "markdownDescription": "The Confluence address every output uses unless it sets its own `baseUrl`, for example `https://example.atlassian.net/wiki`. Set it once in **User** settings; a workspace or folder overrides it. The token is never a setting: it is asked for and kept in the editor's secret store."
         },
-        "loreMaster.outputs": {
+        "loregic.outputs": {
           "type": "array",
           "items": {
             "type": "object",
@@ -1181,7 +1181,7 @@
               },
               "baseUrl": {
                 "type": "string",
-                "markdownDescription": "The Confluence address, for example `https://example.atlassian.net/wiki`. Leave empty to use `loreMaster.confluence.baseUrl`. Must be `https`."
+                "markdownDescription": "The Confluence address, for example `https://example.atlassian.net/wiki`. Leave empty to use `loregic.confluence.baseUrl`. Must be `https`."
               },
               "space": {
                 "type": "string",
@@ -1205,7 +1205,7 @@
                   "Files are the source; the platform is overwritten.",
                   "Edits made on the platform are pulled back into the files."
                 ],
-                "markdownDescription": "Which way changes flow. Empty uses `loreMaster.defaults.direction`."
+                "markdownDescription": "Which way changes flow. Empty uses `loregic.defaults.direction`."
               },
               "content": {
                 "type": "array",
@@ -1237,7 +1237,7 @@
                       "items": {
                         "type": "string"
                       },
-                      "markdownDescription": "Gitignore-style patterns this content leaves out, on top of `loreMaster.ignore`."
+                      "markdownDescription": "Gitignore-style patterns this content leaves out, on top of `loregic.ignore`."
                     },
                     "template": {
                       "type": "string",
@@ -1262,7 +1262,7 @@
                   "A code macro only.",
                   "The SVG inline in an HTML macro (nothing is attached), above a collapsed code macro. For sites that do not draw SVG attachments; a Confluence administrator must enable the HTML macro."
                 ],
-                "markdownDescription": "How Mermaid diagrams are stored. Empty uses `loreMaster.defaults.mermaidMode`."
+                "markdownDescription": "How Mermaid diagrams are stored. Empty uses `loregic.defaults.mermaidMode`."
               },
               "mermaidMaxWidth": {
                 "type": "string",
@@ -1285,12 +1285,12 @@
                   "Stop when an unsynced file's title already exists on the platform.",
                   "Adopt the existing page."
                 ],
-                "markdownDescription": "What to do when an unsynced file's title already exists. Empty uses `loreMaster.defaults.titleCollision`."
+                "markdownDescription": "What to do when an unsynced file's title already exists. Empty uses `loregic.defaults.titleCollision`."
               },
               "prune": {
                 "type": "boolean",
                 "default": false,
-                "markdownDescription": "Confluence: on a full sync, move the pages LoreMaster made whose Markdown file was deleted to the Confluence trash. Off (the default) only reports them. Pages a person made are never touched."
+                "markdownDescription": "Confluence: on a full sync, move the pages loregic made whose Markdown file was deleted to the Confluence trash. Off (the default) only reports them. Pages a person made are never touched."
               },
               "linkMode": {
                 "type": "string",
@@ -1302,7 +1302,7 @@
                   "Link by page title.",
                   "Link by page id."
                 ],
-                "markdownDescription": "How links between pages are written. Empty uses `loreMaster.defaults.linkMode`."
+                "markdownDescription": "How links between pages are written. Empty uses `loregic.defaults.linkMode`."
               },
               "repo": {
                 "type": "string",
@@ -1328,7 +1328,7 @@
                 "items": {
                   "type": "string"
                 },
-                "markdownDescription": "Gitignore-style patterns this output leaves out, on top of `loreMaster.ignore`."
+                "markdownDescription": "Gitignore-style patterns this output leaves out, on top of `loregic.ignore`."
               },
               "template": {
                 "type": "string",
@@ -1338,9 +1338,9 @@
           },
           "default": [],
           "scope": "resource",
-          "markdownDescription": "The places the lore goes. Edit in `settings.json`, or use the **LoreMaster** sidebar. A folder's list replaces the user's; it is not merged."
+          "markdownDescription": "The places the lore goes. Edit in `settings.json`, or use the **loregic** sidebar. A folder's list replaces the user's; it is not merged."
         },
-        "loreMaster.ignore": {
+        "loregic.ignore": {
           "type": "array",
           "items": {
             "type": "string"
@@ -1349,13 +1349,13 @@
           "scope": "resource",
           "markdownDescription": "Gitignore-style patterns every output leaves out of the scan, for example `CLAUDE.md` or `internal/`."
         },
-        "loreMaster.skipGitignored": {
+        "loregic.skipGitignored": {
           "type": "boolean",
           "default": true,
           "scope": "resource",
           "markdownDescription": "Leave out Markdown that the workspace's `.gitignore` files ignore."
         },
-        "loreMaster.generators": {
+        "loregic.generators": {
           "type": "array",
           "items": {
             "type": "object",
@@ -1402,12 +1402,12 @@
               },
               "prepare": {
                 "type": "string",
-                "markdownDescription": "A shell command that produces what this generator reads (a build, a test run), run in the workspace folder. It runs only when you ask: the **Run generators** command (see `loreMaster.runPrepareSteps`), or `lore-master-engine generate --prepare` on CI. Leave empty when the files already exist."
+                "markdownDescription": "A shell command that produces what this generator reads (a build, a test run), run in the workspace folder. It runs only when you ask: the **Run generators** command (see `loregic.runPrepareSteps`), or `loregic-engine generate --prepare` on CI. Leave empty when the files already exist."
               },
               "executeOnly": {
                 "type": "boolean",
                 "default": false,
-                "markdownDescription": "Only run `prepare`: the command writes the Markdown into `output` itself, so LoreMaster reads, converts and copies nothing. Needs `prepare`; `type` and `input` are not used. The command still runs only when prepare commands are allowed."
+                "markdownDescription": "Only run `prepare`: the command writes the Markdown into `output` itself, so loregic reads, converts and copies nothing. Needs `prepare`; `type` and `input` are not used. The command still runs only when prepare commands are allowed."
               }
             }
           },
@@ -1415,7 +1415,7 @@
           "scope": "resource",
           "markdownDescription": "Generators write Markdown into the workspace from other project artifacts (test reports, source documentation) so it syncs like any other page."
         },
-        "loreMaster.defaults.direction": {
+        "loregic.defaults.direction": {
           "type": "string",
           "enum": [
             "",
@@ -1426,7 +1426,7 @@
           "scope": "resource",
           "markdownDescription": "The direction of an output that does not set `direction`. Empty means `to-platform`."
         },
-        "loreMaster.defaults.mermaidMode": {
+        "loregic.defaults.mermaidMode": {
           "type": "string",
           "enum": [
             "",
@@ -1438,7 +1438,7 @@
           "scope": "resource",
           "markdownDescription": "How Mermaid diagrams are stored in an output that does not set `mermaidMode`. Empty means `image`."
         },
-        "loreMaster.defaults.linkMode": {
+        "loregic.defaults.linkMode": {
           "type": "string",
           "enum": [
             "",
@@ -1449,7 +1449,7 @@
           "scope": "resource",
           "markdownDescription": "How links are written in an output that does not set `linkMode`. Empty means `title`."
         },
-        "loreMaster.defaults.titleCollision": {
+        "loregic.defaults.titleCollision": {
           "type": "string",
           "enum": [
             "",
@@ -1460,13 +1460,13 @@
           "scope": "resource",
           "markdownDescription": "What an output that does not set `titleCollision` does when a title already exists. Empty means `fail`."
         },
-        "loreMaster.credentials.useKeychain": {
+        "loregic.credentials.useKeychain": {
           "type": "boolean",
           "default": false,
           "scope": "application",
-          "markdownDescription": "Remember connections in the operating system's keychain (Windows Credential Manager, macOS Keychain, the Linux Secret Service), so every VS Code profile and `lore-master-engine` on the command line share them and a token is entered once. Off by default: connections stay in this editor profile's secret storage. Turning it on also remembers the connections you already have; removing a connection forgets it there too."
+          "markdownDescription": "Remember connections in the operating system's keychain (Windows Credential Manager, macOS Keychain, the Linux Secret Service), so every VS Code profile and `loregic-engine` on the command line share them and a token is entered once. Off by default: connections stay in this editor profile's secret storage. Turning it on also remembers the connections you already have; removing a connection forgets it there too."
         },
-        "loreMaster.defaults.titlePrefix": {
+        "loregic.defaults.titlePrefix": {
           "type": "string",
           "default": "",
           "scope": "resource",
@@ -1559,17 +1559,17 @@
           "build"
         ],
         "outputs": [
-          "{workspaceRoot}/dist/drop/lore-master-vscode-win32-x64.vsix",
-          "{workspaceRoot}/dist/drop/lore-master-vscode-win32-arm64.vsix",
-          "{workspaceRoot}/dist/drop/lore-master-vscode-linux-x64.vsix",
-          "{workspaceRoot}/dist/drop/lore-master-vscode-linux-arm64.vsix",
-          "{workspaceRoot}/dist/drop/lore-master-vscode-alpine-x64.vsix",
-          "{workspaceRoot}/dist/drop/lore-master-vscode-alpine-arm64.vsix",
-          "{workspaceRoot}/dist/drop/lore-master-vscode-darwin-x64.vsix",
-          "{workspaceRoot}/dist/drop/lore-master-vscode-darwin-arm64.vsix"
+          "{workspaceRoot}/dist/drop/loregic-vscode-win32-x64.vsix",
+          "{workspaceRoot}/dist/drop/loregic-vscode-win32-arm64.vsix",
+          "{workspaceRoot}/dist/drop/loregic-vscode-linux-x64.vsix",
+          "{workspaceRoot}/dist/drop/loregic-vscode-linux-arm64.vsix",
+          "{workspaceRoot}/dist/drop/loregic-vscode-alpine-x64.vsix",
+          "{workspaceRoot}/dist/drop/loregic-vscode-alpine-arm64.vsix",
+          "{workspaceRoot}/dist/drop/loregic-vscode-darwin-x64.vsix",
+          "{workspaceRoot}/dist/drop/loregic-vscode-darwin-arm64.vsix"
         ],
         "options": {
-          "command": "node tools/vscode-extension.cjs package apps/loregic-vscode --sidecar lore-master-engine"
+          "command": "node tools/vscode-extension.cjs package apps/loregic-vscode --sidecar loregic-engine"
         }
       },
       "nx-release-publish": {
@@ -1578,7 +1578,7 @@
           "package"
         ],
         "options": {
-          "command": "node tools/vscode-extension.cjs publish apps/loregic-vscode --sidecar lore-master-engine"
+          "command": "node tools/vscode-extension.cjs publish apps/loregic-vscode --sidecar loregic-engine"
         }
       },
       "build-webview": {
@@ -1592,9 +1592,9 @@
         }
       }
     },
-    "name": "lore-master-vscode",
+    "name": "loregic-vscode",
     "implicitDependencies": [
-      "lore-master-engine"
+      "loregic-engine"
     ],
     "tags": [
       "type:vscode-extension"
@@ -1633,13 +1633,13 @@
     "color": "#1c1740",
     "theme": "dark"
   },
-  "homepage": "https://github.com/LoreMaster-App/LoreMaster#readme",
+  "homepage": "https://github.com/verogic/loregic#readme",
   "bugs": {
-    "url": "https://github.com/LoreMaster-App/LoreMaster/issues"
+    "url": "https://github.com/verogic/loregic/issues"
   },
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "https://github.com/LoreMaster-App/LoreMaster.git"
+    "url": "https://github.com/verogic/loregic.git"
   }
 }

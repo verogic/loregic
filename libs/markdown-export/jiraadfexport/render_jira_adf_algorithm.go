@@ -6,7 +6,7 @@ import (
 	"encoding/json"
 	"strconv"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 // node is one ADF node. Fields a node does not use stay out of the JSON.

@@ -15,18 +15,18 @@ export interface AgentTarget {
 }
 
 /** Marks a whole file as written by the command, so running it again may update it in place. */
-export const FILE_MARKER = '<!-- lore-master:agent managed by "LoreMaster: Create documentation agent"; run it again to refresh it -->'
+export const FILE_MARKER = '<!-- loregic:agent managed by "loregic: Create documentation agent"; run it again to refresh it -->'
 
 /** Delimit the block the command owns inside a file such as AGENTS.md. */
-export const BLOCK_BEGIN = '<!-- lore-master:agent begin (managed by "LoreMaster: Create documentation agent"; edit outside this block) -->'
-export const BLOCK_END = '<!-- lore-master:agent end -->'
+export const BLOCK_BEGIN = '<!-- loregic:agent begin (managed by "loregic: Create documentation agent"; edit outside this block) -->'
+export const BLOCK_END = '<!-- loregic:agent end -->'
 
-const DESCRIPTION = 'Writes and edits this project\'s documentation as Markdown that LoreMaster syncs, placing, naming and titling every page the way the sync expects. Use proactively whenever documentation is created, restructured or reviewed.'
+const DESCRIPTION = 'Writes and edits this project\'s documentation as Markdown that loregic syncs, placing, naming and titling every page the way the sync expects. Use proactively whenever documentation is created, restructured or reviewed.'
 
-/** The LoreMaster MCP tools, named the way Claude Code addresses a server called "loremaster". */
-const MCP_TOOLS = ['loremaster_nesting_rules', 'preview_tree', 'place_document', 'validate_document'].map(tool => `mcp__loremaster__${tool}`)
+/** The loregic MCP tools, named the way Claude Code addresses a server called "loregic". */
+const MCP_TOOLS = ['loregic_nesting_rules', 'preview_tree', 'place_document', 'validate_document'].map(tool => `mcp__loregic__${tool}`)
 
-const heading = '# LoreMaster documentation writer'
+const heading = '# loregic documentation writer'
 
 /** One heading level deeper, so the instructions sit under a heading of their own. Only lines
  *  that start with # are touched; the instructions contain no fenced code. */
@@ -38,12 +38,12 @@ export const AGENT_TARGETS: readonly AgentTarget[] = [
   {
     id:          'claude-code',
     label:       'Claude Code subagent',
-    description: '.claude/agents/loremaster-writer.md',
-    path:        '.claude/agents/loremaster-writer.md',
+    description: '.claude/agents/loregic-writer.md',
+    path:        '.claude/agents/loregic-writer.md',
     kind:        'file',
     render:      instructions => [
       '---',
-      'name: loremaster-writer',
+      'name: loregic-writer',
       `description: ${DESCRIPTION}`,
       `tools: ${['Read', 'Write', 'Edit', 'Glob', 'Grep', ...MCP_TOOLS].join(', ')}`,
       '---',
@@ -59,12 +59,12 @@ export const AGENT_TARGETS: readonly AgentTarget[] = [
   {
     id:          'vscode-agent',
     label:       'VS Code custom agent',
-    description: '.github/agents/loremaster-writer.agent.md',
-    path:        '.github/agents/loremaster-writer.agent.md',
+    description: '.github/agents/loregic-writer.agent.md',
+    path:        '.github/agents/loregic-writer.agent.md',
     kind:        'file',
     render:      instructions => [
       '---',
-      'name: LoreMaster writer',
+      'name: loregic writer',
       `description: ${DESCRIPTION}`,
       '---',
       '',
@@ -84,7 +84,7 @@ export const AGENT_TARGETS: readonly AgentTarget[] = [
     kind:        'block',
     render:      instructions => [
       BLOCK_BEGIN,
-      '## Documentation (LoreMaster)',
+      '## Documentation (loregic)',
       '',
       demoteHeadings(instructions.trimEnd()),
       BLOCK_END,

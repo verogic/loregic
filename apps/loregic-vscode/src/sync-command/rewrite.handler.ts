@@ -7,15 +7,15 @@ import { syncOutputs } from './sync-outputs.use-case'
 import { createSyncUI } from './sync-ui.client'
 
 /** The command ids contributed in package.json. */
-export const REWRITE_ALL_COMMAND = 'loreMaster.rewriteAll'
-export const REWRITE_CURRENT_FILE_COMMAND = 'loreMaster.rewriteCurrentFile'
+export const REWRITE_ALL_COMMAND = 'loregic.rewriteAll'
+export const REWRITE_CURRENT_FILE_COMMAND = 'loregic.rewriteCurrentFile'
 
 /** Writes every page of the chosen folder again even when nothing changed, to redo pages that went wrong
  *  (a diagram left as code). A page edited on Confluence is still a conflict. */
 export async function rewriteAll (deps: SyncCommandDeps): Promise<void> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder to sync.')
+    await vscode.window.showInformationMessage('loregic: open a folder to sync.')
 
     return
   }
@@ -28,7 +28,7 @@ export async function rewriteCurrentFile (deps: SyncCommandDeps): Promise<void> 
   const editor = vscode.window.activeTextEditor
   const folder = folderForActiveEditor()
   if (!editor || !folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a file inside the workspace to rewrite its page.')
+    await vscode.window.showInformationMessage('loregic: open a file inside the workspace to rewrite its page.')
 
     return
   }

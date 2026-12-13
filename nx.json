@@ -44,7 +44,7 @@
     {
       "plugin": "@nx-go/nx-go",
       "options": {
-        "modulePrefix": "github.com/LoreMaster-App/LoreMaster"
+        "modulePrefix": "github.com/verogic/loregic"
       }
     },
     {
@@ -109,8 +109,8 @@
     "applyChanges": true
   },
   "mnci": {
-    "workspaceName": "lore-master",
-    "scope": "@lore-master",
+    "workspaceName": "loregic",
+    "scope": "@loregic",
     "registry": {
       "kind": "npm"
     },

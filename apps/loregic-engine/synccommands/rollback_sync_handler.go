@@ -4,10 +4,10 @@ import (
 	"context"
 	"strings"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/apps/loregic-engine/sessionlifecycle"
-	"lore-master/libs/documentation-sync/syncjournal"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/sessionlifecycle"
+	"loregic/libs/documentation-sync/syncjournal"
 )
 
 // ListJournals handles sync/journals: the syncs of a workspace that can be rolled back.

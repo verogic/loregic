@@ -4,7 +4,7 @@ import (
 	"context"
 	"testing"
 
-	"lore-master/libs/github-pages/siterender"
+	"loregic/libs/github-pages/siterender"
 )
 
 func kinds(changes []SiteChange) map[string]string {

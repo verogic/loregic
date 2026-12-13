@@ -4,9 +4,9 @@ import (
 	"context"
 	"strings"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/d2rendering"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/d2rendering"
 )
 
 // RenderDiagram handles diagram/render: draw a D2 diagram to SVG. A diagram D2 rejects comes back

@@ -6,12 +6,12 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/libs/github-pages/siterender"
+	"loregic/libs/github-pages/siterender"
 )
 
 // OverlayMarkerFileName lists, one path per line, the files WriteOverlay wrote last time.
 // It is how the next run knows which files are its own to replace or remove.
-const OverlayMarkerFileName = ".lore-master-wiki"
+const OverlayMarkerFileName = ".loregic-wiki"
 
 // WriteOverlay lays the files over dir without owning the folder: it removes only the files
 // the previous run listed in the marker, writes the new ones and rewrites the marker. Pages

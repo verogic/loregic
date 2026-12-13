@@ -1,4 +1,4 @@
-package loremaster.rollback
+package loregic.rollback
 
 /** The engine's `sync/journals`: the syncs of a workspace that can still be rolled back, newest first. */
 const val METHOD_SYNC_JOURNALS = "sync/journals"

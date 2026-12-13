@@ -49,8 +49,8 @@ describe('addTaskLists', () => {
   it('turns the marker that opens an item into a checkbox that remembers its state and line, and marks the item and the list', () => {
     const { tokens } = plugin(listOf({ line: 4, content: '[ ] open one' }, { line: 5, content: '[x] done one' }))
 
-    expect(checkboxOf(tokens, 0)).toMatchObject({ type: 'loremaster_task', meta: { checked: false, line: 4 } })
-    expect(checkboxOf(tokens, 1)).toMatchObject({ type: 'loremaster_task', meta: { checked: true, line: 5 } })
+    expect(checkboxOf(tokens, 0)).toMatchObject({ type: 'loregic_task', meta: { checked: false, line: 4 } })
+    expect(checkboxOf(tokens, 1)).toMatchObject({ type: 'loregic_task', meta: { checked: true, line: 5 } })
     expect(tokens[0].classes).toEqual(['contains-task-list'])
     expect(tokens[1].classes).toEqual(['task-list-item'])
     expect(tokens[6].classes).toEqual(['task-list-item', 'task-list-item-done'])
@@ -66,17 +66,17 @@ describe('addTaskLists', () => {
 
   it('draws a link of the action scheme when the page is rendered for a file', () => {
     const { rules, tokens } = plugin(listOf({ line: 7, content: '[ ] go' }))
-    const html = rules.loremaster_task?.([checkboxOf(tokens, 0)], 0, {}, { currentDocument: { toString: () => 'file:///repo/a.md' } }) ?? ''
+    const html = rules.loregic_task?.([checkboxOf(tokens, 0)], 0, {}, { currentDocument: { toString: () => 'file:///repo/a.md' } }) ?? ''
 
-    expect(html).toContain('href="loremaster-action:/toggle-task?document=file%3A%2F%2F%2Frepo%2Fa.md&amp;line=7"')
+    expect(html).toContain('href="loregic-action:/toggle-task?document=file%3A%2F%2F%2Frepo%2Fa.md&amp;line=7"')
     expect(html).toContain('role="checkbox"')
     expect(html).toContain('aria-checked="false"')
   })
 
   it('draws a plain disabled checkbox when no file is known, and says a done item is done', () => {
     const { rules, tokens } = plugin(listOf({ line: 0, content: '[x] go' }))
-    const html = rules.loremaster_task?.([checkboxOf(tokens, 0)], 0, {}, {}) ?? ''
+    const html = rules.loregic_task?.([checkboxOf(tokens, 0)], 0, {}, {}) ?? ''
 
-    expect(html).toBe('<input class="loremaster-task-static" type="checkbox" disabled checked>')
+    expect(html).toBe('<input class="loregic-task-static" type="checkbox" disabled checked>')
   })
 })

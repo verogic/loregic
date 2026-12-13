@@ -9,8 +9,8 @@ import { allKinds, generatorToValues, kindsFor } from './generator-form-values.m
 import { saveGenerator } from './save-generator.use-case'
 
 /** The command ids contributed in package.json. */
-export const ADD_GENERATOR_COMMAND = 'loreMaster.addGenerator'
-export const EDIT_GENERATOR_COMMAND = 'loreMaster.editGenerator'
+export const ADD_GENERATOR_COMMAND = 'loregic.addGenerator'
+export const EDIT_GENERATOR_COMMAND = 'loregic.editGenerator'
 
 const RUN_NOW = 'Run now'
 const GENERATE_AND_SYNC = 'Generate and sync'
@@ -33,7 +33,7 @@ function messageOf (error: unknown): string {
 export async function addGeneratorForm (deps: GeneratorsViewDeps): Promise<void> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder to add a generator.')
+    await vscode.window.showInformationMessage('loregic: open a folder to add a generator.')
 
     return
   }
@@ -46,7 +46,7 @@ export async function addGeneratorForm (deps: GeneratorsViewDeps): Promise<void>
       takenOutputs: settings.generators.map(generator => generator.output),
     }, undefined)
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${messageOf(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${messageOf(error)}`)
   }
 }
 
@@ -63,7 +63,7 @@ export async function editGeneratorForm (deps: GeneratorsViewDeps, node: Generat
     const settings = await readGeneratorSettings(deps.engine, folder)
     const generator = settings.generators[node.index]
     if (!generator) {
-      await vscode.window.showErrorMessage('LoreMaster: that generator is no longer in your LoreMaster settings.')
+      await vscode.window.showErrorMessage('loregic: that generator is no longer in your loregic settings.')
 
       return
     }
@@ -74,15 +74,15 @@ export async function editGeneratorForm (deps: GeneratorsViewDeps, node: Generat
       takenOutputs: settings.generators.filter((_, position) => position !== node.index).map(other => other.output),
     }, node.index)
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${messageOf(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${messageOf(error)}`)
   }
 }
 
 /** One form panel: saving is driven by its messages until it closes. */
 function open (deps: GeneratorsViewDeps, folder: string, init: GeneratorFormInit, index: number | undefined): void {
   const panel = vscode.window.createWebviewPanel(
-    'loreMasterGeneratorForm',
-    init.mode === 'edit' ? 'LoreMaster: edit generator' : 'LoreMaster: add generator',
+    'loregicGeneratorForm',
+    init.mode === 'edit' ? 'loregic: edit generator' : 'loregic: add generator',
     vscode.ViewColumn.Active,
     { enableScripts: true, retainContextWhenHidden: true },
   )
@@ -113,7 +113,7 @@ function open (deps: GeneratorsViewDeps, folder: string, init: GeneratorFormInit
         }
         const label = generatorTypeOf(result.generator.type).label
         const answer = await vscode.window.showInformationMessage(
-          `LoreMaster: added the ${label} generator → ${result.generator.output}.${result.notSynced ? ` ${result.notSynced}` : ''}`,
+          `loregic: added the ${label} generator → ${result.generator.output}.${result.notSynced ? ` ${result.notSynced}` : ''}`,
           RUN_NOW, GENERATE_AND_SYNC,
         )
         if (answer === RUN_NOW) {

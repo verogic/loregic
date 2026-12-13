@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 func TestListAndDownloadAttachments(t *testing.T) {

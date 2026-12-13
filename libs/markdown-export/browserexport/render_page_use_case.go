@@ -103,7 +103,7 @@ func withBrowser(options Options, work func(runner) ([]byte, error)) ([]byte, er
 	if err != nil {
 		return nil, err
 	}
-	folder, err := os.MkdirTemp("", "lore-master-export-")
+	folder, err := os.MkdirTemp("", "loregic-export-")
 	if err != nil {
 		return nil, err
 	}

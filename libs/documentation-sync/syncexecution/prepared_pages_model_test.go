@@ -3,9 +3,9 @@ package syncexecution
 import (
 	"testing"
 
-	"lore-master/libs/documentation-sync/documentconversion"
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/documentation-sync/documentconversion"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 func preparedWith(blocks ...platformport.Block) Prepared {

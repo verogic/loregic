@@ -10,7 +10,7 @@ const swcJestConfig = JSON.parse(
 swcJestConfig.swcrc = false;
 
 module.exports = {
-  displayName: '@lore-master/lore-master-vscode',
+  displayName: '@loregic/loregic-vscode',
   preset: '../../jest.preset.js',
   testEnvironment: 'node',
   moduleNameMapper: { '^vscode$': '<rootDir>/test/vscode.stub.ts' },

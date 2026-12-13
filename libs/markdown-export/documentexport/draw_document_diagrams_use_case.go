@@ -1,9 +1,9 @@
 package documentexport
 
 import (
-	"lore-master/libs/markdown-export/browserexport"
-	"lore-master/libs/markdown-export/exportmodel"
-	"lore-master/libs/markdown-export/htmlexport"
+	"loregic/libs/markdown-export/browserexport"
+	"loregic/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/htmlexport"
 )
 
 // drawDocumentDiagrams draws a document's Mermaid diagrams for an HTML page, by their source, using the browser and the Mermaid

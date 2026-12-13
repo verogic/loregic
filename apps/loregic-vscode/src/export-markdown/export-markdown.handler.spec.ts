@@ -81,7 +81,7 @@ describe('copyMarkdownAsCommand', () => {
   it('says so when no Markdown file is open', async () => {
     await copyMarkdownAsCommand({ engine, output })
 
-    expect(messages).toEqual(['info: LoreMaster: open a Markdown file to copy it.'])
+    expect(messages).toEqual(['info: loregic: open a Markdown file to copy it.'])
   })
 })
 
@@ -100,15 +100,15 @@ describe('exportMarkdownCommand', () => {
     await exportMarkdownCommand({ engine, output }, vscode.Uri.file('/w/a.md'))
 
     expect(runs.map(run => run.format)).toEqual(['html', 'docx'])
-    expect(messages).toEqual(['info: LoreMaster: exported 2 files.'])
+    expect(messages).toEqual(['info: loregic: exported 2 files.'])
   })
 
   it('passes the PDF and PNG settings, and leaves blank ones to the engine', async () => {
     virtualFiles.set('/w/a.md', new Uint8Array())
     window.showQuickPick = (items: { id: string }[]) => Promise.resolve(items.filter(item => item.id === 'html'))
-    stub.settings.set('loreMaster.export.pageSize', 'Letter')
-    stub.settings.set('loreMaster.export.pngWidth', 800)
-    stub.settings.set('loreMaster.export.browserPath', '  ')
+    stub.settings.set('loregic.export.pageSize', 'Letter')
+    stub.settings.set('loregic.export.pngWidth', 800)
+    stub.settings.set('loregic.export.browserPath', '  ')
 
     await exportMarkdownCommand({ engine, output, extensionPath: '/ext' }, vscode.Uri.file('/w/a.md'))
 
@@ -119,8 +119,8 @@ describe('exportMarkdownCommand', () => {
   it('passes the template of each format, resolving a relative one in the workspace folder', async () => {
     virtualFiles.set('/w/a.md', new Uint8Array())
     window.showQuickPick = (items: { id: string }[]) => Promise.resolve(items.filter(item => item.id === 'docx' || item.id === 'odt'))
-    stub.settings.set('loreMaster.export.docxTemplate', 'templates/acme.docx')
-    stub.settings.set('loreMaster.export.odtTemplate', path.resolve('/company/acme.odt'))
+    stub.settings.set('loregic.export.docxTemplate', 'templates/acme.docx')
+    stub.settings.set('loregic.export.odtTemplate', path.resolve('/company/acme.odt'))
 
     await exportMarkdownCommand({ engine, output }, vscode.Uri.file('/w/a.md'))
 

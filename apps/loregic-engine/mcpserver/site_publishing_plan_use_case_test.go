@@ -5,7 +5,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/github-pages/sitedeployment"
+	"loregic/libs/github-pages/sitedeployment"
 )
 
 const cuppaWorkflow = `name: Pages

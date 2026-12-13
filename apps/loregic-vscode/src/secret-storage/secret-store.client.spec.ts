@@ -48,7 +48,7 @@ describe('createConnectionStore', () => {
     expect(store.list()).toEqual([meta])
     expect(await store.credential(meta.baseUrl)).toEqual(credential)
     // Keyed by base URL.
-    expect(await secrets.get('loreMaster.credential.https://x.atlassian.net/wiki')).toBe(JSON.stringify(credential))
+    expect(await secrets.get('loregic.credential.https://x.atlassian.net/wiki')).toBe(JSON.stringify(credential))
   })
 
   it('replaces an existing connection for the same base URL rather than duplicating it', async () => {

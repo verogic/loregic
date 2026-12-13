@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 var cloudCredentials = map[string]string{envEmail: "me@acme.com", envToken: "secret"}
@@ -152,7 +152,7 @@ func TestSyncNamesTheVariablesWhenThereIsNoCredential(t *testing.T) {
 
 	_, stderr, code := double.run(t, nil, "sync", "--yes")
 
-	if code != ExitFailed || !strings.Contains(stderr, "LORE_MASTER_TOKEN") || double.called(rpcprotocol.MethodSessionOpen) {
+	if code != ExitFailed || !strings.Contains(stderr, "LOREGIC_TOKEN") || double.called(rpcprotocol.MethodSessionOpen) {
 		t.Fatalf("exit %d: %s", code, stderr)
 	}
 }

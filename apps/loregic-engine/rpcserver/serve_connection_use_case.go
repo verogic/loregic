@@ -10,7 +10,7 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcprotocol"
 )
 
 // shutdownPatience is how long a hang-up waits for running requests to wind down.

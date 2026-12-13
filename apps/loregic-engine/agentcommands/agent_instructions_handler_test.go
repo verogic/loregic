@@ -11,10 +11,10 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/markdown-workspace/documenttree"
-	"lore-master/libs/documentation-sync/settingsfixture"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/markdown-workspace/documenttree"
+	"loregic/libs/documentation-sync/settingsfixture"
 )
 
 func connect(t *testing.T) *jsonrpc2.Conn {
@@ -79,7 +79,7 @@ func TestInstructionsForAWorkspaceWithoutAConfig(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	if result.HasConfig || !strings.Contains(result.Instructions, "There is no LoreMaster configuration yet") {
+	if result.HasConfig || !strings.Contains(result.Instructions, "There is no loregic configuration yet") {
 		t.Fatalf("result %+v", result)
 	}
 }

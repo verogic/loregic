@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/content-generation/inputselection"
+	"loregic/libs/content-generation/inputselection"
 )
 
 // defaultInput selects the usual names of an OpenAPI description, anywhere.

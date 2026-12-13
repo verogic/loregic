@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"lore-master/libs/github-pages/siterender"
+	"loregic/libs/github-pages/siterender"
 )
 
 func siteOf(paths ...string) []siterender.SiteFile {
@@ -81,10 +81,10 @@ func TestWriteSiteRefusesAFolderWithOtherContentAndLeavesItAlone(t *testing.T) {
 func TestWriteSiteAcceptsASiteWrittenBeforeTheMarkerExisted(t *testing.T) {
 	dir := t.TempDir()
 	put(t, dir, "index.html")
-	put(t, dir, "assets/lore-master.css")
+	put(t, dir, "assets/loregic.css")
 
 	if err := WriteSite(dir, siteOf("index.html")); err != nil {
-		t.Fatalf("an earlier LoreMaster site must be replaceable: %v", err)
+		t.Fatalf("an earlier loregic site must be replaceable: %v", err)
 	}
 	if !exists(dir, MarkerFileName) {
 		t.Error("the marker was not added")

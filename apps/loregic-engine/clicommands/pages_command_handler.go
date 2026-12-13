@@ -6,12 +6,12 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
-const pagesUsage = "usage: lore-master-engine pages build --out DIR [--workspace DIR] [--output N] [--json]\n" +
-	"       lore-master-engine pages publish [--workspace DIR] [--output N] [--json]\n"
+const pagesUsage = "usage: loregic-engine pages build --out DIR [--workspace DIR] [--output N] [--json]\n" +
+	"       loregic-engine pages publish [--workspace DIR] [--output N] [--json]\n"
 
 // pagesCommand builds, publishes or checks the static site of a github-pages output: build
 // writes it into a folder (for a pipeline that deploys the folder itself), publish pushes it
@@ -207,7 +207,7 @@ func pagesOutputIndex(ctx context.Context, engine *connection, workspace string,
 	}
 	switch {
 	case len(pages) == 0:
-		return 0, fmt.Errorf("no github-pages or github-wiki output in the loreMaster.outputs setting")
+		return 0, fmt.Errorf("no github-pages or github-wiki output in the loregic.outputs setting")
 	case len(pages) > 1:
 		return 0, fmt.Errorf("%d github-pages or github-wiki outputs; choose one with --output N", len(pages))
 	}

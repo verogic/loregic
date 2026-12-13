@@ -1,11 +1,11 @@
 // Runs inside VS Code's built-in Markdown preview (contributed as `markdown.previewScripts`).
-// Drives the switches of LoreMaster's action bar. A switch adds a class to the page (`loremaster-off-<key>`), which the preview
+// Drives the switches of loregic's action bar. A switch adds a class to the page (`loregic-off-<key>`), which the preview
 // style (action-bar-preview.css) turns into hiding or undoing that addition. The state is kept in the page's storage, so it holds
 // across renders and reloads of the preview; where storage is blocked the switches still work until the preview is closed.
 (function () {
   'use strict'
 
-  const STORAGE_KEY = 'loremaster.preview.off'
+  const STORAGE_KEY = 'loregic.preview.off'
   let off = new Set()
 
   try {
@@ -20,15 +20,15 @@
 
   function apply () {
     for (const key of ['status', 'callouts', 'diagrams']) {
-      document.documentElement.classList.toggle('loremaster-off-' + key, off.has(key))
+      document.documentElement.classList.toggle('loregic-off-' + key, off.has(key))
     }
-    for (const toggle of document.querySelectorAll('.loremaster-bar-toggle')) {
+    for (const toggle of document.querySelectorAll('.loregic-bar-toggle')) {
       toggle.setAttribute('aria-pressed', off.has(toggle.dataset.toggle) ? 'false' : 'true')
     }
   }
 
   document.addEventListener('click', event => {
-    const toggle = event.target.closest && event.target.closest('.loremaster-bar-toggle')
+    const toggle = event.target.closest && event.target.closest('.loregic-bar-toggle')
     if (!toggle) { return }
     event.preventDefault()
     const key = toggle.dataset.toggle

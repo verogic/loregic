@@ -4,7 +4,7 @@ import (
 	"regexp"
 	"strings"
 
-	"lore-master/libs/content-generation/markdownwriting"
+	"loregic/libs/content-generation/markdownwriting"
 )
 
 var headingLine = regexp.MustCompile(`^#{1,6}\s+(.*)$`)

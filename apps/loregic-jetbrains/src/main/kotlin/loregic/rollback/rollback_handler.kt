@@ -1,4 +1,4 @@
-package loremaster.rollback
+package loregic.rollback
 
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.actionSystem.AnAction
@@ -7,20 +7,20 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.vfs.VfsUtil
-import loremaster.connection.closeSession
-import loremaster.connection.openSession
-import loremaster.connection.signInCredential
-import loremaster.engineprogress.TaskReport
-import loremaster.engineprogress.chooseOne
-import loremaster.engineprogress.onUiThread
-import loremaster.engineprogress.runEngineTask
+import loregic.connection.closeSession
+import loregic.connection.openSession
+import loregic.connection.signInCredential
+import loregic.engineprogress.TaskReport
+import loregic.engineprogress.chooseOne
+import loregic.engineprogress.onUiThread
+import loregic.engineprogress.runEngineTask
 import java.nio.file.Path
 
 private const val ROLL_BACK = "Roll back"
 private const val ROLL_BACK_AND_DISCARD = "Roll back and discard later edits"
 
 /**
- * "LoreMaster: Roll Back a Sync": picks one of the syncs that can still be undone, shows what undoing it would do (a dry run),
+ * "loregic: Roll Back a Sync": picks one of the syncs that can still be undone, shows what undoing it would do (a dry run),
  * and on a yes trashes the pages it created, puts back the pages it updated and restores the local files.
  */
 class RollbackHandler : AnAction() {
@@ -30,7 +30,7 @@ class RollbackHandler : AnAction() {
         runEngineTask(project, "Rolling back a sync") { engine, _ ->
             val journals = listJournals(engine, root)
             if (journals.isEmpty()) return@runEngineTask TaskReport("There is no sync to roll back.")
-            val journal = chooseOne(project, "LoreMaster: Roll Back", "Which sync?", journals.map(::journalLabel))?.let(journals::getOrNull)
+            val journal = chooseOne(project, "loregic: Roll Back", "Which sync?", journals.map(::journalLabel))?.let(journals::getOrNull)
                 ?: return@runEngineTask TaskReport("Cancelled.")
             val credential = signInCredential(project, journal.baseUrl) ?: return@runEngineTask TaskReport("Cancelled.")
 
@@ -55,13 +55,13 @@ class RollbackHandler : AnAction() {
     private fun confirm(project: Project, preview: SyncRollbackResult): Boolean? = onUiThread {
         val text = "Undoing this sync would:\n\n${describeRollback(preview)}"
         if (needsForce(preview)) {
-            when (Messages.showDialog(project, text, "LoreMaster: Roll Back", arrayOf(ROLL_BACK, ROLL_BACK_AND_DISCARD, "Cancel"), 0, Messages.getQuestionIcon())) {
+            when (Messages.showDialog(project, text, "loregic: Roll Back", arrayOf(ROLL_BACK, ROLL_BACK_AND_DISCARD, "Cancel"), 0, Messages.getQuestionIcon())) {
                 0 -> false
                 1 -> true
                 else -> null
             }
         } else {
-            if (Messages.showYesNoDialog(project, text, "LoreMaster: Roll Back", ROLL_BACK, "Cancel", Messages.getQuestionIcon()) == Messages.YES) false else null
+            if (Messages.showYesNoDialog(project, text, "loregic: Roll Back", ROLL_BACK, "Cancel", Messages.getQuestionIcon()) == Messages.YES) false else null
         }
     }
 

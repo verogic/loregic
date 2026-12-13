@@ -6,7 +6,7 @@ export interface EngineBinaryLocation {
   platform:        NodeJS.Platform
   /** The installed extension's root (`context.extensionPath`). */
   extensionPath:   string
-  /** The `loreMaster.engine.path` setting, for pointing at a locally built engine
+  /** The `loregic.engine.path` setting, for pointing at a locally built engine
    *  during development. A blank or whitespace value is treated as unset. */
   configuredPath?: string
 }
@@ -15,7 +15,7 @@ export interface EngineBinaryLocation {
  * Decides which engine binary to spawn.
  *
  * A configured dev path wins; otherwise the engine bundled in the extension's `bin/`.
- * Each per-platform `.vsix` carries exactly one binary at `bin/lore-master-engine`
+ * Each per-platform `.vsix` carries exactly one binary at `bin/loregic-engine`
  * (`.exe` on win32), so the architecture never enters the path — the Marketplace
  * already served the package built for this platform (see #59's correction to E5).
  */
@@ -25,7 +25,7 @@ export function resolveEngineBinary ({ platform, extensionPath, configuredPath }
     return override
   }
 
-  const name = platform === 'win32' ? 'lore-master-engine.exe' : 'lore-master-engine'
+  const name = platform === 'win32' ? 'loregic-engine.exe' : 'loregic-engine'
 
   return join(extensionPath, 'bin', name)
 }

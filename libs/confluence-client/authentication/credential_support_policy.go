@@ -3,7 +3,7 @@ package authentication
 import (
 	"fmt"
 
-	"lore-master/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/connection"
 )
 
 // personalAccessTokensSince is the first Data Center and Server release with PATs.

@@ -1,6 +1,6 @@
 package configcatalog
 
-import "lore-master/libs/documentation-sync/templatereference"
+import "loregic/libs/documentation-sync/templatereference"
 
 // repoPattern is "owner/name", a clone URL or an scp-style git address.
 const repoPattern = `^(?:[\w.-]+/[\w.-]+|\S+://\S+|git@\S+)$`

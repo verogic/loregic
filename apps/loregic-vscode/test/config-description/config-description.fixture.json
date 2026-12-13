@@ -30,13 +30,13 @@
                 "key": "email",
                 "label": "Email",
                 "help": "The Atlassian account email of the API token.",
-                "env": "LORE_MASTER_EMAIL"
+                "env": "LOREGIC_EMAIL"
               },
               {
                 "key": "token",
                 "label": "API token",
                 "help": "An Atlassian API token for that account.",
-                "env": "LORE_MASTER_TOKEN",
+                "env": "LOREGIC_TOKEN",
                 "secret": true
               }
             ]
@@ -54,7 +54,7 @@
                 "key": "token",
                 "label": "Token",
                 "help": "A personal access token.",
-                "env": "LORE_MASTER_PAT",
+                "env": "LOREGIC_PAT",
                 "secret": true
               }
             ]
@@ -71,13 +71,13 @@
                 "key": "user",
                 "label": "User",
                 "help": "The user name.",
-                "env": "LORE_MASTER_USER"
+                "env": "LOREGIC_USER"
               },
               {
                 "key": "password",
                 "label": "Password",
                 "help": "The password.",
-                "env": "LORE_MASTER_PASSWORD",
+                "env": "LOREGIC_PASSWORD",
                 "secret": true
               }
             ]
@@ -188,7 +188,7 @@
         {
           "key": "prune",
           "label": "Trash pages whose file is gone",
-          "help": "On a full sync, move the pages LoreMaster made whose Markdown file was deleted to the Confluence trash. Off: they are only reported. Pages a person made are never touched.",
+          "help": "On a full sync, move the pages loregic made whose Markdown file was deleted to the Confluence trash. Off: they are only reported. Pages a person made are never touched.",
           "type": "bool",
           "default": "false",
           "advanced": true

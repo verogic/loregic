@@ -7,7 +7,7 @@ import { REMOVE_GENERATOR_COMMAND, removeGeneratorCommand } from './remove-gener
 import { RUN_GENERATOR_COMMAND, runGeneratorCommand } from './run-generator.handler'
 
 /** The command id contributed in package.json. */
-export const REFRESH_GENERATORS_COMMAND = 'loreMaster.refreshGenerators'
+export const REFRESH_GENERATORS_COMMAND = 'loregic.refreshGenerators'
 
 /** How long to wait for a burst of changes to the settings file to settle before re-reading it. */
 const REFRESH_DEBOUNCE_MS = 300

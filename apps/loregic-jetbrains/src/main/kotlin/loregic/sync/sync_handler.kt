@@ -1,4 +1,4 @@
-package loremaster.sync
+package loregic.sync
 
 import com.google.gson.Gson
 import com.intellij.notification.NotificationGroupManager
@@ -16,20 +16,20 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.LocalFileSystem
 import com.intellij.openapi.vfs.VfsUtil
 import com.intellij.openapi.vfs.VirtualFile
-import loremaster.configdescription.ConfigDescription
-import loremaster.configdescription.describeConfig
-import loremaster.configdescription.isPages
-import loremaster.configdescription.isSite
-import loremaster.connection.Credential
-import loremaster.connection.signInCredential
-import loremaster.engineprocess.EngineProcessStore
-import loremaster.engineprocess.EngineRpcError
-import loremaster.engineprogress.chooseOne
-import loremaster.engineprogress.notify
-import loremaster.pages.publishPages
-import loremaster.pages.publishReport
-import loremaster.projectsettings.OutputSettings
-import loremaster.projectsettings.readProjectSettings
+import loregic.configdescription.ConfigDescription
+import loregic.configdescription.describeConfig
+import loregic.configdescription.isPages
+import loregic.configdescription.isSite
+import loregic.connection.Credential
+import loregic.connection.signInCredential
+import loregic.engineprocess.EngineProcessStore
+import loregic.engineprocess.EngineRpcError
+import loregic.engineprogress.chooseOne
+import loregic.engineprogress.notify
+import loregic.pages.publishPages
+import loregic.pages.publishReport
+import loregic.projectsettings.OutputSettings
+import loregic.projectsettings.readProjectSettings
 import java.nio.file.Path
 import java.util.concurrent.ExecutionException
 
@@ -80,7 +80,7 @@ class StorageSync(private val project: Project) {
     private fun canSync(description: ConfigDescription, output: OutputSettings, target: SyncTarget): Boolean =
         description.isPages(output.platform) || (target !is SyncTarget.Choose && description.isSite(output.platform))
 
-    private fun syncOne(engine: loremaster.engineprocess.EngineRpcClient, store: EngineProcessStore, root: String, output: IndexedValue<OutputSettings>, scope: List<String>?, indicator: ProgressIndicator): SyncOutcome? {
+    private fun syncOne(engine: loregic.engineprocess.EngineRpcClient, store: EngineProcessStore, root: String, output: IndexedValue<OutputSettings>, scope: List<String>?, indicator: ProgressIndicator): SyncOutcome? {
         val stopListening = store.listen { method, params ->
             if (method == METHOD_HOST_PROGRESS && params != null) {
                 val step = gson.fromJson(params, ProgressParams::class.java)
@@ -98,7 +98,7 @@ class StorageSync(private val project: Project) {
     }
 
     private fun chooseOutput(outputs: List<IndexedValue<OutputSettings>>): IndexedValue<OutputSettings>? =
-        onUiThread { chooseOne(project, "LoreMaster: Sync", "Which output?", outputs.map { it.value.label() })?.let(outputs::getOrNull) }
+        onUiThread { chooseOne(project, "loregic: Sync", "Which output?", outputs.map { it.value.label() })?.let(outputs::getOrNull) }
 
     private fun askCredential(baseUrl: String): Credential? = signInCredential(project, baseUrl)
 
@@ -116,7 +116,7 @@ class StorageSync(private val project: Project) {
     }
 
     private fun tell(root: String, outcome: Result<SyncOutcome?>) {
-        val group = NotificationGroupManager.getInstance().getNotificationGroup("LoreMaster")
+        val group = NotificationGroupManager.getInstance().getNotificationGroup("loregic")
         val result = outcome.getOrNull()
         val failure = outcome.exceptionOrNull()
         val (message, type) = when {
@@ -126,7 +126,7 @@ class StorageSync(private val project: Project) {
             result is SyncOutcome.Done -> report(result)
             else -> return
         }
-        group.createNotification("LoreMaster", message, type).notify(project)
+        group.createNotification("loregic", message, type).notify(project)
         LocalFileSystem.getInstance().findFileByNioFile(Path.of(root))?.let { VfsUtil.markDirtyAndRefresh(true, true, true, it) }
     }
 
@@ -146,7 +146,7 @@ class StorageSync(private val project: Project) {
     private fun describeFailure(failure: Throwable): String {
         val cause = (failure as? ExecutionException)?.cause ?: failure
         if (cause is EngineRpcError && cause.code == UNAUTHORIZED) {
-            return "The platform refused the sign-in. Run LoreMaster: Connect to Confluence to enter it again."
+            return "The platform refused the sign-in. Run loregic: Connect to Confluence to enter it again."
         }
 
         return "The sync failed: ${cause.message ?: cause.javaClass.simpleName}"
@@ -161,7 +161,7 @@ class StorageSync(private val project: Project) {
     }
 }
 
-/** "LoreMaster: Sync": the selected Markdown files, or the whole project, to an output that syncs page by page. */
+/** "loregic: Sync": the selected Markdown files, or the whole project, to an output that syncs page by page. */
 class SyncHandler : AnAction() {
     override fun getActionUpdateThread() = ActionUpdateThread.BGT
 

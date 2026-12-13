@@ -7,12 +7,12 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/documenttree"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 const baseURL = "https://docs.example"
@@ -44,7 +44,7 @@ func (w world) synced(parentID string, title string, body string, sourcePath str
 }
 
 func annotated(pageID string, version int, body string, titleOverride string) string {
-	block := fmt.Sprintf("<!-- lore-master\nbase-url: %s\nspace: ENG\npage-id: %s\nversion: %d\ncontent-hash: %s\n", baseURL, pageID, version, syncannotation.ContentHash([]byte(body)))
+	block := fmt.Sprintf("<!-- loregic\nbase-url: %s\nspace: ENG\npage-id: %s\nversion: %d\ncontent-hash: %s\n", baseURL, pageID, version, syncannotation.ContentHash([]byte(body)))
 	if titleOverride != "" {
 		block += "title: " + titleOverride + "\n"
 	}
@@ -304,7 +304,7 @@ func TestATakenTitleFailsOrIsAdopted(t *testing.T) {
 	files := map[string]string{"README.md": "# Home\n"}
 
 	failed := plan(t, w, files)
-	want := `README.md: a page titled "ENG: Home" already exists (https://docs.example/pages/` + existing + `) and this file has no lore-master annotation; set titleCollision: adopt to take that page over, or give the file a "title:" override`
+	want := `README.md: a page titled "ENG: Home" already exists (https://docs.example/pages/` + existing + `) and this file has no loregic annotation; set titleCollision: adopt to take that page over, or give the file a "title:" override`
 	if len(failed.Actions) != 0 || len(failed.Errors) != 1 || failed.Errors[0] != want {
 		t.Fatalf("plan %+v", failed)
 	}

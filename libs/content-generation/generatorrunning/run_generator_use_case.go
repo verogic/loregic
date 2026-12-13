@@ -12,8 +12,8 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // Result is what one run did, with workspace-relative '/'-separated paths.
@@ -229,7 +229,7 @@ func isGeneratedBy(annotation *syncannotation.Annotation, generatorType string) 
 // assetManifestName is the file, inside the output folder, that lists the assets a generator
 // copied there. Assets cannot carry an annotation, so this is how a later run knows which
 // files are its own to replace or remove.
-const assetManifestName = ".lore-master-assets.json"
+const assetManifestName = ".loregic-assets.json"
 
 type assetManifest struct {
 	Generator string   `json:"generator"`

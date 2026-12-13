@@ -7,14 +7,14 @@ import (
 	"log/slog"
 	"net/http"
 
-	"lore-master/libs/confluence-client/attachments"
-	"lore-master/libs/confluence-client/authentication"
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/httptransport"
-	"lore-master/libs/confluence-client/pagecontent"
-	"lore-master/libs/confluence-client/spacecatalog"
-	"lore-master/libs/confluence-client/storageformat"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/confluence-client/attachments"
+	"loregic/libs/confluence-client/authentication"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/pagecontent"
+	"loregic/libs/confluence-client/spacecatalog"
+	"loregic/libs/confluence-client/storageformat"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // Options configures the adapter.

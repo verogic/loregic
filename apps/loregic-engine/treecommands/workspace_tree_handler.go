@@ -5,14 +5,14 @@ import (
 	"fmt"
 	"path/filepath"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/documentloading"
-	"lore-master/libs/documentation-sync/syncplanning"
-	"lore-master/libs/documentation-sync/syncstate"
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/documentloading"
+	"loregic/libs/documentation-sync/syncplanning"
+	"loregic/libs/documentation-sync/syncstate"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 // WorkspaceTree handles workspace/tree. Settings that are not valid are an

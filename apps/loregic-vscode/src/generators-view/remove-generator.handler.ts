@@ -6,7 +6,7 @@ import type { GeneratorNode } from './generators-view.client'
 import { removeGenerator } from './generators.use-case'
 
 /** The command id contributed in package.json. */
-export const REMOVE_GENERATOR_COMMAND = 'loreMaster.removeGenerator'
+export const REMOVE_GENERATOR_COMMAND = 'loregic.removeGenerator'
 
 /** Removes a generator from the settings after confirming. The pages it already wrote are
  *  left where they are: they are ordinary files now, and deleting the folder is the user's call. */
@@ -33,6 +33,6 @@ export async function removeGeneratorCommand (deps: GeneratorsViewDeps, node: Ge
     await removeGenerator(deps.engine, folder, node.index)
     deps.provider.refresh()
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${error instanceof Error ? error.message : String(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${error instanceof Error ? error.message : String(error)}`)
   }
 }

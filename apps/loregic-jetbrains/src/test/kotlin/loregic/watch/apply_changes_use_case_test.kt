@@ -1,12 +1,12 @@
-package loremaster.watch
+package loregic.watch
 
-import loremaster.connection.Credential
-import loremaster.connection.CredentialKind
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.projectsettings.readProjectSettings
-import loremaster.sync.RunSync
-import loremaster.sync.SyncChoice
-import loremaster.testing.FakeConfluenceFixture
+import loregic.connection.Credential
+import loregic.connection.CredentialKind
+import loregic.engineprocess.EngineRpcClient
+import loregic.projectsettings.readProjectSettings
+import loregic.sync.RunSync
+import loregic.sync.SyncChoice
+import loregic.testing.FakeConfluenceFixture
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.test.Test
@@ -16,16 +16,16 @@ import kotlin.test.assertTrue
 /** A batch of changes through the real engine against a fake Confluence: only what changed is synced. */
 class ApplyChangesUseCaseTest {
     private fun withWorld(body: (EngineRpcClient, Path, FakeConfluenceFixture, (List<String>?) -> Unit) -> Unit) {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) return
         FakeConfluenceFixture().use { site ->
-            val root = Files.createTempDirectory("lore-master-watch")
+            val root = Files.createTempDirectory("loregic-watch")
             Files.writeString(root.resolve("README.md"), "# Home\n")
             Files.writeString(root.resolve("setup.md"), "# Setup\n")
             Files.createDirectories(root.resolve(".vscode"))
             Files.writeString(
                 root.resolve(".vscode/settings.json"),
-                """{ "loreMaster.outputs": [ { "platform": "confluence", "baseUrl": "${site.address}", "space": "ENG",
+                """{ "loregic.outputs": [ { "platform": "confluence", "baseUrl": "${site.address}", "space": "ENG",
                       "parentPageId": "${site.root.id}", "titlePrefix": "ENG" } ] }""",
             )
             val process = ProcessBuilder(binary.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start()

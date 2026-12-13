@@ -4,7 +4,7 @@ import (
 	"reflect"
 	"testing"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 func TestNameAttachments(t *testing.T) {

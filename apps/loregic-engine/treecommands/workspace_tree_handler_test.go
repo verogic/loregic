@@ -13,12 +13,12 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/syncannotation"
-	"lore-master/libs/documentation-sync/settingsfixture"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/settingsfixture"
 )
 
 func connect(t *testing.T) *jsonrpc2.Conn {
@@ -46,7 +46,7 @@ func code(err error) int64 {
 
 // settingsFixture is the name a test gives the project's configuration among its files: described as YAML, written as the
 // editor's .vscode/settings.json.
-const settingsFixture = "loreMaster-settings.yaml"
+const settingsFixture = "loregic-settings.yaml"
 
 func write(t *testing.T, root string, files map[string]string) {
 	t.Helper()
@@ -74,7 +74,7 @@ func synced(t *testing.T, body string, pageID string) string {
 		t.Fatal(err)
 	}
 
-	return "<!-- lore-master\npage-id: " + pageID + "\nversion: 2\ncontent-hash: " + syncannotation.ContentHash(document.Body) + "\n-->\n" + body
+	return "<!-- loregic\npage-id: " + pageID + "\nversion: 2\ncontent-hash: " + syncannotation.ContentHash(document.Body) + "\n-->\n" + body
 }
 
 const confluenceYAML = `version: 1

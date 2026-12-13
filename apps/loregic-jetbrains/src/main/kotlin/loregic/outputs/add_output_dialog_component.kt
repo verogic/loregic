@@ -1,4 +1,4 @@
-package loremaster.outputs
+package loregic.outputs
 
 import com.google.gson.JsonObject
 import com.intellij.openapi.application.ApplicationManager
@@ -10,18 +10,18 @@ import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBTextField
 import com.intellij.util.ui.FormBuilder
 import com.intellij.util.ui.JBUI
-import loremaster.configdescription.ChoiceDescriptor
-import loremaster.configdescription.ConfigDescription
-import loremaster.configdescription.FIELD_BOOL
-import loremaster.configdescription.FIELD_CHOICE
-import loremaster.configdescription.FieldDescriptor
-import loremaster.configdescription.LOOKUP_PAGE
-import loremaster.configdescription.LOOKUP_SPACE
-import loremaster.configdescription.PlatformDescriptor
-import loremaster.connection.closeSession
-import loremaster.connection.openSession
-import loremaster.connection.signInCredential
-import loremaster.engineprocess.EngineRpcClient
+import loregic.configdescription.ChoiceDescriptor
+import loregic.configdescription.ConfigDescription
+import loregic.configdescription.FIELD_BOOL
+import loregic.configdescription.FIELD_CHOICE
+import loregic.configdescription.FieldDescriptor
+import loregic.configdescription.LOOKUP_PAGE
+import loregic.configdescription.LOOKUP_SPACE
+import loregic.configdescription.PlatformDescriptor
+import loregic.connection.closeSession
+import loregic.connection.openSession
+import loregic.connection.signInCredential
+import loregic.engineprocess.EngineRpcClient
 import java.awt.BorderLayout
 import javax.swing.DefaultComboBoxModel
 import javax.swing.JButton
@@ -64,7 +64,7 @@ class AddOutputDialogComponent(
     val fieldKeys: List<String> get() = readers.keys.toList()
 
     init {
-        title = if (existing == null) "LoreMaster: Add an Output" else "LoreMaster: Edit an Output"
+        title = if (existing == null) "loregic: Add an Output" else "loregic: Edit an Output"
         setOKButtonText(if (existing == null) "Add output" else "Save")
         platforms.renderer = SimpleListCellRenderer.create("") { it.label }
         existing?.get("platform")?.asString?.let { id -> description.platforms.firstOrNull { it.id == id }?.let { platforms.selectedItem = it } }

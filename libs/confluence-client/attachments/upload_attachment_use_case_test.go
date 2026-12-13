@@ -7,7 +7,7 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 type upload struct {

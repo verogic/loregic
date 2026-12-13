@@ -3,7 +3,7 @@ package documentconversion
 import (
 	"testing"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 func TestRenderHashTellsNodesApart(t *testing.T) {

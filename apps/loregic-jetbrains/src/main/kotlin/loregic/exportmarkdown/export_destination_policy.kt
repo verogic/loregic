@@ -1,4 +1,4 @@
-package loremaster.exportmarkdown
+package loregic.exportmarkdown
 
 import java.nio.file.Path
 

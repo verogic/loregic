@@ -41,14 +41,14 @@ function inlineFor (context: string): string[] {
   return inline.filter(entry => shownFor(entry.when, context)).map(entry => entry.command)
 }
 
-const nextView = (view: 'storage' | 'flat' | 'repo'): string[] => inlineFor(rowContext('loreMasterStorage', { label: 'title', view, excluded: 'faded' })).filter(command => /^loreMaster\.view/.test(command))
+const nextView = (view: 'storage' | 'flat' | 'repo'): string[] => inlineFor(rowContext('loregicStorage', { label: 'title', view, excluded: 'faded' })).filter(command => /^loregic\.view/.test(command))
 
 describe('the Sync view in the manifest', () => {
   it('is the one tree of locations beside the Generators and Notes views, with no Pages or Storages view', () => {
-    const ids = manifest.contributes.views.loreMaster.map(view => view.id)
+    const ids = manifest.contributes.views.loregic.map(view => view.id)
 
-    expect(ids).toEqual([PAGES_VIEW_ID, 'loreMaster.generators', 'loreMaster.notes'])
-    expect(PAGES_VIEW_ID).toBe('loreMaster.sync')
+    expect(ids).toEqual([PAGES_VIEW_ID, 'loregic.generators', 'loregic.notes'])
+    expect(PAGES_VIEW_ID).toBe('loregic.sync')
   })
 
   it('has every command a location row runs', () => {
@@ -63,32 +63,32 @@ describe('the Sync view in the manifest', () => {
     const title = manifest.contributes.menus['view/title'].filter(entry => entry.when === `view == ${PAGES_VIEW_ID}`)
 
     expect(title.map(entry => entry.command)).toEqual([
-      'loreMaster.addStorage', 'loreMaster.openConfig', 'loreMaster.refreshPages', 'loreMaster.sync', 'loreMaster.generateAndSync',
+      'loregic.addStorage', 'loregic.openConfig', 'loregic.refreshPages', 'loregic.sync', 'loregic.generateAndSync',
     ])
     expect(title.every(entry => manifest.contributes.commands.find(command => command.command === entry.command)?.icon)).toBe(true)
   })
 
   it('gives a storage row its own actions, and Local only the ones that are not about a platform', () => {
-    const storage = rowContext('loreMasterStorage', { label: 'title', view: 'storage', excluded: 'faded' })
-    const local = rowContext('loreMasterLocal', { label: 'title', view: 'storage', excluded: 'faded' })
+    const storage = rowContext('loregicStorage', { label: 'title', view: 'storage', excluded: 'faded' })
+    const local = rowContext('loregicLocal', { label: 'title', view: 'storage', excluded: 'faded' })
     expect(inlineFor(storage)).toEqual([
-      'loreMaster.checkRemote', 'loreMaster.showFileNames', 'loreMaster.viewFlat', 'loreMaster.hideIgnored',
-      'loreMaster.refreshStorage', 'loreMaster.syncStorage', 'loreMaster.generateAndSyncStorage', 'loreMaster.editStorage', 'loreMaster.removeStorage',
+      'loregic.checkRemote', 'loregic.showFileNames', 'loregic.viewFlat', 'loregic.hideIgnored',
+      'loregic.refreshStorage', 'loregic.syncStorage', 'loregic.generateAndSyncStorage', 'loregic.editStorage', 'loregic.removeStorage',
     ])
-    expect(inlineFor(local)).toEqual(['loreMaster.showFileNames', 'loreMaster.viewFlat', 'loreMaster.hideIgnored', 'loreMaster.refreshStorage'])
+    expect(inlineFor(local)).toEqual(['loregic.showFileNames', 'loregic.viewFlat', 'loregic.hideIgnored', 'loregic.refreshStorage'])
   })
 
   it('offers the other choice for what a row shows now', () => {
-    const flatTitles = rowContext('loreMasterStorage', { label: 'fileName', view: 'flat', excluded: 'hidden' })
+    const flatTitles = rowContext('loregicStorage', { label: 'fileName', view: 'flat', excluded: 'hidden' })
     const shown = inlineFor(flatTitles)
 
-    expect(shown).toEqual(expect.arrayContaining(['loreMaster.showPageTitles', 'loreMaster.viewRepository', 'loreMaster.showIgnored']))
-    expect(shown).not.toEqual(expect.arrayContaining(['loreMaster.showFileNames']))
+    expect(shown).toEqual(expect.arrayContaining(['loregic.showPageTitles', 'loregic.viewRepository', 'loregic.showIgnored']))
+    expect(shown).not.toEqual(expect.arrayContaining(['loregic.showFileNames']))
   })
 
   it('steps the view button through the three arrangements, so each is reached by clicking', () => {
-    expect(nextView('storage')).toEqual(['loreMaster.viewFlat'])
-    expect(nextView('flat')).toEqual(['loreMaster.viewRepository'])
-    expect(nextView('repo')).toEqual(['loreMaster.viewTree'])
+    expect(nextView('storage')).toEqual(['loregic.viewFlat'])
+    expect(nextView('flat')).toEqual(['loregic.viewRepository'])
+    expect(nextView('repo')).toEqual(['loregic.viewTree'])
   })
 })

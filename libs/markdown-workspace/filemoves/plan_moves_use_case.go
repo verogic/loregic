@@ -5,8 +5,8 @@ import (
 	"os"
 	"path/filepath"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // PlanWorkspaceMoves reads every Markdown file under the workspace root (whatever the

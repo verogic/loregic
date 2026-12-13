@@ -6,14 +6,14 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/github-pages/sitedeployment"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/github-pages/sitedeployment"
 )
 
 const sitePublishingPlanToolName = "site_publishing_plan"
 
-const sitePublishingPlanToolDescription = "Works out how this repository deploys to GitHub Pages (from .github/workflows) and which LoreMaster setting puts the docs site beside that deploy instead of over it: build into the app's artifact folder, publish into a folder of the branch, or own the branch. Returns the loreMaster.outputs entry and the workflow step to add, with the warnings that matter. Writes nothing; use it before editing a workflow or the settings."
+const sitePublishingPlanToolDescription = "Works out how this repository deploys to GitHub Pages (from .github/workflows) and which loregic setting puts the docs site beside that deploy instead of over it: build into the app's artifact folder, publish into a folder of the branch, or own the branch. Returns the loregic.outputs entry and the workflow step to add, with the warnings that matter. Writes nothing; use it before editing a workflow or the settings."
 
 func sitePublishingPlanTool() toolDescriptor {
 	return toolDescriptor{
@@ -112,15 +112,15 @@ func describePlan(plan sitedeployment.Plan, workflowDir string) string {
 
 	switch plan.Approach {
 	case "build":
-		fmt.Fprintf(&text, "\nRecommended: BUILD the docs into `%s` with the pages action (or `lore-master-engine pages build --out %s`).\n", plan.OutDir, plan.OutDir)
+		fmt.Fprintf(&text, "\nRecommended: BUILD the docs into `%s` with the pages action (or `loregic-engine pages build --out %s`).\n", plan.OutDir, plan.OutDir)
 	case "publish":
 		fmt.Fprintf(&text, "\nRecommended: PUBLISH into the `%s` folder of the branch by setting `path` on the output.\n", plan.Path)
 	default:
-		text.WriteString("\nRecommended: PUBLISH the site to the branch; LoreMaster owns it.\n")
+		text.WriteString("\nRecommended: PUBLISH the site to the branch; loregic owns it.\n")
 	}
 
 	if plan.OutputSnippet != "" {
-		fmt.Fprintf(&text, "\nloreMaster.outputs entry (in .vscode/settings.json):\n```json\n%s```\n", plan.OutputSnippet)
+		fmt.Fprintf(&text, "\nLoregic.outputs entry (in .vscode/settings.json):\n```json\n%s```\n", plan.OutputSnippet)
 	}
 	if plan.WorkflowSnippet != "" {
 		fmt.Fprintf(&text, "\nWorkflow step:\n```yaml\n%s```\n", plan.WorkflowSnippet)

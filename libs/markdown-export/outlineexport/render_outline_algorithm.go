@@ -5,7 +5,7 @@ package outlineexport
 import (
 	"encoding/json"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 type heading struct {

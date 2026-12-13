@@ -7,8 +7,8 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/documentation-sync/configcatalog"
-	"lore-master/libs/documentation-sync/templatereference"
+	"loregic/libs/documentation-sync/configcatalog"
+	"loregic/libs/documentation-sync/templatereference"
 )
 
 // reservedPlatforms are the platforms the format names but has no adapter for yet; each
@@ -38,7 +38,7 @@ func validate(settings Settings, requireOutputs bool) error {
 	add := func(format string, args ...any) { problems = append(problems, fmt.Errorf(format, args...)) }
 
 	if settings.Version != CurrentVersion {
-		add("version %d is not supported; this version of LoreMaster reads version %d", settings.Version, CurrentVersion)
+		add("version %d is not supported; this version of loregic reads version %d", settings.Version, CurrentVersion)
 	}
 	if requireOutputs && len(settings.Outputs) == 0 {
 		add("outputs is empty; add at least one output")

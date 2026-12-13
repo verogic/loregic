@@ -1,4 +1,4 @@
-package loremaster.syncview
+package loregic.syncview
 
 /** The index the Local row stands for: every Markdown file, whatever the storages leave out. */
 const val LOCAL_INDEX = -1

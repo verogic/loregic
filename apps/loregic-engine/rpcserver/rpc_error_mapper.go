@@ -6,7 +6,7 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcprotocol"
 )
 
 // toWireError maps a handler's error onto the JSON-RPC error the editor receives.

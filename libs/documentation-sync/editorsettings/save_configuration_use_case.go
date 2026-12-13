@@ -5,7 +5,7 @@ import (
 	"io/fs"
 	"os"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // workspaceFileSettingsKey is where a .code-workspace file keeps its settings.
@@ -21,8 +21,8 @@ type ConfigurationTarget struct {
 }
 
 // TargetFor says where the configuration of a workspace folder is written: the .code-workspace
-// file the editor has open (LORE_MASTER_WORKSPACE_FILE), and only when there is none the folder's
-// .vscode/settings.json. A folder that already holds LoreMaster's own keys keeps them: they are
+// file the editor has open (LOREGIC_WORKSPACE_FILE), and only when there is none the folder's
+// .vscode/settings.json. A folder that already holds loregic's own keys keeps them: they are
 // what wins over the workspace file, so writing anywhere else would be shadowed by them.
 func TargetFor(workspaceRoot string) (ConfigurationTarget, error) {
 	folder := ConfigurationTarget{Path: FolderSettingsPath(workspaceRoot)}
@@ -48,7 +48,7 @@ func TargetFor(workspaceRoot string) (ConfigurationTarget, error) {
 	return ConfigurationTarget{Path: workspaceFile, InWorkspaceFile: true}, nil
 }
 
-// folderHoldsConfiguration is whether the folder's settings.json sets any key LoreMaster reads.
+// folderHoldsConfiguration is whether the folder's settings.json sets any key loregic reads.
 func folderHoldsConfiguration(workspaceRoot string) (bool, error) {
 	layer, err := ReadLayer(FolderSettingsPath(workspaceRoot))
 	if err != nil {

@@ -3,8 +3,8 @@ package hostbridge
 import (
 	"context"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 // Progress returns a callback that tells the editor how far the plan's execution got

@@ -5,15 +5,15 @@ import (
 	"os"
 	"path/filepath"
 
-	"lore-master/libs/documentation-sync/syncstate"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/syncstate"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // StateTarget says where the sync state of a write-back goes.
 type StateTarget struct {
-	// Key is the storage's name in lore-master.json.
+	// Key is the storage's name in loregic.json.
 	Key    string
 	Output workspacesettings.Output
 	// Loaded is each file's annotation as the file carried it before the sync (see
@@ -31,7 +31,7 @@ type WriteBack struct {
 	Warnings []string
 }
 
-// WriteAnnotations records each written page in lore-master.json (under target.Key) and, for
+// WriteAnnotations records each written page in loregic.json (under target.Key) and, for
 // a pulled page, replaces the file's body with the one pulled from the platform. A file
 // keeps only the annotation fields its author owns (title, parent, generated); the state it
 // still carries from the old per-file annotation is moved into the state file, so a sync

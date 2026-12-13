@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 func generatorsAnswer(runs ...rpcprotocol.GeneratorRun) map[string]func(rpcserver.Call) (any, error) {

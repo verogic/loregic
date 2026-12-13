@@ -1,10 +1,10 @@
-package loremaster.sync
+package loregic.sync
 
-import loremaster.connection.Credential
-import loremaster.connection.closeSession
-import loremaster.connection.openSession
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.projectsettings.OutputSettings
+import loregic.connection.Credential
+import loregic.connection.closeSession
+import loregic.connection.openSession
+import loregic.engineprocess.EngineRpcClient
+import loregic.projectsettings.OutputSettings
 import java.util.concurrent.TimeUnit
 
 private const val PLAN_TIMEOUT_MINUTES = 10L

@@ -1,18 +1,18 @@
-package loremaster.pluginsettings
+package loregic.pluginsettings
 
 import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import loremaster.configdescription.ChoiceDescriptor
-import loremaster.configdescription.ConfigDescription
-import loremaster.configdescription.FIELD_BOOL
-import loremaster.configdescription.FIELD_CHOICE
-import loremaster.configdescription.FIELD_NUMBER
-import loremaster.configdescription.FIELD_PATH
-import loremaster.configdescription.FieldDescriptor
-import loremaster.configdescription.SectionDescriptor
-import loremaster.configdescription.describeConfig
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.projectsettings.OpenProjectSettingsHandler
+import loregic.configdescription.ChoiceDescriptor
+import loregic.configdescription.ConfigDescription
+import loregic.configdescription.FIELD_BOOL
+import loregic.configdescription.FIELD_CHOICE
+import loregic.configdescription.FIELD_NUMBER
+import loregic.configdescription.FIELD_PATH
+import loregic.configdescription.FieldDescriptor
+import loregic.configdescription.SectionDescriptor
+import loregic.configdescription.describeConfig
+import loregic.engineprocess.EngineRpcClient
+import loregic.projectsettings.OpenProjectSettingsHandler
 import java.nio.file.Files
 import java.nio.file.Path
 
@@ -96,7 +96,7 @@ class PluginSettingsHandlerTest : BasePlatformTestCase() {
     }
 
     fun `test the real engine's settings page has the export and watch settings`() {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) return
         val process = ProcessBuilder(binary.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start()
         try {
@@ -112,7 +112,7 @@ class PluginSettingsHandlerTest : BasePlatformTestCase() {
     }
 
     fun `test the project settings action creates the file the engine reads`() {
-        val action = ActionManager.getInstance().getAction("loremaster.openProjectSettings")
+        val action = ActionManager.getInstance().getAction("loregic.openProjectSettings")
 
         assertTrue(action is OpenProjectSettingsHandler)
         val file = Path.of(project.basePath!!, ".vscode", "settings.json")

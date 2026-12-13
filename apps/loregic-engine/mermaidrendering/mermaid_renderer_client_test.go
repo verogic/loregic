@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"lore-master/libs/content-generation/storybookdocs"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/content-generation/storybookdocs"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 func TestTheEmbeddedBundleIsMermaid(t *testing.T) {

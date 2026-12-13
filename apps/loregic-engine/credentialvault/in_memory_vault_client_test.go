@@ -3,7 +3,7 @@ package credentialvault
 import (
 	"testing"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcprotocol"
 )
 
 func TestKeyIgnoresCaseAndTrailingSlashes(t *testing.T) {

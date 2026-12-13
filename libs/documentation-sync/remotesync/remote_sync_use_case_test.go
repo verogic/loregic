@@ -9,18 +9,18 @@ import (
 	"testing"
 	"time"
 
-	"lore-master/libs/confluence-client/authentication"
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/storageformat"
-	"lore-master/libs/documentation-sync/confluenceplatform"
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/syncexecution"
-	"lore-master/libs/documentation-sync/syncplanning"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/documenttree"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/confluence-client/authentication"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/storageformat"
+	"loregic/libs/documentation-sync/confluenceplatform"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/syncexecution"
+	"loregic/libs/documentation-sync/syncplanning"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 var syncedAt = time.Date(2026, 10, 2, 12, 0, 0, 0, time.UTC)
@@ -186,7 +186,7 @@ func TestASyncCreatesTheTreeOverHTTPAndIsIdempotent(t *testing.T) {
 		t.Fatal("each page goes under its parent's new id, resolved over HTTP")
 	}
 	if !w.fake.page(deep.PageID).marked {
-		t.Fatal("a created page is marked with the lore-master label")
+		t.Fatal("a created page is marked with the loregic label")
 	}
 	annotation := guide.Annotation
 	if annotation.PageID != guide.PageID || annotation.ParentID != home.PageID || annotation.Version != 1 ||
@@ -242,7 +242,7 @@ func TestATwoWayPullWritesRemoteEditsBackOverHTTP(t *testing.T) {
 	if body := string(w.files["guide.md"]); !strings.Contains(body, "edited on the platform") || strings.Contains(body, "local text") {
 		t.Fatalf("the file was not rewritten with the pulled body: %q", body)
 	}
-	if !strings.Contains(string(w.files["guide.md"]), "<!-- lore-master") {
+	if !strings.Contains(string(w.files["guide.md"]), "<!-- loregic") {
 		t.Fatalf("the annotation was lost on a pull: %q", w.files["guide.md"])
 	}
 	if second.Pages[0].Annotation.Version != w.fake.page(id).version {

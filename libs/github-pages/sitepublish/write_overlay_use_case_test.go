@@ -5,7 +5,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"lore-master/libs/github-pages/siterender"
+	"loregic/libs/github-pages/siterender"
 )
 
 func TestWriteOverlayKeepsPagesItDidNotWriteAndRemovesItsOwnStaleOnes(t *testing.T) {
@@ -24,7 +24,7 @@ func TestWriteOverlayKeepsPagesItDidNotWriteAndRemovesItsOwnStaleOnes(t *testing
 	}
 
 	if _, err := os.Stat(filepath.Join(dir, "Hand-written.md")); err != nil {
-		t.Errorf("a page LoreMaster did not write must survive: %v", err)
+		t.Errorf("a page loregic did not write must survive: %v", err)
 	}
 	if _, err := os.Stat(filepath.Join(dir, "Old.md")); !os.IsNotExist(err) {
 		t.Errorf("a stale page it wrote earlier must be removed, got %v", err)

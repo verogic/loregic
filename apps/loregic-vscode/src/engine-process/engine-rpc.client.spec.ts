@@ -69,11 +69,11 @@ async function waitFor (predicate: () => boolean): Promise<void> {
 describe('createEngineClient', () => {
   it('hands the engine its extra environment', async () => {
     const spawn = jest.fn((_binary: string, _env?: Readonly<Record<string, string>>) => fakeEngine().child)
-    const client = createEngineClient({ binaryPath: '/engine', env: { LORE_MASTER_WORKSPACE_FILE: '/w/team.code-workspace' }, spawn })
+    const client = createEngineClient({ binaryPath: '/engine', env: { LOREGIC_WORKSPACE_FILE: '/w/team.code-workspace' }, spawn })
 
     await client.request<PingResult>(PING_METHOD)
 
-    expect(spawn).toHaveBeenCalledWith('/engine', { LORE_MASTER_WORKSPACE_FILE: '/w/team.code-workspace' })
+    expect(spawn).toHaveBeenCalledWith('/engine', { LOREGIC_WORKSPACE_FILE: '/w/team.code-workspace' })
     client.dispose()
   })
 

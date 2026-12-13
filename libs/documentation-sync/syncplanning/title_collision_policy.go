@@ -3,7 +3,7 @@ package syncplanning
 import (
 	"fmt"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // collisionDecision is what to do with an unannotated file whose title may already be
@@ -29,6 +29,6 @@ func decideCollision(mode string, path string, title string, found []platformpor
 	}
 
 	return collisionDecision{error: fmt.Sprintf(
-		"%s: a page titled %q already exists (%s) and this file has no lore-master annotation; set titleCollision: adopt to take that page over, or give the file a \"title:\" override",
+		"%s: a page titled %q already exists (%s) and this file has no loregic annotation; set titleCollision: adopt to take that page over, or give the file a \"title:\" override",
 		path, title, found[0].URL)}
 }

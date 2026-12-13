@@ -1,4 +1,4 @@
-// Command lore-master-engine is the sidecar every LoreMaster editor extension spawns.
+// Command loregic-engine is the sidecar every loregic editor extension spawns.
 // It speaks JSON-RPC 2.0 on stdin and stdout (see package rpcprotocol), logs to
 // stderr, and exits when the editor closes stdin.
 package main
@@ -14,28 +14,28 @@ import (
 	"strings"
 	"syscall"
 
-	"lore-master/apps/loregic-engine/agentcommands"
-	"lore-master/apps/loregic-engine/catalogqueries"
-	"lore-master/apps/loregic-engine/clicommands"
-	"lore-master/apps/loregic-engine/configcommands"
-	"lore-master/apps/loregic-engine/credentialcommands"
-	"lore-master/apps/loregic-engine/credentialvault"
-	"lore-master/apps/loregic-engine/diagramcommands"
-	"lore-master/apps/loregic-engine/notescommands"
-	"lore-master/apps/loregic-engine/editiondetect"
-	"lore-master/apps/loregic-engine/exportcommands"
-	"lore-master/apps/loregic-engine/generatorcommands"
-	"lore-master/apps/loregic-engine/hostbridge"
-	"lore-master/apps/loregic-engine/mcpserver"
-	"lore-master/apps/loregic-engine/pagescommands"
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/apps/loregic-engine/sessionlifecycle"
-	"lore-master/apps/loregic-engine/settingscommands"
-	"lore-master/apps/loregic-engine/synccommands"
-	"lore-master/apps/loregic-engine/movecommands"
-	"lore-master/apps/loregic-engine/treecommands"
-	"lore-master/apps/loregic-engine/watchcommands"
+	"loregic/apps/loregic-engine/agentcommands"
+	"loregic/apps/loregic-engine/catalogqueries"
+	"loregic/apps/loregic-engine/clicommands"
+	"loregic/apps/loregic-engine/configcommands"
+	"loregic/apps/loregic-engine/credentialcommands"
+	"loregic/apps/loregic-engine/credentialvault"
+	"loregic/apps/loregic-engine/diagramcommands"
+	"loregic/apps/loregic-engine/notescommands"
+	"loregic/apps/loregic-engine/editiondetect"
+	"loregic/apps/loregic-engine/exportcommands"
+	"loregic/apps/loregic-engine/generatorcommands"
+	"loregic/apps/loregic-engine/hostbridge"
+	"loregic/apps/loregic-engine/mcpserver"
+	"loregic/apps/loregic-engine/pagescommands"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/sessionlifecycle"
+	"loregic/apps/loregic-engine/settingscommands"
+	"loregic/apps/loregic-engine/synccommands"
+	"loregic/apps/loregic-engine/movecommands"
+	"loregic/apps/loregic-engine/treecommands"
+	"loregic/apps/loregic-engine/watchcommands"
 )
 
 // version is stamped at build time: -ldflags "-X main.version=<tag>".
@@ -52,10 +52,10 @@ func run(ctx context.Context, args []string, stdin io.Reader, stdout io.Writer, 
 		return runCommandLine(ctx, args, stdout, stderr)
 	}
 
-	flags := flag.NewFlagSet("lore-master-engine", flag.ContinueOnError)
+	flags := flag.NewFlagSet("loregic-engine", flag.ContinueOnError)
 	flags.SetOutput(stderr)
 	showVersion := flags.Bool("version", false, "print the version and exit")
-	mcpMode := flags.Bool("mcp", false, "run as an MCP server over stdio, exposing LoreMaster's documentation rules")
+	mcpMode := flags.Bool("mcp", false, "run as an MCP server over stdio, exposing loregic's documentation rules")
 	workspace := flags.String("workspace", "", "the workspace directory the MCP server's workspace-aware tools read (defaults to the process working directory)")
 	if err := flags.Parse(args); err != nil {
 		return 2

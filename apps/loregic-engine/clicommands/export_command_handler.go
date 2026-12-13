@@ -7,15 +7,15 @@ import (
 	"os"
 	"path/filepath"
 
-	"lore-master/apps/loregic-engine/mermaidrendering"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/markdown-export/documentexport"
+	"loregic/apps/loregic-engine/mermaidrendering"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/markdown-export/documentexport"
 )
 
 // exportCommand converts Markdown files to another format. It needs no settings, no engine and no
 // credentials: it reads each file and writes the result, so it can run anywhere a file can be read.
 func exportCommand(_ context.Context, env Environment, _ rpcserver.Methods, args []string) int {
-	flags := flag.NewFlagSet("lore-master-engine export", flag.ContinueOnError)
+	flags := flag.NewFlagSet("loregic-engine export", flag.ContinueOnError)
 	flags.SetOutput(env.Stderr)
 	var format, out string
 	var toStdout, list bool
@@ -24,8 +24,8 @@ func exportCommand(_ context.Context, env Environment, _ rpcserver.Methods, args
 	flags.StringVar(&out, "out", "", "the folder to write into (default: next to each file)")
 	flags.BoolVar(&toStdout, "stdout", false, "print the result instead of writing a file (one file only)")
 	flags.BoolVar(&list, "list", false, "list the formats and stop")
-	flags.StringVar(&options.BrowserPath, "browser", "", "the Chrome, Edge or Chromium that prints pdf and png (default: look for one; or set LORE_MASTER_BROWSER)")
-	flags.StringVar(&options.MermaidPath, "mermaid", "", "the Mermaid library (mermaid.min.js) pdf and png draw diagrams with (default: the LORE_MASTER_MERMAID variable, else the copy built into the engine)")
+	flags.StringVar(&options.BrowserPath, "browser", "", "the Chrome, Edge or Chromium that prints pdf and png (default: look for one; or set LOREGIC_BROWSER)")
+	flags.StringVar(&options.MermaidPath, "mermaid", "", "the Mermaid library (mermaid.min.js) pdf and png draw diagrams with (default: the LOREGIC_MERMAID variable, else the copy built into the engine)")
 	flags.StringVar(&options.ReferencePath, "reference", "", "a template for docx or odt: the document takes its styles, headers, footers and page setup (its own text is not used)")
 	flags.StringVar(&options.PageSize, "page-size", "", "the paper of a pdf: A4, A3, A5, Letter or Legal (default A4)")
 	flags.IntVar(&options.Width, "width", 0, "the width of a png in pixels (default 1000)")
@@ -41,7 +41,7 @@ func exportCommand(_ context.Context, env Environment, _ rpcserver.Methods, args
 		return ExitOK
 	}
 	if format == "" || flags.NArg() == 0 {
-		_, _ = fmt.Fprintln(env.Stderr, "usage: lore-master-engine export --format ID [--out DIR | --stdout] FILE...")
+		_, _ = fmt.Fprintln(env.Stderr, "usage: loregic-engine export --format ID [--out DIR | --stdout] FILE...")
 
 		return ExitUsage
 	}

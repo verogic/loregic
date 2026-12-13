@@ -6,9 +6,9 @@ import (
 	"log/slog"
 	"net/http"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/confluenceplatform"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/confluenceplatform"
 )
 
 // Environment is how sessions reach the network.

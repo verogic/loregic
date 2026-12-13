@@ -1,30 +1,30 @@
-# LoreMaster
+# loregic
 
-![LoreMaster](./assets/loregic-concept-md.jpg)
+![loregic](./assets/loregic-concept-md.jpg)
 
-**Your project already knows everything your team needs to read. LoreMaster publishes it.**
+**Your project already knows everything your team needs to read. loregic publishes it.**
 
-Write Markdown in your repository. LoreMaster turns it into a clean page tree on **Confluence**
+Write Markdown in your repository. loregic turns it into a clean page tree on **Confluence**
 (Cloud, Data Center, Server), a styled **GitHub Pages** site or your **GitHub wiki**, and keeps
 it in step on every run, from **VS Code** or unattended on **CI**. Add *generators* and the
 pages that nobody wants to write by hand write themselves: **test results, code coverage,
 API reference, Go, TypeScript, Python, C# and Dart documentation, and a Storybook with real
 screenshots**.
 
-[![Marketplace](https://img.shields.io/visual-studio-marketplace/v/LoreMaster.loremaster?label=Marketplace&color=5b4bd5)](https://marketplace.visualstudio.com/items?itemName=LoreMaster.loremaster)
-[![Installs](https://img.shields.io/visual-studio-marketplace/i/LoreMaster.loremaster?color=5b4bd5)](https://marketplace.visualstudio.com/items?itemName=LoreMaster.loremaster)
-[![Release](https://img.shields.io/github/v/release/LoreMaster-App/LoreMaster?filter=lore-master-vscode*&color=f5b942)](https://github.com/LoreMaster-App/LoreMaster/releases)
+[![Marketplace](https://img.shields.io/visual-studio-marketplace/v/verogic.loregic?label=Marketplace&color=5b4bd5)](https://marketplace.visualstudio.com/items?itemName=verogic.loregic)
+[![Installs](https://img.shields.io/visual-studio-marketplace/i/verogic.loregic?color=5b4bd5)](https://marketplace.visualstudio.com/items?itemName=verogic.loregic)
+[![Release](https://img.shields.io/github/v/release/verogic/loregic?filter=loregic-vscode*&color=f5b942)](https://github.com/verogic/loregic/releases)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 ![From your repository to every storage](./assets/listing/how.png)
 
 > **Preview.** The engine and its libraries are built and tested; the extension is on the
-> Marketplace as a preview (`LoreMaster.loremaster`) while the end-to-end sync is hardened. See
+> Marketplace as a preview (`verogic.loregic`) while the end-to-end sync is hardened. See
 > [`ROADMAP.md`](ROADMAP.md).
 
 ---
 
-## Why LoreMaster
+## Why loregic
 
 | You have | You get |
 |---|---|
@@ -37,12 +37,12 @@ screenshots**.
 
 ## Install and run it in a minute
 
-1. Install **LoreMaster** from the VS Code Marketplace (`LoreMaster.loremaster`). The engine is
+1. Install **loregic** from the VS Code Marketplace (`verogic.loregic`). The engine is
    bundled; there is nothing else to install.
-2. Open a folder with Markdown and run **LoreMaster: Sync**. It asks where to publish, shows the
+2. Open a folder with Markdown and run **loregic: Sync**. It asks where to publish, shows the
    plan, then writes.
 3. Add a generator from the **Generators** view when you want test results, coverage or API
-   pages. Then run it, or turn on `loreMaster.generateBeforeSync`.
+   pages. Then run it, or turn on `loregic.generateBeforeSync`.
 
 Step by step, with Confluence connection screens: [`docs/getting-started.md`](docs/getting-started.md).
 
@@ -84,13 +84,13 @@ Step by step, with Confluence connection screens: [`docs/getting-started.md`](do
 ![The generators](./assets/listing/generators.png)
 
 A generator reads something your project already makes and writes ordinary Markdown pages that sync
-like any other. **Leave `type` out and LoreMaster recognises the format** (XML, JSON, YAML, Markdown,
+like any other. **Leave `type` out and loregic recognises the format** (XML, JSON, YAML, Markdown,
 LCOV, then the schema inside). If it cannot, it reports *could not identify the output, no parser
 available* rather than staying silent.
 
 ```jsonc
 // .vscode/settings.json
-"loreMaster.generators": [
+"loregic.generators": [
   { "prepare": "npm run test:ci",       "input": ["reports/"],        "output": "docs/tests",      "title": "Test results" },
   { "input": ["coverage/lcov.info"],    "output": "docs/coverage",    "title": "Code coverage" },
   { "source": "storybook-static", "prepare": "npm run build-storybook",
@@ -106,15 +106,15 @@ Everything that can be read, how it is recognised and what it writes: [`docs/gen
 ![The engine in CI](./assets/listing/ci.png)
 
 The engine is also a command line, shipped as a static binary for Linux, macOS and Windows
-(amd64 and arm64) on every [release](https://github.com/LoreMaster-App/LoreMaster/releases), with a
+(amd64 and arm64) on every [release](https://github.com/verogic/loregic/releases), with a
 checksum file.
 
 ```bash
-lore-master-engine generate --prepare            # reports, coverage, API, code -> Markdown
-lore-master-engine sync --generate --yes         # ...and onto Confluence / the wiki
-lore-master-engine pages build --out dist/docs   # a Pages site, no git, no network
-lore-master-engine pages check --exit-code       # fail the build when the docs are stale
-lore-master-engine watch --yes                   # keep it fresh while you work
+loregic-engine generate --prepare            # reports, coverage, API, code -> Markdown
+loregic-engine sync --generate --yes         # ...and onto Confluence / the wiki
+loregic-engine pages build --out dist/docs   # a Pages site, no git, no network
+loregic-engine pages check --exit-code       # fail the build when the docs are stale
+loregic-engine watch --yes                   # keep it fresh while you work
 ```
 
 Or use the **GitHub Action** to publish a docs site beside your web app in one step
@@ -131,10 +131,10 @@ Pages it is shown inline.
 
 ## A real site from your docs
 
-LoreMaster builds a Pages site from your Markdown with a sidebar that mirrors the page tree. This is
-this repository's own documentation, built by `lore-master-engine pages build`:
+loregic builds a Pages site from your Markdown with a sidebar that mirrors the page tree. This is
+this repository's own documentation, built by `loregic-engine pages build`:
 
-![The documentation site LoreMaster builds](./assets/listing/docs-site.png)
+![The documentation site loregic builds](./assets/listing/docs-site.png)
 
 ## Teach your AI agent the rules
 
@@ -143,7 +143,7 @@ an agent behave like someone who has read your docs:
 
 | Tool | The agent can |
 |---|---|
-| `loremaster_nesting_rules` | learn how pages nest and are titled |
+| `loregic_nesting_rules` | learn how pages nest and are titled |
 | `preview_tree` | see the page tree that exists right now |
 | `place_document` | find the file path and parent for a new page |
 | `validate_document` | check a file: where it nests, title clashes, missing H1 |
@@ -158,12 +158,12 @@ Setup and examples: [`docs/mcp-server.md`](docs/mcp-server.md).
 ## How the sync works
 
 1. **Discover & build the tree.** Find `.md` files (roots and excludes from
-   the `loreMaster.*` settings), parse them with goldmark, take the title from the first `# H1`,
+   the `loregic.*` settings), parse them with goldmark, take the title from the first `# H1`,
    and build the hierarchy. A page's parent is decided, in order, by: an explicit
    `parent:` in the file's annotation → a **dotted filename**
    (`readme.architecture.md` nests under `readme.md`) → a **directory index**
    (`README.md`) → the Confluence parent page you selected.
-2. **Plan.** For each file, compare its entry in `lore-master.json` against the
+2. **Plan.** For each file, compare its entry in `loregic.json` against the
    file and the remote page, and choose one action:
    `create · update · move · rename_title · adopt · unchanged · conflict · orphan`.
 3. **Execute.** Parents first, so a new page's id is known before its children are made:
@@ -171,7 +171,7 @@ Setup and examples: [`docs/mcp-server.md`](docs/mcp-server.md).
    Confluence **storage format**. Links are emitted as `ri:page` references by the target's
    prefixed title, so cycles resolve without a second pass (an opt-in `linkMode: id` is the
    only case that re-renders).
-4. **Write back & report.** Record the pages in `lore-master.json` (one file, so git shows
+4. **Write back & report.** Record the pages in `loregic.json` (one file, so git shows
    one change), then report every outcome.
 
 ### Page titles
@@ -216,22 +216,22 @@ Credentials never touch this repository or your settings files. They live in the
 
 ## Configuration: the editor's settings
 
-LoreMaster is configured in your editor's settings, under `loreMaster.*`, with descriptions, allowed
-values and defaults in the Settings UI (**LoreMaster: Open settings**). Settings layer
+loregic is configured in your editor's settings, under `loregic.*`, with descriptions, allowed
+values and defaults in the Settings UI (**loregic: Open settings**). Settings layer
 **folder > workspace > user**, so a Confluence address set once in your user settings serves every
 workspace. The sync reads the folder's `.vscode/settings.json`, for example:
 
 ```jsonc
 {
-  "loreMaster.confluence.baseUrl": "https://your-site.atlassian.net/wiki",
-  "loreMaster.skipGitignored": true,    // default; leave out .md files your .gitignore files ignore
-  "loreMaster.ignore": [],               // gitignore-style patterns every output leaves out, e.g. ["drafts/**", "NOTES.md"]
-  "loreMaster.outputs": [
+  "loregic.confluence.baseUrl": "https://your-site.atlassian.net/wiki",
+  "loregic.skipGitignored": true,    // default; leave out .md files your .gitignore files ignore
+  "loregic.ignore": [],               // gitignore-style patterns every output leaves out, e.g. ["drafts/**", "NOTES.md"]
+  "loregic.outputs": [
     {
       "platform": "confluence",
       "space": "DOCS",
       "parentPageId": "123456",        // the page everything nests under
-      "titlePrefix": "LoreMaster",     // pages are titled "<prefix>: <H1>"
+      "titlePrefix": "loregic",     // pages are titled "<prefix>: <H1>"
       "direction": "to-platform",      // to-platform (push) | two-way (also pull remote edits back)
       "mermaidMode": "image",          // image | code | html-macro | marketplace-macro
       "mermaidMaxWidth": "800px",      // html-macro: any CSS max-width (50%, 40em, min(800px, 100%))
@@ -247,8 +247,8 @@ The guide, with the layers, the command line and the GitHub Action, is
 [`docs/configuration.md`](docs/configuration.md). `.lore-master.yaml` is no longer read; see
 [moving from `.lore-master.yaml`](docs/configuration.md#moving-from-lore-masteryaml).
 
-`loreMaster.skipGitignored` (default `true`) skips Markdown that the workspace's `.gitignore` files (nested ones
-included) ignore — usually drafts, vendored copies or build output; set it to `false` to sync them. `loreMaster.ignore`
+`loregic.skipGitignored` (default `true`) skips Markdown that the workspace's `.gitignore` files (nested ones
+included) ignore — usually drafts, vendored copies or build output; set it to `false` to sync them. `loregic.ignore`
 is a list of gitignore-style patterns, matched against workspace-relative paths, that every output leaves out
 on top of its own `content[].excludes`. `node_modules`, `.git`, `dist`, `out-tsc`, `coverage` and `.venv` are
 always skipped.
@@ -259,7 +259,7 @@ content types, templates) are present in the schema but refused until built.
 
 ## Architecture
 
-LoreMaster is **one Go engine** — a sidecar binary spoken to over **JSON-RPC on stdio** —
+loregic is **one Go engine** — a sidecar binary spoken to over **JSON-RPC on stdio** —
 wrapped by a thin editor shell per editor. The shell handles UI, secrets, and the browser;
 the engine does all the Confluence work. This keeps the sync identical everywhere and the
 shells small. The rationale and rejected alternatives are in
@@ -268,7 +268,7 @@ shells small. The rationale and rejected alternatives are in
 Dependency direction (enforced by the Go compiler):
 
 ```
-lore-master-engine → documentation-sync → { markdown-workspace, confluence-client }
+loregic-engine → documentation-sync → { markdown-workspace, confluence-client }
 ```
 
 `documentation-sync` owns the `DocumentationPlatform` and `DiagramRenderer` ports and a
@@ -282,10 +282,10 @@ role-suffixed files) in both Go and TypeScript —
 ## Repository layout
 
 ```
-LoreMaster/                         one root go.mod, module "lore-master"
+loregic/                         one root go.mod, module "loregic"
 ├── apps/
-│   ├── lore-master-engine/         Go: the JSON-RPC sidecar (main.go + slice packages)
-│   └── lore-master-vscode/         VS Code extension (TypeScript)
+│   ├── loregic-engine/         Go: the JSON-RPC sidecar (main.go + slice packages)
+│   └── loregic-vscode/         VS Code extension (TypeScript)
 ├── libs/                           Go internal libraries
 │   ├── markdown-workspace/         understand a folder of .md files
 │   ├── confluence-client/          talk to any Confluence edition
@@ -311,9 +311,9 @@ npm run build     # engine binaries + extension bundle
 npm run format    # eslint --fix (there is no Prettier)
 ```
 
-Debug the extension with the **`lore-master-vscode: debug`** launch entry (an Extension
+Debug the extension with the **`loregic-vscode: debug`** launch entry (an Extension
 Development Host). Package the VSIX and stamped engine binaries with
-`npx nx run lore-master-vscode:package`.
+`npx nx run loregic-vscode:package`.
 
 ### Testing
 
@@ -332,7 +332,7 @@ creation, annotation write-back, an idempotent re-run, and page adoption.
 - Releases are automated: a merge to `main` versions the extension from the commit history
   and publishes it to the Marketplace through Microsoft Entra ID (OIDC — no stored secret).
   The same packages go to Open VSX (VSCodium, Cursor, Windsurf, Gitpod) when the `OVSX_PAT`
-  secret exists; create the `LoreMaster` namespace once with `npx ovsx create-namespace`.
+  secret exists; create the `loregic` namespace once with `npx ovsx create-namespace`.
 
 See [`docs/`](docs/) for architecture and contributing guides, and
 [`ROADMAP.md`](ROADMAP.md) for every epic and its issues.

@@ -6,8 +6,8 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/content-generation/markdownwriting"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/markdownwriting"
 )
 
 const (

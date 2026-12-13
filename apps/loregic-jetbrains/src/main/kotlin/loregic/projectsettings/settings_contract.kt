@@ -1,4 +1,4 @@
-package loremaster.projectsettings
+package loregic.projectsettings
 
 /** The engine's `settings/read`: the project's configuration as the engine understands it, defaults applied. */
 const val METHOD_SETTINGS_READ = "settings/read"

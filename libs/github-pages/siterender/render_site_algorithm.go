@@ -6,8 +6,8 @@ import (
 	"regexp"
 	"strings"
 
-	"lore-master/libs/markdown-workspace/childrenmarker"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/childrenmarker"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 // markdownExtensions are stripped from a document path to form its '.html' site path.
@@ -79,7 +79,7 @@ func GenerateSiteTemplated(siteTitle string, tree documenttree.DocumentTree, tra
 	}
 
 	files = append(files,
-		SiteFile{Path: "assets/lore-master.css", Content: []byte(contentCSS + chosen.LayoutCSS)},
+		SiteFile{Path: "assets/loregic.css", Content: []byte(contentCSS + chosen.LayoutCSS)},
 		SiteFile{Path: ".nojekyll", Content: []byte{}},
 	)
 	files = append(files, chosen.Assets...)
@@ -150,7 +150,7 @@ func renderPage(siteTitle string, chosen Template, index int, pages []page) []by
 		"nav":         navHTML(nav),
 		"breadcrumbs": breadcrumbsHTML(ancestors),
 		"root":        prefix,
-		"style":       `<link rel="stylesheet" href="` + prefix + `assets/lore-master.css">`,
+		"style":       `<link rel="stylesheet" href="` + prefix + `assets/loregic.css">`,
 		"source":      html.EscapeString(current.documentPath),
 	}
 

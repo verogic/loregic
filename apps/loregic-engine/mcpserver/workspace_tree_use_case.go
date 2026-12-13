@@ -8,10 +8,10 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 const previewTreeToolName = "preview_tree"
@@ -166,5 +166,5 @@ func resolveInWorkspace(root string, path string) (string, bool) {
 
 // noWorkspaceResult is returned by a workspace-aware tool when no workspace is configured.
 func noWorkspaceResult() toolCallResult {
-	return errorResult("no workspace is open for this MCP server. Start the engine with --workspace <dir>, or use the connection the LoreMaster extension registers.")
+	return errorResult("no workspace is open for this MCP server. Start the engine with --workspace <dir>, or use the connection the loregic extension registers.")
 }

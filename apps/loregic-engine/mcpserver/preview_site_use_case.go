@@ -7,14 +7,14 @@ import (
 	"sort"
 	"strings"
 
-	"lore-master/apps/loregic-engine/pagescommands"
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/apps/loregic-engine/pagescommands"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 const previewSiteToolName = "preview_site"
 
-const previewSiteToolDescription = "Renders the GitHub Pages site of the workspace in memory and reports what it would contain: page and file counts, the files, and the Markdown problems and warnings that would stop or degrade a build. Writes nothing; build it for real with `lore-master-engine pages build --out DIR` or the pages action."
+const previewSiteToolDescription = "Renders the GitHub Pages site of the workspace in memory and reports what it would contain: page and file counts, the files, and the Markdown problems and warnings that would stop or degrade a build. Writes nothing; build it for real with `loregic-engine pages build --out DIR` or the pages action."
 
 // maxPreviewFiles caps the file list returned to the model; the count is always complete.
 const maxPreviewFiles = 60
@@ -37,7 +37,7 @@ func previewSiteTool() toolDescriptor {
 			"properties": map[string]any{
 				"output": map[string]any{
 					"type":        "integer",
-					"description": "Position of the github-pages output in the loreMaster.outputs setting. Optional when there is exactly one.",
+					"description": "Position of the github-pages output in the loregic.outputs setting. Optional when there is exactly one.",
 				},
 			},
 		},

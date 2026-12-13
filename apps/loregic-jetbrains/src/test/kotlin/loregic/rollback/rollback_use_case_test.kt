@@ -1,14 +1,14 @@
-package loremaster.rollback
+package loregic.rollback
 
-import loremaster.connection.Credential
-import loremaster.connection.CredentialKind
-import loremaster.connection.closeSession
-import loremaster.connection.openSession
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.projectsettings.readProjectSettings
-import loremaster.sync.RunSync
-import loremaster.sync.SyncChoice
-import loremaster.testing.FakeConfluenceFixture
+import loregic.connection.Credential
+import loregic.connection.CredentialKind
+import loregic.connection.closeSession
+import loregic.connection.openSession
+import loregic.engineprocess.EngineRpcClient
+import loregic.projectsettings.readProjectSettings
+import loregic.sync.RunSync
+import loregic.sync.SyncChoice
+import loregic.testing.FakeConfluenceFixture
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.test.Test
@@ -19,16 +19,16 @@ import kotlin.test.assertTrue
 class RollbackUseCaseTest {
     @Test
     fun `a sync can be previewed and then rolled back, and leaves the list`() {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) return
         FakeConfluenceFixture().use { site ->
-            val root = Files.createTempDirectory("lore-master-rollback")
+            val root = Files.createTempDirectory("loregic-rollback")
             Files.writeString(root.resolve("README.md"), "# Home\n")
             Files.writeString(root.resolve("setup.md"), "# Setup\n")
             Files.createDirectories(root.resolve(".vscode"))
             Files.writeString(
                 root.resolve(".vscode/settings.json"),
-                """{ "loreMaster.outputs": [ { "platform": "confluence", "baseUrl": "${site.address}", "space": "ENG",
+                """{ "loregic.outputs": [ { "platform": "confluence", "baseUrl": "${site.address}", "space": "ENG",
                       "parentPageId": "${site.root.id}", "titlePrefix": "ENG" } ] }""",
             )
             val process = ProcessBuilder(binary.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start()

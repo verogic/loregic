@@ -5,11 +5,13 @@ import (
 	"errors"
 )
 
-// The marker says "this page is LoreMaster's". Orphan detection and prune consider
+// The marker says "this page is loregic's". Orphan detection and prune consider
 // only marked pages, so a page someone made by hand under the sync's root is never
 // reported or trashed.
+// Both values keep the product's former name, LoreMaster: they are stored on pages that
+// already exist, and a new value would orphan every page synced before the rename (#558).
 const (
-	// MarkerLabel is the label every page LoreMaster creates carries.
+	// MarkerLabel is the label every page loregic creates carries.
 	MarkerLabel = "lore-master"
 	// SourcePathProperty is the content property holding the workspace-relative path of
 	// the Markdown file the page comes from.

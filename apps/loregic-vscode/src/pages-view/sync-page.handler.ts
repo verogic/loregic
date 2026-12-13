@@ -2,7 +2,7 @@ import { type SyncCommandDeps, syncFile } from '../sync-command'
 import type { PagesNode, PagesViewProvider } from './pages-view.client'
 
 /** The command id contributed in package.json. */
-export const SYNC_PAGE_COMMAND = 'loreMaster.syncPage'
+export const SYNC_PAGE_COMMAND = 'loregic.syncPage'
 
 /** Syncs the page a Sync view row stands for (and the ancestors it needs). */
 export async function syncPage (deps: SyncCommandDeps, provider: PagesViewProvider, node: PagesNode | undefined): Promise<void> {

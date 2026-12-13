@@ -4,7 +4,7 @@ import (
 	"errors"
 	"strings"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcprotocol"
 )
 
 // Entry is one remembered connection.

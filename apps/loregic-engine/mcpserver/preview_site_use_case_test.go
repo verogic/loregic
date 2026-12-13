@@ -30,8 +30,8 @@ func TestPreviewSiteCountsThePagesItWouldBuild(t *testing.T) {
 func TestPreviewSiteReportsMarkdownProblemsAsAnError(t *testing.T) {
 	root := workspace(t, map[string]string{
 		settingsFixture: pagesSettings,
-		"a.md":              "<!-- lore-master\nparent: b.md\n-->\n# A\n",
-		"b.md":              "<!-- lore-master\nparent: a.md\n-->\n# B\n",
+		"a.md":              "<!-- loregic\nparent: b.md\n-->\n# A\n",
+		"b.md":              "<!-- loregic\nparent: a.md\n-->\n# B\n",
 	})
 
 	result := toolCall(t, root, previewSiteToolName, "{}")

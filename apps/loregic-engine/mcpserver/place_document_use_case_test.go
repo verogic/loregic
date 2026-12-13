@@ -51,7 +51,7 @@ func TestPlaceDocumentUsesExplicitParentAcrossDirectories(t *testing.T) {
 	if view.Mechanism != "explicit-parent" || view.Parent != "README.md" {
 		t.Errorf("mechanism=%q parent=%q", view.Mechanism, view.Parent)
 	}
-	if !strings.Contains(view.Annotation, "parent: /README.md") || !strings.Contains(view.Annotation, "lore-master") {
+	if !strings.Contains(view.Annotation, "parent: /README.md") || !strings.Contains(view.Annotation, "loregic") {
 		t.Errorf("annotation missing explicit parent: %q", view.Annotation)
 	}
 }

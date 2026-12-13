@@ -7,13 +7,13 @@ const indented = (lines: string[], spaces: number): string[] => lines.map(line =
 /** The Jenkins declarative pipeline for these needs. */
 export function renderJenkinsfile (needs: CiNeeds): string {
   const lines: string[] = [
-    '// LoreMaster: syncs the repository documentation. Make a Pipeline (or Multibranch Pipeline) job from this',
-    '// repository and set its Script Path to Jenkinsfile.lore-master.',
+    '// loregic: syncs the repository documentation. Make a Pipeline (or Multibranch Pipeline) job from this',
+    '// repository and set its Script Path to Jenkinsfile.loregic.',
     'pipeline {',
     '  agent any',
     '  options { disableConcurrentBuilds() }',
     '  environment {',
-    `    LORE_MASTER_VERSION = '${needs.version}'`,
+    `    LOREGIC_VERSION = '${needs.version}'`,
     '  }',
     '  stages {',
     "    stage('Sync the documentation') {",
@@ -43,7 +43,7 @@ export function renderJenkinsfile (needs: CiNeeds): string {
       lines.push(`        //   ${command}`)
     }
   }
-  lines.push("        sh '''", ...indented(installEngineLines('$LORE_MASTER_VERSION'), 10), "        '''", `        sh './${ENGINE_BINARY} ${needs.command}'`)
+  lines.push("        sh '''", ...indented(installEngineLines('$LOREGIC_VERSION'), 10), "        '''", `        sh './${ENGINE_BINARY} ${needs.command}'`)
   if (needs.commitsAnnotations) {
     lines.push("        sh '''", ...indented(commitSyncStateLines('git push origin HEAD:main'), 10), "        '''")
   }

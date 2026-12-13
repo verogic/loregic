@@ -5,7 +5,7 @@ import (
 	"strings"
 	"unicode"
 
-	"lore-master/libs/documentation-sync/configcatalog"
+	"loregic/libs/documentation-sync/configcatalog"
 )
 
 // maxNameLength keeps an output's name short enough for a tree row and a picker.

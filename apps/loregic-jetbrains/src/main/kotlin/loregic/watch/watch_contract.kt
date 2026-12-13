@@ -1,4 +1,4 @@
-package loremaster.watch
+package loregic.watch
 
 /** The engine's `watch/route`: which generators read the changed files and which Markdown pages they are. Reads settings only. */
 const val METHOD_WATCH_ROUTE = "watch/route"

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 // Render writes the document as mrkdwn. Slack has no headings, tables or horizontal rules, so a

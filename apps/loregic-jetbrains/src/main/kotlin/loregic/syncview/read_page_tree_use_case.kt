@@ -1,6 +1,6 @@
-package loremaster.syncview
+package loregic.syncview
 
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.util.concurrent.TimeUnit
 
 /** The pages an output would sync, as the files alone describe them. */

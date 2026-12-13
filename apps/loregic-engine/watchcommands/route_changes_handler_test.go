@@ -6,9 +6,9 @@ import (
 	"slices"
 	"testing"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/settingsfixture"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/settingsfixture"
 )
 
 const settings = `version: 1

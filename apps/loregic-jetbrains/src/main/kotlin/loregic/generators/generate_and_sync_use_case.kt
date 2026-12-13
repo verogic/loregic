@@ -1,4 +1,4 @@
-package loremaster.generators
+package loregic.generators
 
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.application.ApplicationManager
@@ -8,11 +8,11 @@ import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.progress.Task
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
-import loremaster.engineprocess.EngineProcessStore
-import loremaster.engineprogress.TaskReport
-import loremaster.engineprogress.notify
-import loremaster.sync.StorageSync
-import loremaster.sync.SyncTarget
+import loregic.engineprocess.EngineProcessStore
+import loregic.engineprogress.TaskReport
+import loregic.engineprogress.notify
+import loregic.sync.StorageSync
+import loregic.sync.SyncTarget
 
 /**
  * Runs the project's generators, then syncs [target], so generated pages (test results, API documentation) are as fresh as the
@@ -21,7 +21,7 @@ import loremaster.sync.SyncTarget
  */
 fun generateAndSync(project: Project, target: SyncTarget, onFinished: () -> Unit = {}) {
     val root = project.basePath ?: return
-    val prepare = askToPrepare(project, "LoreMaster: Generate and Sync") ?: return
+    val prepare = askToPrepare(project, "loregic: Generate and Sync") ?: return
 
     ProgressManager.getInstance().run(object : Task.Backgroundable(project, "Generating the documentation", false) {
         private var syncNow = false
@@ -52,7 +52,7 @@ private fun askSyncAnyway(project: Project): Boolean {
         answer = Messages.showYesNoDialog(
             project,
             "Some generators failed, so some generated pages may be missing or stale. Sync anyway?",
-            "LoreMaster: Generate and Sync",
+            "loregic: Generate and Sync",
             "Sync anyway",
             "Cancel",
             Messages.getWarningIcon(),

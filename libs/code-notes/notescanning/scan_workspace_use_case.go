@@ -10,10 +10,10 @@ import (
 	"slices"
 	"sync"
 
-	"lore-master/libs/code-notes/commentscanning"
-	"lore-master/libs/code-notes/commentsyntax"
-	"lore-master/libs/code-notes/notetags"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/code-notes/commentscanning"
+	"loregic/libs/code-notes/commentsyntax"
+	"loregic/libs/code-notes/notetags"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 // DefaultMaxFileBytes is the biggest file read: a bigger one is generated or data, not a source file somebody comments.

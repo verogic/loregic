@@ -11,12 +11,12 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/apps/loregic-engine/sessionlifecycle"
-	"lore-master/libs/documentation-sync/confluenceplatform"
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/sessionlifecycle"
+	"loregic/libs/documentation-sync/confluenceplatform"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // fake is the in-memory platform as a session platform.

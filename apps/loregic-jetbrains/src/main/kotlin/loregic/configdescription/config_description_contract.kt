@@ -1,4 +1,4 @@
-package loremaster.configdescription
+package loregic.configdescription
 
 /** The engine's `config/describe`: everything that can be configured, so this plugin keeps no list of platforms or settings. */
 const val METHOD_CONFIG_DESCRIBE = "config/describe"

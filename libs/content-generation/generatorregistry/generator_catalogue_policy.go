@@ -49,7 +49,7 @@ var catalogue = []Entry{
 		Reads:      "a Storybook 7 or later: a static build folder or the URL of a running one (source)",
 		Recognised: "an index.json or stories.json of stories, or a source key",
 		Writes:     "a page per component with a screenshot of each story, its props table and its source",
-		Needs:      "Chrome, Chromium or Edge on the machine (LORE_MASTER_BROWSER overrides the executable)",
+		Needs:      "Chrome, Chromium or Edge on the machine (LOREGIC_BROWSER overrides the executable)",
 	},
 	{
 		Type:   "notes",

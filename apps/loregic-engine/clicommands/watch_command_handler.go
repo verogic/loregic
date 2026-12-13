@@ -9,10 +9,10 @@ import (
 	"strings"
 	"time"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/apps/loregic-engine/watchcommands"
-	"lore-master/libs/markdown-workspace/changedetection"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/watchcommands"
+	"loregic/libs/markdown-workspace/changedetection"
 )
 
 // watchCommand keeps the storage up to date while the workspace changes: it watches the

@@ -1,4 +1,4 @@
-package loremaster.connection
+package loregic.connection
 
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
 
@@ -21,7 +21,7 @@ class CredentialVaultClientTest : BasePlatformTestCase() {
     fun `test the connect actions are registered`() {
         val manager = com.intellij.openapi.actionSystem.ActionManager.getInstance()
 
-        assertTrue(manager.getAction("loremaster.connect") is ConnectHandler)
-        assertTrue(manager.getAction("loremaster.forgetConnection") is ForgetConnectionHandler)
+        assertTrue(manager.getAction("loregic.connect") is ConnectHandler)
+        assertTrue(manager.getAction("loregic.forgetConnection") is ForgetConnectionHandler)
     }
 }

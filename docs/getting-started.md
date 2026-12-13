@@ -1,12 +1,12 @@
 # Getting started: syncing a workspace to Confluence
 
-A step-by-step first run of the **LoreMaster** VS Code extension. It is a preview. This page
+A step-by-step first run of the **loregic** VS Code extension. It is a preview. This page
 syncs a workspace's Markdown into Confluence; GitHub Pages and the wiki are set up the same way
 (**Add sync storage**), and the [next steps](#next-steps) add generated pages and CI.
 
 ## 1. Install
 
-In VS Code: **Extensions** → search **LoreMaster** (`LoreMaster.loremaster`) → **Install**.
+In VS Code: **Extensions** → search **loregic** (`verogic.loregic`) → **Install**.
 It needs VS Code **1.101 or later**. The extension bundles its own engine, so there is
 nothing else to install.
 
@@ -17,7 +17,7 @@ Open the folder whose Markdown you want to sync. Each `.md` file becomes a page;
 
 ## 3. Add a connection
 
-Command Palette (`Ctrl`/`Cmd`+`Shift`+`P`) → **LoreMaster: Add Connection** — or the
+Command Palette (`Ctrl`/`Cmd`+`Shift`+`P`) → **loregic: Add Connection** — or the
 **Accounts menu** (bottom-left) → *Sign in with Confluence*. Then:
 
 1. Enter the site URL (any page URL of the site works), e.g.
@@ -32,14 +32,14 @@ Command Palette (`Ctrl`/`Cmd`+`Shift`+`P`) → **LoreMaster: Add Connection** �
 
 ## 4. Sync
 
-Command Palette → **LoreMaster: Sync** (or **Sync Current File** for just the
+Command Palette → **loregic: Sync** (or **Sync Current File** for just the
 open file).
 
 The **first** sync asks where things go — the space, the parent page everything nests
 under, and a title prefix (pages are titled `<prefix>: <H1>`). Your answers are written to
-**`.vscode/settings.json`** of the workspace (`loreMaster.outputs`), so later syncs do not ask again.
+**`.vscode/settings.json`** of the workspace (`loregic.outputs`), so later syncs do not ask again.
 
-Then LoreMaster shows a **plan** — what it would create, update, move, or leave unchanged —
+Then loregic shows a **plan** — what it would create, update, move, or leave unchanged —
 and waits for you to confirm before writing anything. Confirm, and it creates the pages
 parents-first, uploads images, renders Mermaid diagrams to images, and links pages to each
 other by title.
@@ -48,7 +48,7 @@ other by title.
 
 ![The Sync view: the view's actions on top, the row of a storage with its own actions](images/sync-view.png)
 
-Open the LoreMaster icon in the activity bar and expand **Sync**. It has a **Local** row and a row for each
+Open the loregic icon in the activity bar and expand **Sync**. It has a **Local** row and a row for each
 storage, and under each the Markdown files as the tree they are, or will be, on the storage — the same nesting the sync
 applies — each with an icon:
 
@@ -66,20 +66,20 @@ from the files and their annotations. Click **Check remote status** (the cloud b
 conflicts and pages whose file is gone. The answer is dropped again as soon as a file
 changes, so the view never shows a platform state it has not just asked for.
 
-- **The view's title bar** has the actions for every storage: **Add sync storage**, **LoreMaster config**, **Refresh all
+- **The view's title bar** has the actions for every storage: **Add sync storage**, **loregic config**, **Refresh all
   storages**, **Sync all storages** and **Generate and sync all**.
 - **Each row has its own actions**, shown when you point at it. A storage: **Check remote status**, **Show page titles / file
   names**, **Tree / flat view**, **Show / hide ignored**, **Refresh**, **Sync**, **Generate and sync**, **Edit** (the pencil)
   and **Remove** (the bin). Local has the display ones and Refresh, since it is not a place pages are sent to. Right-click a row
   for **Repository view**, the files where they sit in the repository. Each row remembers its own choices; the
-  `loreMaster.pages.label`, `pages.view` and `pages.excluded` settings are what a row shows until you choose.
+  `loregic.pages.label`, `pages.view` and `pages.excluded` settings are what a row shows until you choose.
 - Click a page to open its file; the cloud-upload button on a row syncs just that page.
 - The **Local** row lists every Markdown file in the repository and which storages sync it.
 - The tree follows `roots`, `excludes`, `ignore` and `skipGitignored` from
-  your LoreMaster settings, so what you see is what a sync would read.
+  your loregic settings, so what you see is what a sync would read.
 - **Left out** (collapsed, under the pages) lists the Markdown files the sync does not read, each
   with the setting that left it out: the `ignore` list, the storage's `excludes`, a `.gitignore`,
-  or being outside the folders to sync. Click one to open it. `lore-master-engine tree` prints
+  or being outside the folders to sync. Click one to open it. `loregic-engine tree` prints
   the same list.
 
 ### Leaving files out
@@ -101,15 +101,15 @@ lists every file with where it goes. See [Choosing what goes where](choosing-wha
 ## Remember your connections on this machine
 
 By default a connection (the site and its token) lives in the secret storage of the VS Code profile
-you added it in. Turn on **`loreMaster.credentials.useKeychain`** and it is also kept in your
-operating system's keychain: another profile, and the command line (`lore-master-engine auth`, see
+you added it in. Turn on **`loregic.credentials.useKeychain`** and it is also kept in your
+operating system's keychain: another profile, and the command line (`loregic-engine auth`, see
 [the command line](cli.md#remember-a-connection-instead)), sign in with it without a token being
 entered again. Turning it on remembers the connections you already have; removing a connection
 forgets it there too.
 
 ## 6. Change a storage's settings
 
-In the **Sync** view, click the pencil on a storage row (or run **LoreMaster: Edit storage**). A form
+In the **Sync** view, click the pencil on a storage row (or run **loregic: Edit storage**). A form
 opens with every setting of the storage at once:
 
 - **Confluence:** the connection, the **space** (browse the space list or type its key), the **parent
@@ -127,7 +127,7 @@ comments kept; a value that is not allowed is refused with the reason and nothin
 
 ### What changing the parent page or the space does
 
-The parent page is read at every sync, not stored per file: `lore-master.json` only remembers
+The parent page is read at every sync, not stored per file: `loregic.json` only remembers
 which site and space each storage was synced to. So when you change the **parent page** of a storage,
 the next sync plans a **move** for every page that sits directly under the old parent, and the pages
 below them follow. Nothing needs deleting first. Changing the **space** (or the site) is different:
@@ -139,16 +139,16 @@ old ones stay where they were. To undo a sync that went to the wrong place, see
 
 Every Confluence sync is journalled on your machine: the pages it created, the pages it updated
 (with how they were before) and the local files it rewrote (with their earlier content).
-**LoreMaster: Roll back a sync** (or **Roll back** on the notification after a sync) shows what it
+**loregic: Roll back a sync** (or **Roll back** on the notification after a sync) shows what it
 would do and asks before doing it:
 
 - pages the sync **created** are deleted, children first;
 - pages it **updated or moved** are put back as they were (title, parent and body);
-- local files get their earlier content back, and so does `lore-master.json`.
+- local files get their earlier content back, and so does `loregic.json`.
 
 Anything edited after the sync, on the platform or in the file, is left alone and reported; a second
 prompt offers to discard those edits as well. Pages a sync moved to the trash are reported, since the
-platform's own trash restores them. The command line has the same: `lore-master-engine rollback`
+platform's own trash restores them. The command line has the same: `loregic-engine rollback`
 (see [the command line](cli.md#undo-a-sync)).
 
 ## What you get
@@ -156,7 +156,7 @@ platform's own trash restores them. The command line has the same: `lore-master-
 - A page tree mirroring your files: nesting from `parent:` annotations, dotted filenames
   (`readme.architecture.md` under `readme.md`), directory `README.md` indexes, then the
   parent you chose.
-- One `lore-master.json` at the workspace root recording which page each file became (per storage
+- One `loregic.json` at the workspace root recording which page each file became (per storage
   name), so a re-run changes only what actually changed — it never makes duplicates — and a sync
   shows in git as one changed file, not one per Markdown file. See
   [Sync state](sync-state.md).
@@ -166,8 +166,8 @@ platform's own trash restores them. The command line has the same: `lore-master-
 - **Pages written from your reports and code.** Open the **Generators** view, **Add generator**, pick
   test results, coverage, OpenAPI, Storybook or a code documenter, then run it. The pages appear in
   your workspace and the next sync publishes them. See [generators](generators.md).
-- **Keep it fresh while you type.** Run **LoreMaster: Toggle watch mode**; see [watch mode](watch.md).
-- **Run it on CI.** Run **LoreMaster: Add to your CI pipeline**: it reads your settings, finds
+- **Keep it fresh while you type.** Run **loregic: Toggle watch mode**; see [watch mode](watch.md).
+- **Run it on CI.** Run **loregic: Add to your CI pipeline**: it reads your settings, finds
   whether the repository uses GitHub Actions, Azure Pipelines, GitLab CI/CD, Bitbucket Pipelines,
   Jenkins or CircleCI (and asks when it cannot tell) and
   opens a guide with the pipeline and the secrets to create; see [CI session](cli.md#the-ci-session).
@@ -178,14 +178,14 @@ platform's own trash restores them. The command line has the same: `lore-master-
 
 ## Configuration
 
-The settings are `loreMaster.*` in the editor's settings; see [configuration](configuration.md) for the
+The settings are `loregic.*` in the editor's settings; see [configuration](configuration.md) for the
 layers (folder > workspace > user) and the options (space, `titlePrefix`, `mermaidMode`,
 `titleCollision`, `linkMode`, content roots), which the Settings UI also describes.
 
 ## Troubleshooting
 
 - **"not compatible with this version of Visual Studio Code"** — update VS Code to 1.101+.
-- **No connection yet** — run *LoreMaster: Add Connection* first; a sync with no connection
+- **No connection yet** — run *loregic: Add Connection* first; a sync with no connection
   just prompts you to add one.
-- **A custom engine build** — point `loreMaster.engine.path` at a binary if you are
+- **A custom engine build** — point `loregic.engine.path` at a binary if you are
   developing the engine; otherwise the bundled one is used.

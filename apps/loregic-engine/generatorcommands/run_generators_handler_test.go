@@ -14,14 +14,14 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/content-generation/generatorregistry"
-	"lore-master/libs/documentation-sync/documentloading"
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documenttree"
-	"lore-master/libs/documentation-sync/settingsfixture"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/content-generation/generatorregistry"
+	"loregic/libs/documentation-sync/documentloading"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documenttree"
+	"loregic/libs/documentation-sync/settingsfixture"
 )
 
 func connect(t *testing.T) *jsonrpc2.Conn {
@@ -49,7 +49,7 @@ func code(err error) int64 {
 
 // settingsFixture is the name a test gives the project's configuration among its files: described as YAML, written as the
 // editor's .vscode/settings.json.
-const settingsFixture = "loreMaster-settings.yaml"
+const settingsFixture = "loregic-settings.yaml"
 
 func write(t *testing.T, root string, files map[string]string) {
 	t.Helper()

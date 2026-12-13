@@ -1,4 +1,4 @@
-package loremaster.syncview
+package loregic.syncview
 
 import com.intellij.icons.AllIcons
 import com.intellij.openapi.Disposable
@@ -20,8 +20,8 @@ import com.intellij.ui.components.JBLabel
 import com.intellij.ui.components.JBScrollPane
 import com.intellij.ui.treeStructure.Tree
 import com.intellij.util.ui.JBUI
-import loremaster.configdescription.isSite
-import loremaster.engineprocess.EngineProcessStore
+import loregic.configdescription.isSite
+import loregic.engineprocess.EngineProcessStore
 import java.awt.BorderLayout
 import java.awt.event.MouseAdapter
 import java.awt.event.MouseEvent
@@ -34,14 +34,14 @@ import javax.swing.tree.DefaultMutableTreeNode
 import javax.swing.tree.DefaultTreeModel
 import javax.swing.tree.TreePath
 
-private const val PLACE = "LoreMasterSyncView"
+private const val PLACE = "LoregicSyncView"
 
 /** How long to wait for a burst of file changes to settle before reading the pages again. */
 private const val RELOAD_AFTER_MS = 400
 
 /** Files whose change can change what the view shows: Markdown, the settings, the sync state and the .gitignore files. */
 private fun mattersToView(path: String): Boolean =
-    path.endsWith(".md") || path.endsWith(".markdown") || path.endsWith("/.vscode/settings.json") || path.endsWith("/lore-master.json") ||
+    path.endsWith(".md") || path.endsWith(".markdown") || path.endsWith("/.vscode/settings.json") || path.endsWith("/loregic.json") ||
         path.endsWith("/.gitignore")
 
 /**

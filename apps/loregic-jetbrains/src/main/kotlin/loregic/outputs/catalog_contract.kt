@@ -1,4 +1,4 @@
-package loremaster.outputs
+package loregic.outputs
 
 /** The engine's `space/list`: the spaces the session's user can see, sorted by name. */
 const val METHOD_SPACE_LIST = "space/list"

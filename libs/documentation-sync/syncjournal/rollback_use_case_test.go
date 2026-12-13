@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"testing"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 var space = platformport.SpaceRef{Key: "ENG"}
@@ -231,8 +231,8 @@ func TestFilesGetTheirOldContentBackAndCreatedFilesAreRemoved(t *testing.T) {
 	write("edited.md", "# Edited\n")
 
 	before := CaptureFiles(root, []string{"a.md", "edited.md", "new.md"})
-	write("a.md", "<!-- lore-master page 1 -->\n# A\n")
-	write("edited.md", "<!-- lore-master page 2 -->\n# Edited\n")
+	write("a.md", "<!-- loregic page 1 -->\n# A\n")
+	write("edited.md", "<!-- loregic page 2 -->\n# Edited\n")
 	write("new.md", "pulled\n")
 	changes := ChangedFiles(root, before)
 	if len(changes) != 3 {

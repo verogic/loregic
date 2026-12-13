@@ -10,8 +10,8 @@ import (
 	"path/filepath"
 )
 
-// Read loads lore-master.json from workspaceRoot. A missing file is an empty state, not an
-// error. One that cannot be trusted (not JSON, or written by a newer LoreMaster) is: writing
+// Read loads loregic.json from workspaceRoot. A missing file is an empty state, not an
+// error. One that cannot be trusted (not JSON, or written by a newer loregic) is: writing
 // over it would lose what it knows.
 func Read(workspaceRoot string) (File, error) {
 	content, err := os.ReadFile(filepath.Join(workspaceRoot, FileName))
@@ -29,7 +29,7 @@ func Read(workspaceRoot string) (File, error) {
 		return File{}, fmt.Errorf("%s is not valid JSON (%v); fix or delete it, the next sync adopts the pages by title", FileName, err)
 	}
 	if file.Version > CurrentVersion {
-		return File{}, fmt.Errorf("%s was written by a newer LoreMaster (layout %d, this one reads %d); update the extension", FileName, file.Version, CurrentVersion)
+		return File{}, fmt.Errorf("%s was written by a newer loregic (layout %d, this one reads %d); update the extension", FileName, file.Version, CurrentVersion)
 	}
 	if file.Storages == nil {
 		file.Storages = map[string]Storage{}

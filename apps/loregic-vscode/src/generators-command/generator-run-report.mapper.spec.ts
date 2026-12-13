@@ -5,7 +5,7 @@ const run = (overrides: Partial<GeneratorRun>): GeneratorRun => ({ index: 0, typ
 
 describe('summariseRun', () => {
   it('says there is nothing to run when there are no generators', () => {
-    expect(summariseRun({ runs: [] })).toEqual({ headline: 'LoreMaster: there are no generators to run.', lines: [], hasProblems: false })
+    expect(summariseRun({ runs: [] })).toEqual({ headline: 'loregic: there are no generators to run.', lines: [], hasProblems: false })
   })
 
   it('counts what was written, left alone and removed across generators', () => {
@@ -16,7 +16,7 @@ describe('summariseRun', () => {
       ],
     })
 
-    expect(report.headline).toBe('LoreMaster: 3 pages written, 1 unchanged, 1 removed by 2 generators.')
+    expect(report.headline).toBe('loregic: 3 pages written, 1 unchanged, 1 removed by 2 generators.')
     expect(report.lines).toEqual([
       'test-results → docs/tests: 2 pages written, 1 unchanged, 0 removed',
       'go-docs → docs/api: 1 page written, 0 unchanged, 1 removed',
@@ -25,7 +25,7 @@ describe('summariseRun', () => {
   })
 
   it('uses the singular for one generator and one page', () => {
-    expect(summariseRun({ runs: [run({ written: ['a.md'] })] }).headline).toBe('LoreMaster: 1 page written, 0 unchanged, 0 removed by 1 generator.')
+    expect(summariseRun({ runs: [run({ written: ['a.md'] })] }).headline).toBe('loregic: 1 page written, 0 unchanged, 0 removed by 1 generator.')
   })
 
   it('lists warnings under their generator and calls the report a problem report', () => {
@@ -38,7 +38,7 @@ describe('summariseRun', () => {
   it('shows a generator that failed, and counts it in the headline', () => {
     const report = summariseRun({ runs: [run({ error: 'generator "test-results": no reports found' }), run({ index: 1, written: ['x.md'] })] })
 
-    expect(report.headline).toBe('LoreMaster: 1 page written, 0 unchanged, 0 removed, 1 failed by 2 generators.')
+    expect(report.headline).toBe('loregic: 1 page written, 0 unchanged, 0 removed, 1 failed by 2 generators.')
     expect(report.lines.slice(0, 2)).toEqual(['test-results → docs/tests: failed', '  ✗ generator "test-results": no reports found'])
     expect(report.hasProblems).toBe(true)
   })

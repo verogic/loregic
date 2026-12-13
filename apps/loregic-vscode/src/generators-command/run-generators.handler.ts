@@ -11,7 +11,7 @@ import { listGenerators, runGenerators } from './run-generators.use-case'
 export const RUN_PREPARE_STEPS_SETTING = 'runPrepareSteps'
 
 /** The command id contributed in package.json. */
-export const RUN_GENERATORS_COMMAND = 'loreMaster.runGenerators'
+export const RUN_GENERATORS_COMMAND = 'loregic.runGenerators'
 
 /** What the command is given at registration. */
 export interface RunGeneratorsDeps {
@@ -23,12 +23,12 @@ export interface RunGeneratorsDeps {
  * Runs the workspace's generators: test results, Go package documentation, OpenAPI
  * descriptions. They write ordinary Markdown into the folders the generators setting names, which
  * the next sync publishes like any other page. With several generators it asks which; the
- * answer is a one-line summary, with the details and any problems in the LoreMaster output.
+ * answer is a one-line summary, with the details and any problems in the loregic output.
  */
 export async function runGeneratorsCommand (deps: RunGeneratorsDeps): Promise<GeneratorsRunResult | undefined> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder to run its generators.')
+    await vscode.window.showInformationMessage('loregic: open a folder to run its generators.')
 
     return undefined
   }
@@ -36,7 +36,7 @@ export async function runGeneratorsCommand (deps: RunGeneratorsDeps): Promise<Ge
   try {
     const configured = await listGenerators(deps.engine, folder)
     if (configured.length === 0) {
-      await vscode.window.showInformationMessage('LoreMaster: no generators are configured. Add a loreMaster.generators list to your settings (see docs/generators.md), or add one from the Generators view.')
+      await vscode.window.showInformationMessage('loregic: no generators are configured. Add a loregic.generators list to your settings (see docs/generators.md), or add one from the Generators view.')
 
       return undefined
     }
@@ -47,7 +47,7 @@ export async function runGeneratorsCommand (deps: RunGeneratorsDeps): Promise<Ge
 
     return await runAndReport(deps, folder, chosen, configured)
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${error instanceof Error ? error.message : String(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${error instanceof Error ? error.message : String(error)}`)
 
     return undefined
   }
@@ -63,7 +63,7 @@ async function chooseGenerators (configured: Generator[]): Promise<number[] | un
       { label: 'All generators', description: `${configured.length} configured`, indexes: configured.map((_, index) => index) },
       ...configured.map((generator, index) => ({ label: generator.type, description: `→ ${generator.output}`, indexes: [index] })),
     ],
-    { title: 'LoreMaster: run which generators?' },
+    { title: 'loregic: run which generators?' },
   ) as { indexes: number[] } | undefined
 
   return picked?.indexes
@@ -77,7 +77,7 @@ async function chooseGenerators (configured: Generator[]): Promise<number[] | un
 async function shouldPrepare (deps: RunGeneratorsDeps, configured: Generator[], indexes?: number[]): Promise<boolean> {
   const selected = indexes === undefined ? configured : indexes.map(index => configured[index]).filter(Boolean)
   const commands = [...new Set(selected.map(generator => generator.prepare?.trim()).filter((command): command is string => Boolean(command)))]
-  const config = vscode.workspace.getConfiguration('loreMaster')
+  const config = vscode.workspace.getConfiguration('loregic')
   const decision = decidePrepare({
     commands,
     setting:  parsePrepareSetting(config.get(RUN_PREPARE_STEPS_SETTING)),
@@ -98,7 +98,7 @@ async function shouldPrepare (deps: RunGeneratorsDeps, configured: Generator[], 
     }
     case 'ask': {
       const answer = await vscode.window.showInformationMessage(
-        `LoreMaster: run these commands before generating?\n\n${decision.commands.join('\n')}`,
+        `loregic: run these commands before generating?\n\n${decision.commands.join('\n')}`,
         { modal: true },
         'Run',
         'Always run',
@@ -120,7 +120,7 @@ async function shouldPrepare (deps: RunGeneratorsDeps, configured: Generator[], 
 
 /**
  * Runs the generators at `indexes` (all when absent) under a progress notification, writes
- * the details to the LoreMaster output, and answers with the one-line summary: a warning that
+ * the details to the loregic output, and answers with the one-line summary: a warning that
  * opens the output when something failed or was left alone. Returns what the engine said so a
  * caller can show it. Errors are the caller's to report. Pass `configured` (the generator list)
  * for the generators' prepare commands to be considered; without it none runs.
@@ -128,7 +128,7 @@ async function shouldPrepare (deps: RunGeneratorsDeps, configured: Generator[], 
 export async function runAndReport (deps: RunGeneratorsDeps, folder: string, indexes?: number[], configured?: Generator[]): Promise<GeneratorsRunResult> {
   const prepare = configured === undefined ? false : await shouldPrepare(deps, configured, indexes)
   const result = await vscode.window.withProgress(
-    { location: vscode.ProgressLocation.Notification, title: 'LoreMaster: running generators' },
+    { location: vscode.ProgressLocation.Notification, title: 'loregic: running generators' },
     () => runGenerators(deps.engine, folder, indexes, prepare),
   )
   const report = summariseRun(result)
@@ -137,7 +137,7 @@ export async function runAndReport (deps: RunGeneratorsDeps, folder: string, ind
   }
   if (report.hasProblems) {
     deps.output.show(true)
-    await vscode.window.showWarningMessage(`${report.headline} Some need a look; see the LoreMaster output.`)
+    await vscode.window.showWarningMessage(`${report.headline} Some need a look; see the loregic output.`)
   } else {
     await vscode.window.showInformationMessage(report.headline)
   }

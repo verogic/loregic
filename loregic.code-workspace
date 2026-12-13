@@ -2,7 +2,7 @@
   "folders": [
     {
       "path": ".",
-      "name": "lore-master"
+      "name": "loregic"
     }
   ],
   "settings": {
@@ -90,44 +90,44 @@
         "group": "qa"
       },
       {
-        "label": "lore-master-engine: qa",
+        "label": "loregic-engine: qa",
         "type": "npm",
-        "script": "lore-master-engine:qa",
+        "script": "loregic-engine:qa",
         "problemMatcher": [],
         "group": "qa"
       },
       {
-        "label": "lore-master-engine: build",
+        "label": "loregic-engine: build",
         "type": "npm",
-        "script": "lore-master-engine:build",
+        "script": "loregic-engine:build",
         "problemMatcher": [],
         "group": "build"
       },
       {
-        "label": "lore-master-engine: start",
+        "label": "loregic-engine: start",
         "type": "npm",
-        "script": "lore-master-engine:start",
+        "script": "loregic-engine:start",
         "problemMatcher": [],
         "isBackground": true
       },
       {
-        "label": "lore-master-vscode: qa",
+        "label": "loregic-vscode: qa",
         "type": "npm",
-        "script": "lore-master-vscode:qa",
+        "script": "loregic-vscode:qa",
         "problemMatcher": [],
         "group": "qa"
       },
       {
-        "label": "lore-master-vscode: build",
+        "label": "loregic-vscode: build",
         "type": "npm",
-        "script": "lore-master-vscode:build",
+        "script": "loregic-vscode:build",
         "problemMatcher": [],
         "group": "build"
       },
       {
-        "label": "lore-master-vscode: build (development)",
+        "label": "loregic-vscode: build (development)",
         "type": "shell",
-        "command": "npx nx run lore-master-vscode:build:development",
+        "command": "npx nx run loregic-vscode:build:development",
         "problemMatcher": []
       }
     ]
@@ -140,7 +140,7 @@
         "request": "launch",
         "name": "mnci: build",
         "command": "npm run build",
-        "cwd": "${workspaceFolder:lore-master}",
+        "cwd": "${workspaceFolder:loregic}",
         "presentation": {
           "group": "mnci",
           "order": 1
@@ -151,7 +151,7 @@
         "request": "launch",
         "name": "mnci: test",
         "command": "npm run test",
-        "cwd": "${workspaceFolder:lore-master}",
+        "cwd": "${workspaceFolder:loregic}",
         "presentation": {
           "group": "mnci",
           "order": 2
@@ -162,7 +162,7 @@
         "request": "launch",
         "name": "mnci: lint",
         "command": "npm run lint",
-        "cwd": "${workspaceFolder:lore-master}",
+        "cwd": "${workspaceFolder:loregic}",
         "presentation": {
           "group": "mnci",
           "order": 3
@@ -173,23 +173,23 @@
         "request": "launch",
         "name": "mnci: typecheck",
         "command": "npm run typecheck",
-        "cwd": "${workspaceFolder:lore-master}",
+        "cwd": "${workspaceFolder:loregic}",
         "presentation": {
           "group": "mnci",
           "order": 4
         }
       },
       {
-        "name": "lore-master-vscode: debug",
+        "name": "loregic-vscode: debug",
         "type": "extensionHost",
         "request": "launch",
         "args": [
-          "--extensionDevelopmentPath=${workspaceFolder:lore-master}/apps/loregic-vscode"
+          "--extensionDevelopmentPath=${workspaceFolder:loregic}/apps/loregic-vscode"
         ],
         "outFiles": [
-          "${workspaceFolder:lore-master}/apps/loregic-vscode/dist/**/*.js"
+          "${workspaceFolder:loregic}/apps/loregic-vscode/dist/**/*.js"
         ],
-        "preLaunchTask": "lore-master-vscode: build (development)"
+        "preLaunchTask": "loregic-vscode: build (development)"
       }
     ]
   }

@@ -26,7 +26,7 @@ describe('planCiNeeds', () => {
   it('asks a Confluence Cloud site for an email and a token', () => {
     const needs = plan({ outputs: [output({ baseUrl: 'https://acme.atlassian.net/wiki' })] })
 
-    expect(needs.secrets.map(secret => secret.name)).toEqual(['LORE_MASTER_EMAIL', 'LORE_MASTER_TOKEN'])
+    expect(needs.secrets.map(secret => secret.name)).toEqual(['LOREGIC_EMAIL', 'LOREGIC_TOKEN'])
     expect(needs.commitsAnnotations).toBe(true)
     expect(needs.pushesToGit).toBe(false)
   })
@@ -34,7 +34,7 @@ describe('planCiNeeds', () => {
   it('asks a self-hosted site for a personal access token', () => {
     const needs = plan({ outputs: [output({ baseUrl: 'https://wiki.acme.example' })] })
 
-    expect(needs.secrets.map(secret => secret.name)).toEqual(['LORE_MASTER_PAT'])
+    expect(needs.secrets.map(secret => secret.name)).toEqual(['LOREGIC_PAT'])
   })
 
   it('asks for each credential once when several outputs share an edition', () => {
@@ -46,7 +46,7 @@ describe('planCiNeeds', () => {
   it('names each variable with what to put in it, from the description', () => {
     const needs = plan({ outputs: [output({ baseUrl: 'https://acme.atlassian.net/wiki' })] })
 
-    expect(needs.secrets[0]).toEqual({ name: 'LORE_MASTER_EMAIL', purpose: 'The Atlassian account email of the API token. (Confluence)' })
+    expect(needs.secrets[0]).toEqual({ name: 'LOREGIC_EMAIL', purpose: 'The Atlassian account email of the API token. (Confluence)' })
   })
 
   it('plans the secrets of a platform it was never taught from its own sign-in', () => {
@@ -59,13 +59,13 @@ describe('planCiNeeds', () => {
       delivery:        'pages',
       nameTemplate:    '',
       summaryTemplate: '',
-      connection:      { field: 'baseUrl', kinds: [{ id: 'apitoken', label: 'Integration token', fields: [{ key: 'token', label: 'Token', env: 'LORE_MASTER_NOTION_TOKEN', secret: true }] }] },
+      connection:      { field: 'baseUrl', kinds: [{ id: 'apitoken', label: 'Integration token', fields: [{ key: 'token', label: 'Token', env: 'LOREGIC_NOTION_TOKEN', secret: true }] }] },
       fields:          [{ key: 'baseUrl', label: 'Address', type: 'text' }],
     })
 
     const needs = planCiNeeds({ settings: { version: 1, outputs: [output({ platform: 'notion', baseUrl: 'https://notion.example' })] }, description, version: '1', settingsInRepo: true })
 
-    expect(needs.secrets).toEqual([{ name: 'LORE_MASTER_NOTION_TOKEN', purpose: 'Token (Notion)' }])
+    expect(needs.secrets).toEqual([{ name: 'LOREGIC_NOTION_TOKEN', purpose: 'Token (Notion)' }])
   })
 
   it('needs no secret for a GitHub Pages output, but write access to the repository', () => {
@@ -87,10 +87,10 @@ describe('planCiNeeds', () => {
     expect(plan({ outputs }).command).toBe('sync --yes')
   })
 
-  it('carries the settings as loreMaster.* keys for a repository that does not hold them', () => {
+  it('carries the settings as loregic.* keys for a repository that does not hold them', () => {
     const needs = plan({ outputs: [output({ platform: 'github-pages' })], ignore: ['drafts/'] }, false)
 
     expect(needs.settingsInRepo).toBe(false)
-    expect(JSON.parse(needs.settingsJson)).toMatchObject({ 'loreMaster.outputs': [{ platform: 'github-pages' }], 'loreMaster.ignore': ['drafts/'] })
+    expect(JSON.parse(needs.settingsJson)).toMatchObject({ 'loregic.outputs': [{ platform: 'github-pages' }], 'loregic.ignore': ['drafts/'] })
   })
 })

@@ -7,8 +7,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/configcatalog"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/configcatalog"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // yamlKeys are the settings an output (or generator) struct accepts, by their file names.

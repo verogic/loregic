@@ -1,5 +1,5 @@
 // Runs inside VS Code's built-in Markdown preview (contributed as `markdown.previewScripts`).
-// The extension's markdown-it plugin leaves each ```mermaid fence as <pre class="loremaster-mermaid"> holding the source,
+// The extension's markdown-it plugin leaves each ```mermaid fence as <pre class="loregic-mermaid"> holding the source,
 // but only when this VS Code does not draw Mermaid itself; this draws it in place, loading the Mermaid library next to this
 // file the first time one is needed. D2 arrives already drawn as SVG, so it needs nothing here.
 (function () {
@@ -21,7 +21,7 @@
 
   function fill (block, content) {
     const holder = document.createElement('div')
-    holder.className = 'loremaster-diagram-drawing'
+    holder.className = 'loregic-diagram-drawing'
     if (typeof content === 'string') {
       holder.innerHTML = content
     } else {
@@ -32,7 +32,7 @@
 
   function failure (message) {
     const note = document.createElement('span')
-    note.className = 'loremaster-diagram-error'
+    note.className = 'loregic-diagram-error'
     note.textContent = 'The Mermaid diagram could not be drawn: ' + message
     return note
   }
@@ -48,7 +48,7 @@
       block.dataset.drawnTheme = theme
       return
     }
-    const id = 'loremaster-mermaid-' + counter++
+    const id = 'loregic-mermaid-' + counter++
     try {
       const { svg } = await mermaid.render(id, source)
       drawn.set(key, svg)
@@ -80,7 +80,7 @@
 
   function drawAll () {
     const theme = dark() ? 'dark' : 'default'
-    const blocks = Array.from(document.querySelectorAll('pre.loremaster-mermaid')).filter(block => block.dataset.drawnTheme !== theme)
+    const blocks = Array.from(document.querySelectorAll('pre.loregic-mermaid')).filter(block => block.dataset.drawnTheme !== theme)
     if (blocks.length === 0) { return queue }
     queue = queue.then(async () => {
       try {

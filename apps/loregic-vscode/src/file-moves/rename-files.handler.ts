@@ -45,7 +45,7 @@ export function registerFileMoves (deps: { engine: FileMovesEngine }): vscode.Di
   const planned = new Map<string, PlannedMove[]>()
   /** Paths this handler is renaming itself; their own rename events are not planned again. */
   const ours = new Set<string>()
-  const mode = (): Mode => modeFrom(vscode.workspace.getConfiguration('loreMaster').get(UPDATE_ON_MOVE_SETTING))
+  const mode = (): Mode => modeFrom(vscode.workspace.getConfiguration('loregic').get(UPDATE_ON_MOVE_SETTING))
 
   const plan = async (files: readonly { oldUri: vscode.Uri; newUri: vscode.Uri }[]): Promise<undefined> => {
     if (mode() === 'never') {
@@ -108,10 +108,10 @@ export function registerFileMoves (deps: { engine: FileMovesEngine }): vscode.Di
     if (mode() === 'always') {
       return true
     }
-    const question = `LoreMaster: ${summarise(found.plan)}?`
+    const question = `loregic: ${summarise(found.plan)}?`
     const answer = await vscode.window.showInformationMessage(question, 'Update', 'Always', 'Not now')
     if (answer === 'Always') {
-      await vscode.workspace.getConfiguration('loreMaster').update(UPDATE_ON_MOVE_SETTING, 'always', vscode.ConfigurationTarget.Global)
+      await vscode.workspace.getConfiguration('loregic').update(UPDATE_ON_MOVE_SETTING, 'always', vscode.ConfigurationTarget.Global)
     }
 
     return answer === 'Update' || answer === 'Always'
@@ -127,7 +127,7 @@ export function registerFileMoves (deps: { engine: FileMovesEngine }): vscode.Di
       const work = found ?? []
       for (const each of work) {
         for (const warning of each.plan.warnings) {
-          void vscode.window.showWarningMessage(`LoreMaster: ${warning}`)
+          void vscode.window.showWarningMessage(`loregic: ${warning}`)
         }
         if ((each.plan.renames.length > 0 || each.plan.edits.length > 0) && await ask(each)) {
           await apply(each)

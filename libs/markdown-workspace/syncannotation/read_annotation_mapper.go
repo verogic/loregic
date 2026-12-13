@@ -36,7 +36,7 @@ func Read(content []byte) (Document, error) {
 		}
 	}
 	if closing < 0 {
-		return Document{}, fmt.Errorf("the lore-master annotation opened on line %d is never closed with %q", firstLine, ClosingLine)
+		return Document{}, fmt.Errorf("the loregic annotation opened on line %d is never closed with %q", firstLine, ClosingLine)
 	}
 
 	var fields []Field
@@ -51,10 +51,10 @@ func Read(content []byte) (Document, error) {
 		key, value, isField := strings.Cut(trimmed, ":")
 		key, value = strings.TrimSpace(key), strings.TrimSpace(value)
 		if !isField || key == "" || strings.ContainsAny(key, " \t") {
-			return Document{}, fmt.Errorf("line %d of the lore-master annotation is not \"key: value\": %q", lineNumber, trimmed)
+			return Document{}, fmt.Errorf("line %d of the loregic annotation is not \"key: value\": %q", lineNumber, trimmed)
 		}
 		if slices.ContainsFunc(fields, func(f Field) bool { return f.Key == key }) {
-			return Document{}, fmt.Errorf("line %d of the lore-master annotation repeats the key %q", lineNumber, key)
+			return Document{}, fmt.Errorf("line %d of the loregic annotation repeats the key %q", lineNumber, key)
 		}
 		fields = append(fields, Field{Key: key, Value: value})
 	}
@@ -104,10 +104,10 @@ func annotationFrom(fields []Field) (Annotation, []string, error) {
 			annotation.Generated = field.Value
 		default:
 			annotation.Unknown = append(annotation.Unknown, field)
-			warnings = append(warnings, fmt.Sprintf("the lore-master annotation has an unknown key %q; it is kept as is", field.Key))
+			warnings = append(warnings, fmt.Sprintf("the loregic annotation has an unknown key %q; it is kept as is", field.Key))
 		}
 		if err != nil {
-			return Annotation{}, nil, fmt.Errorf("the lore-master annotation's %q value %q is invalid: %w", field.Key, field.Value, err)
+			return Annotation{}, nil, fmt.Errorf("the loregic annotation's %q value %q is invalid: %w", field.Key, field.Value, err)
 		}
 	}
 

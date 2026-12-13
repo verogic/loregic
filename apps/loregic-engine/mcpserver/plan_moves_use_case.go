@@ -7,10 +7,10 @@ import (
 	"path"
 	"strings"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/documenttree"
-	"lore-master/libs/markdown-workspace/filemoves"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/filemoves"
 )
 
 const planMovesToolName = "plan_moves"

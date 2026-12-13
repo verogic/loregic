@@ -6,11 +6,11 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/github-pages/sitepublish"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/github-pages/sitepublish"
 )
 
 // PublishPages handles pages/publish: the rendered site (see RenderSite) and the git

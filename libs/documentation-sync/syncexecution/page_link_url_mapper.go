@@ -1,6 +1,6 @@
 package syncexecution
 
-import "lore-master/libs/documentation-sync/platformport"
+import "loregic/libs/documentation-sync/platformport"
 
 // withLinkURLs returns a copy of blocks in which every page link whose target page is
 // known carries its URL, and reports whether one is still unknown (its page is created

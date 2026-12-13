@@ -37,7 +37,7 @@ import { TOGGLE_WATCH_COMMAND, WatchMode } from './watch-mode'
 /** A multi-root workspace's `.code-workspace` file is a settings layer; the engine reads it
  *  from this variable (a single folder, or a remote file, has none). */
 function workspaceFileEnvironment (workspaceFile: vscode.Uri | undefined): Record<string, string> | undefined {
-  return workspaceFile?.scheme === 'file' ? { LORE_MASTER_WORKSPACE_FILE: workspaceFile.fsPath } : undefined
+  return workspaceFile?.scheme === 'file' ? { LOREGIC_WORKSPACE_FILE: workspaceFile.fsPath } : undefined
 }
 
 /** Returns the markdown-it extension VS Code's built-in Markdown preview uses to draw Mermaid and D2. */
@@ -46,7 +46,7 @@ export function activate (context: vscode.ExtensionContext): MarkdownItExtension
     binaryPath: resolveEngineBinary({
       platform:       process.platform,
       extensionPath:  context.extensionPath,
-      configuredPath: vscode.workspace.getConfiguration('loreMaster').get<string>('engine.path'),
+      configuredPath: vscode.workspace.getConfiguration('loregic').get<string>('engine.path'),
     }),
     env: workspaceFileEnvironment(vscode.workspace.workspaceFile),
   })
@@ -54,12 +54,12 @@ export function activate (context: vscode.ExtensionContext): MarkdownItExtension
 
   const profileConnections = createConnectionStore(context.secrets, context.globalState)
   const targets = createTargetStore()
-  const output = vscode.window.createOutputChannel('LoreMaster')
+  const output = vscode.window.createOutputChannel('loregic')
   context.subscriptions.push(output)
 
   // Opt in: remember connections in the operating system's keychain, shared by every editor
-  // profile and by the command line (`lore-master-engine auth`).
-  const keychainOn = (): boolean => vscode.workspace.getConfiguration('loreMaster').get<boolean>('credentials.useKeychain', false)
+  // profile and by the command line (`loregic-engine auth`).
+  const keychainOn = (): boolean => vscode.workspace.getConfiguration('loregic').get<boolean>('credentials.useKeychain', false)
   const vault = createEngineVault(engine)
   const keychainError = (error: unknown): void => { output.appendLine(`The keychain could not be used: ${error instanceof Error ? error.message : String(error)}`) }
   const connections = withKeychain(profileConnections, vault, { enabled: keychainOn, onError: keychainError })
@@ -72,7 +72,7 @@ export function activate (context: vscode.ExtensionContext): MarkdownItExtension
   }
   shareWithKeychain()
   context.subscriptions.push(vscode.workspace.onDidChangeConfiguration(event => {
-    if (event.affectsConfiguration('loreMaster.credentials.useKeychain')) {
+    if (event.affectsConfiguration('loregic.credentials.useKeychain')) {
       shareWithKeychain()
     }
   }))
@@ -85,7 +85,7 @@ export function activate (context: vscode.ExtensionContext): MarkdownItExtension
     renderer,
     answerRenderDiagrams({ engine, renderer }),
     registerConfluenceAuth({ store: connections, signIn: () => setUpConnection({ engine, store: connections, ui: createConnectionUI() }) }),
-    // Expose the engine's MCP server so the editor's AI agent knows LoreMaster's rules.
+    // Expose the engine's MCP server so the editor's AI agent knows loregic's rules.
     registerMcpServer(context),
   )
 

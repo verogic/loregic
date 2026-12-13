@@ -1,4 +1,4 @@
-package loremaster.connection
+package loregic.connection
 
 import com.google.gson.Gson
 import com.intellij.credentialStore.CredentialAttributes
@@ -23,6 +23,7 @@ object CredentialVaultClient {
 
     fun forget(baseUrl: String) = PasswordSafe.instance.set(attributes(baseUrl), null)
 
+    // The service keeps the former product name, LoreMaster, so tokens saved before the rename still resolve (#558).
     private fun attributes(baseUrl: String) = CredentialAttributes(generateServiceName("LoreMaster", normaliseAddress(baseUrl)))
 }
 

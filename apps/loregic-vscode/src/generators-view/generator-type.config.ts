@@ -1,6 +1,6 @@
 /** A kind of generator the engine can run, as the sidebar presents it. */
 export interface GeneratorType {
-  /** The `type:` value in loreMaster.generators. */
+  /** The `type:` value in loregic.generators. */
   type:          string
   label:         string
   description:   string

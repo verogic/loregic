@@ -9,7 +9,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 const fixtureWorkspace = "testdata/workspace"

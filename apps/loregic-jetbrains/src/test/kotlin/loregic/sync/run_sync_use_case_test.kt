@@ -1,10 +1,10 @@
-package loremaster.sync
+package loregic.sync
 
-import loremaster.connection.Credential
-import loremaster.connection.CredentialKind
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.projectsettings.readProjectSettings
-import loremaster.testing.FakeConfluenceFixture
+import loregic.connection.Credential
+import loregic.connection.CredentialKind
+import loregic.engineprocess.EngineRpcClient
+import loregic.projectsettings.readProjectSettings
+import loregic.testing.FakeConfluenceFixture
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.test.Test
@@ -15,7 +15,7 @@ import kotlin.test.assertTrue
 /** A whole sync through the real engine against a fake Confluence, driven the way the action drives it. */
 class RunSyncUseCaseTest {
     private fun withEngine(body: (EngineRpcClient) -> Unit) {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) {
             return
         }
@@ -28,13 +28,13 @@ class RunSyncUseCaseTest {
     }
 
     private fun workspace(site: FakeConfluenceFixture): Path {
-        val root = Files.createTempDirectory("lore-master-sync")
+        val root = Files.createTempDirectory("loregic-sync")
         Files.writeString(root.resolve("README.md"), "# Home\n\nSee [setup](setup.md).\n")
         Files.writeString(root.resolve("setup.md"), "# Setup\n")
         Files.createDirectories(root.resolve(".vscode"))
         Files.writeString(
             root.resolve(".vscode/settings.json"),
-            """{ "loreMaster.outputs": [ { "platform": "confluence", "baseUrl": "${site.address}", "space": "ENG",
+            """{ "loregic.outputs": [ { "platform": "confluence", "baseUrl": "${site.address}", "space": "ENG",
                   "parentPageId": "${site.root.id}", "titlePrefix": "ENG" } ] }""",
         )
 

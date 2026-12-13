@@ -1,4 +1,4 @@
-rootProject.name = "lore-master-jetbrains"
+rootProject.name = "loregic-jetbrains"
 
 pluginManagement {
     repositories {

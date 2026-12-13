@@ -1,6 +1,6 @@
 package documenttree
 
-// Convention is one of LoreMaster's documentation rules, described for a person or an
+// Convention is one of loregic's documentation rules, described for a person or an
 // authoring agent. Key is a stable identifier (the nesting rules reuse the Rule values);
 // Summary explains the rule in one sentence.
 type Convention struct {
@@ -8,7 +8,7 @@ type Convention struct {
 	Summary string `json:"summary"`
 }
 
-// NestingConventions describes, in the order the policy applies them, how LoreMaster
+// NestingConventions describes, in the order the policy applies them, how loregic
 // decides a page's parent, followed by how it titles pages. It is the single human-facing
 // description of these rules; NestingPolicy in this package is what enforces them, so the
 // two are meant to be read and changed together. Anything that teaches an author the
@@ -17,7 +17,7 @@ func NestingConventions() []Convention {
 	return []Convention{
 		{
 			Key:     string(RuleExplicitParent),
-			Summary: "A `parent:` line in the file's `<!-- lore-master ... -->` annotation block wins (not YAML front matter, which is ignored): it names another synced document — a path relative to this file, or absolute from the workspace root with a leading `/` — matched case-insensitively. If it names no synced document, or the document itself, the next rule applies.",
+			Summary: "A `parent:` line in the file's `<!-- loregic ... -->` annotation block wins (not YAML front matter, which is ignored): it names another synced document — a path relative to this file, or absolute from the workspace root with a leading `/` — matched case-insensitively. If it names no synced document, or the document itself, the next rule applies.",
 		},
 		{
 			Key:     string(RuleDottedName),
@@ -33,7 +33,7 @@ func NestingConventions() []Convention {
 		},
 		{
 			Key:     "title",
-			Summary: "A page's title is its first `# H1`; a `title:` line in the `<!-- lore-master ... -->` annotation block overrides it (not YAML front matter, which is ignored); with no H1, the file name is used.",
+			Summary: "A page's title is its first `# H1`; a `title:` line in the `<!-- loregic ... -->` annotation block overrides it (not YAML front matter, which is ignored); with no H1, the file name is used.",
 		},
 		{
 			Key:     "title-prefix",

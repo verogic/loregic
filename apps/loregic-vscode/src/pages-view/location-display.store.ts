@@ -6,7 +6,7 @@ export interface DisplayMemento {
   update (key: string, value: unknown): PromiseLike<void>
 }
 
-const KEY = 'loreMaster.locationDisplay'
+const KEY = 'loregic.locationDisplay'
 
 /**
  * How each location of the Sync view (Local, and every storage) is shown: whether its pages are named by title or file name,

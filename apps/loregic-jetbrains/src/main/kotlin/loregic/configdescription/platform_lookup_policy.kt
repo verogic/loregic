@@ -1,4 +1,4 @@
-package loremaster.configdescription
+package loregic.configdescription
 
 /** The platform an output uses, or null for one this plugin's engine does not describe. */
 fun ConfigDescription.platformOf(platformId: String): PlatformDescriptor? = platforms.firstOrNull { it.id == platformId }

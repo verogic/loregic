@@ -7,7 +7,7 @@ import (
 	"slices"
 	"testing"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // The extension contributes the settings the Settings UI shows; this loader reads them.

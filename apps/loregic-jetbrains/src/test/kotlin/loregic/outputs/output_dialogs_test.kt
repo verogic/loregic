@@ -1,22 +1,22 @@
-package loremaster.outputs
+package loregic.outputs
 
 import com.intellij.openapi.actionSystem.ActionManager
 import com.intellij.testFramework.PlatformTestUtil
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import loremaster.configdescription.ConfigDescription
-import loremaster.configdescription.PlatformDescriptor
-import loremaster.connection.Credential
-import loremaster.connection.CredentialKind
-import loremaster.connection.openSession
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.testing.FakeConfluenceFixture
+import loregic.configdescription.ConfigDescription
+import loregic.configdescription.PlatformDescriptor
+import loregic.connection.Credential
+import loregic.connection.CredentialKind
+import loregic.connection.openSession
+import loregic.engineprocess.EngineRpcClient
+import loregic.testing.FakeConfluenceFixture
 import java.nio.file.Files
 import java.nio.file.Path
 
 /** The picker dialogs built in a headless IDE; the parent browser against the real engine and a fake Confluence. */
 class OutputDialogsTest : BasePlatformTestCase() {
     fun `test the add output action is registered and its dialog builds`() {
-        assertTrue(ActionManager.getInstance().getAction("loremaster.addOutput") is AddOutputHandler)
+        assertTrue(ActionManager.getInstance().getAction("loregic.addOutput") is AddOutputHandler)
 
         val engine = EngineRpcClient(java.io.ByteArrayInputStream(ByteArray(0)), java.io.ByteArrayOutputStream())
         val description = ConfigDescription(platforms = listOf(PlatformDescriptor(id = "site", label = "Site")))
@@ -31,7 +31,7 @@ class OutputDialogsTest : BasePlatformTestCase() {
     }
 
     fun `test the parent browser starts at the home page's children and defaults to the home page`() {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) return
         FakeConfluenceFixture().use { site ->
             site.addPage("ENG", site.root.id, "Guides")
@@ -62,12 +62,12 @@ class OutputDialogsTest : BasePlatformTestCase() {
     }
 
     fun `test the dialog draws the fields of whichever platform the engine describes`() {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) return
         val process = ProcessBuilder(binary.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start()
         try {
             EngineRpcClient(process.inputStream, process.outputStream).use { engine ->
-                val dialog = AddOutputDialogComponent(project, engine, loremaster.configdescription.describeConfig(engine))
+                val dialog = AddOutputDialogComponent(project, engine, loregic.configdescription.describeConfig(engine))
                 try {
                     dialog.choosePlatform("confluence")
                     assertTrue(dialog.fieldKeys.containsAll(listOf("name", "baseUrl", "space", "parentPageId", "titlePrefix", "direction", "roots")))

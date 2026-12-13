@@ -13,13 +13,13 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 func connect(t *testing.T) *jsonrpc2.Conn {
 	t.Helper()
-	t.Setenv("LORE_MASTER_USER_SETTINGS", filepath.Join(t.TempDir(), "none.json"))
+	t.Setenv("LOREGIC_USER_SETTINGS", filepath.Join(t.TempDir(), "none.json"))
 	engineEnd, editorEnd := net.Pipe()
 	go func() {
 		_ = rpcserver.Serve(context.Background(), engineEnd, rpcserver.Methods{
@@ -93,7 +93,7 @@ func TestTheFirstSyncWizardRoundTrip(t *testing.T) {
 		t.Fatalf("saved: %+v", saved)
 	}
 	content, _ := os.ReadFile(filepath.Join(root, ".vscode", "settings.json"))
-	if !strings.Contains(string(content), `"loreMaster.outputs"`) {
+	if !strings.Contains(string(content), `"loregic.outputs"`) {
 		t.Fatalf("a new workspace is configured in the editor's settings:\n%s", content)
 	}
 	if _, err := os.Stat(filepath.Join(root, ".lore-master.yaml")); err == nil {
@@ -106,7 +106,7 @@ func TestSavingKeepsTheAuthorsComments(t *testing.T) {
 	file := settingsFile(t, root, `{
   // Our handbook goes to the ENG space.
   "editor.tabSize": 2,
-  "loreMaster.outputs": [
+  "loregic.outputs": [
     { "platform": "confluence", "baseUrl": "https://acme.atlassian.net/wiki", "space": "ENG", /* the team space */ "parentPageId": "98306", "titlePrefix": "ENG" }
   ]
 }
@@ -134,12 +134,12 @@ func TestBadSettingsAreRefusedWithTheReason(t *testing.T) {
 		t.Fatal("nothing is written when refused")
 	}
 
-	settingsFile(t, root, `{ "loreMaster.outputs": [ { "platform": "confluence", "apiToken": "abc" } ] }`)
+	settingsFile(t, root, `{ "loregic.outputs": [ { "platform": "confluence", "apiToken": "abc" } ] }`)
 	if err := conn.Call(context.Background(), rpcprotocol.MethodSettingsRead, rpcprotocol.SettingsReadParams{WorkspaceRoot: root}, nil); code(err) != rpcprotocol.CodeInvalidSettings {
 		t.Fatalf("a secret in the file: %v", err)
 	}
 
-	settingsFile(t, root, `{ "loreMaster.outputs": [ { "platform": "confluence", "baseUrl": "https://acme.atlassian.net/wiki", "space": "ENG", "parentPageId": "1", "titlePrefix": "ENG", "linkMode": "rainbow" } ] }`)
+	settingsFile(t, root, `{ "loregic.outputs": [ { "platform": "confluence", "baseUrl": "https://acme.atlassian.net/wiki", "space": "ENG", "parentPageId": "1", "titlePrefix": "ENG", "linkMode": "rainbow" } ] }`)
 	if err := conn.Call(context.Background(), rpcprotocol.MethodSettingsRead, rpcprotocol.SettingsReadParams{WorkspaceRoot: root}, nil); code(err) != rpcprotocol.CodeInvalidSettings || !strings.Contains(err.Error(), `linkMode "rainbow" is not one of title, id`) {
 		t.Fatalf("a bad value names itself: %v", err)
 	}
@@ -173,9 +173,9 @@ func TestAGitHubPagesOutputKeepsItsRepoAndBranchThroughASave(t *testing.T) {
 func TestTheDiscoveryScopeSurvivesAReadAndSave(t *testing.T) {
 	conn, root := connect(t), t.TempDir()
 	settingsFile(t, root, `{
-  "loreMaster.skipGitignored": false,
-  "loreMaster.ignore": ["drafts/**"],
-  "loreMaster.outputs": [ `+confluenceOutputJSON+` ]
+  "loregic.skipGitignored": false,
+  "loregic.ignore": ["drafts/**"],
+  "loregic.outputs": [ `+confluenceOutputJSON+` ]
 }`)
 
 	loaded := read(t, conn, root).Settings
@@ -196,8 +196,8 @@ func TestTheDiscoveryScopeSurvivesAReadAndSave(t *testing.T) {
 func TestGeneratorsSurviveAReadAndSave(t *testing.T) {
 	conn, root := connect(t), t.TempDir()
 	settingsFile(t, root, `{
-  "loreMaster.generators": [ { "type": "test-results", "input": ["ci/"], "output": "docs/tests", "title": "CI results" } ],
-  "loreMaster.outputs": [ `+confluenceOutputJSON+` ]
+  "loregic.generators": [ { "type": "test-results", "input": ["ci/"], "output": "docs/tests", "title": "CI results" } ],
+  "loregic.outputs": [ `+confluenceOutputJSON+` ]
 }`)
 
 	loaded := read(t, conn, root).Settings
@@ -217,7 +217,7 @@ func TestGeneratorsSurviveAReadAndSave(t *testing.T) {
 
 func TestAnOutputsIncludeAndExcludeListsSurviveReadAndSave(t *testing.T) {
 	root := t.TempDir()
-	file := settingsFile(t, root, `{ "loreMaster.outputs": [ { "platform": "confluence", "baseUrl": "https://acme.atlassian.net/wiki", "space": "ENG", "parentPageId": "1", "titlePrefix": "ENG", "include": ["docs/keep.md"], "exclude": ["drafts/"] } ] }`)
+	file := settingsFile(t, root, `{ "loregic.outputs": [ { "platform": "confluence", "baseUrl": "https://acme.atlassian.net/wiki", "space": "ENG", "parentPageId": "1", "titlePrefix": "ENG", "include": ["docs/keep.md"], "exclude": ["drafts/"] } ] }`)
 	conn := connect(t)
 
 	result := read(t, conn, root)

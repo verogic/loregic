@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/libs/documentation-sync/syncexecution"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/documentation-sync/syncexecution"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 // fileReader reads workspace files by their workspace-relative path, and never outside

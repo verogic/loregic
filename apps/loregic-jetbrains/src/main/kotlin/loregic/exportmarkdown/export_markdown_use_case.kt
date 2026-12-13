@@ -1,6 +1,6 @@
-package loremaster.exportmarkdown
+package loregic.exportmarkdown
 
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.util.concurrent.TimeUnit
 
 private const val EXPORT_TIMEOUT_SECONDS = 120L

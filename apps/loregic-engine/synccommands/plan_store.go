@@ -5,12 +5,12 @@ import (
 	"encoding/hex"
 	"sync"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/libs/documentation-sync/confluenceplatform"
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/syncexecution"
-	"lore-master/libs/documentation-sync/syncplanning"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/libs/documentation-sync/confluenceplatform"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/syncexecution"
+	"loregic/libs/documentation-sync/syncplanning"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // keptPlans is how many unexecuted plans the engine remembers; the oldest goes first.
@@ -28,7 +28,7 @@ type storedPlan struct {
 	prepared  syncexecution.Prepared
 	// template is the layout every page is put in; empty for the platform's own.
 	template confluenceplatform.Template
-	// state says where the pages' sync state is recorded (lore-master.json) and what the
+	// state says where the pages' sync state is recorded (loregic.json) and what the
 	// files carried before the sync, so the write-back migrates it.
 	state syncexecution.StateTarget
 }

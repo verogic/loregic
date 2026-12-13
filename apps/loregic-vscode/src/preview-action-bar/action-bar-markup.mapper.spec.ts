@@ -7,16 +7,16 @@ describe('actionBarMarkup', () => {
       pages: [{ storage: 'Docs', pageTitle: 'Team: Guide', status: 'local-changes' }, { storage: 'Site', pageTitle: 'Guide' }],
     })
 
-    expect(html).toContain('loremaster-chip-local-changes">Local changes')
-    expect(html.match(/loremaster-bar-page"/g)).toHaveLength(2)
-    expect(html.match(/loremaster-chip /g)).toHaveLength(1)
+    expect(html).toContain('loregic-chip-local-changes">Local changes')
+    expect(html.match(/loregic-bar-page"/g)).toHaveLength(2)
+    expect(html.match(/loregic-chip /g)).toHaveLength(1)
   })
 
   it('always carries the Export link and a switch for each addition', () => {
     const html = actionBarMarkup('file:///a%20b.md', { state: 'checking' })
 
     expect(html).toContain('Checking the sync status')
-    expect(html).toContain('href="loremaster-action:/export?document=file%3A%2F%2F%2Fa%2520b.md"')
+    expect(html).toContain('href="loregic-action:/export?document=file%3A%2F%2F%2Fa%2520b.md"')
     for (const toggle of TOGGLES) {
       expect(html).toContain(`data-toggle="${toggle.key}"`)
     }

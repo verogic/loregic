@@ -7,7 +7,7 @@ import (
 	"reflect"
 	"testing"
 
-	"lore-master/libs/documentation-sync/configcatalog"
+	"loregic/libs/documentation-sync/configcatalog"
 )
 
 // The VS Code tests describe the configuration from a copy of the catalog, so they test against what

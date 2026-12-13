@@ -14,20 +14,20 @@ export function createSyncUI (output: vscode.OutputChannel): SyncUI {
     async pickConnection (connections: ConnectionMeta[]) {
       const picked = await vscode.window.showQuickPick(
         connections.map(meta => ({ label: meta.baseUrl, description: meta.displayName, meta })),
-        { title: 'LoreMaster: connection', placeHolder: 'Which site?' },
+        { title: 'loregic: connection', placeHolder: 'Which site?' },
       )
 
       return picked?.meta
     },
 
     async noConnections () {
-      await vscode.window.showInformationMessage('LoreMaster: no connection yet — run "LoreMaster: Add Connection" first.')
+      await vscode.window.showInformationMessage('loregic: no connection yet — run "loregic: Add Connection" first.')
     },
 
     async pickStorageTypes (platforms: PlatformDescriptor[]) {
       const picked = await vscode.window.showQuickPick(
         platforms.map(platform => ({ label: platform.label, description: platform.description, value: platform.id })),
-        { title: 'LoreMaster: where to sync', placeHolder: 'Choose one or more storages', canPickMany: true },
+        { title: 'loregic: where to sync', placeHolder: 'Choose one or more storages', canPickMany: true },
       )
 
       return picked?.map(item => item.value)
@@ -36,7 +36,7 @@ export function createSyncUI (output: vscode.OutputChannel): SyncUI {
     async pickOutputs (choices: OutputChoice[]) {
       const picked = await vscode.window.showQuickPick(
         choices.map(choice => ({ label: choice.label, description: choice.detail, index: choice.index, picked: true })),
-        { title: 'LoreMaster: sync to', placeHolder: 'Choose the storages to sync', canPickMany: true },
+        { title: 'loregic: sync to', placeHolder: 'Choose the storages to sync', canPickMany: true },
       )
 
       return picked?.map(item => item.index)
@@ -46,7 +46,7 @@ export function createSyncUI (output: vscode.OutputChannel): SyncUI {
       if (field.type === 'choice') {
         const picked = await vscode.window.showQuickPick(
           (field.choices ?? []).map(choice => ({ label: choice.label, description: choice.help, value: choice.value })),
-          { title: `LoreMaster: ${field.label}`, placeHolder: field.help },
+          { title: `loregic: ${field.label}`, placeHolder: field.help },
         )
 
         return picked?.value
@@ -54,7 +54,7 @@ export function createSyncUI (output: vscode.OutputChannel): SyncUI {
       const pattern = field.pattern === undefined ? undefined : new RegExp(field.pattern)
 
       return vscode.window.showInputBox({
-        title:         `LoreMaster: ${field.label}`,
+        title:         `loregic: ${field.label}`,
         prompt:        field.help,
         placeHolder:   field.placeholder ?? field.default,
         value:         initial ?? '',
@@ -69,7 +69,7 @@ export function createSyncUI (output: vscode.OutputChannel): SyncUI {
           { label: '$(list-unordered) Show details', value: 'details' },
           { label: '$(x) Cancel', value: 'cancel' },
         ],
-        { title: 'LoreMaster: sync', placeHolder: 'Run the sync, or look at the plan first' },
+        { title: 'loregic: sync', placeHolder: 'Run the sync, or look at the plan first' },
       )
 
       return (picked?.value ?? 'cancel') as 'cancel' | 'details' | 'run'
@@ -84,7 +84,7 @@ export function createSyncUI (output: vscode.OutputChannel): SyncUI {
     },
 
     async showErrors (errors: string[]) {
-      await vscode.window.showErrorMessage(`LoreMaster: the plan has ${errors.length} error(s) and cannot run. See the LoreMaster output.`)
+      await vscode.window.showErrorMessage(`loregic: the plan has ${errors.length} error(s) and cannot run. See the loregic output.`)
       output.show(true)
     },
 
@@ -109,11 +109,11 @@ export function createSyncUI (output: vscode.OutputChannel): SyncUI {
     },
 
     async error (message: string) {
-      await vscode.window.showErrorMessage(`LoreMaster: ${message}`)
+      await vscode.window.showErrorMessage(`loregic: ${message}`)
     },
 
     offerRollback (journalId: string) {
-      void Promise.resolve(vscode.window.showInformationMessage('LoreMaster: synced. Something in the wrong place? This sync can be undone.', 'Roll back')).then(answer => {
+      void Promise.resolve(vscode.window.showInformationMessage('loregic: synced. Something in the wrong place? This sync can be undone.', 'Roll back')).then(answer => {
         if (answer === 'Roll back') {
           return vscode.commands.executeCommand(ROLLBACK_SYNC_COMMAND, journalId)
         }

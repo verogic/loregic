@@ -3,9 +3,9 @@ package exportcommands
 import (
 	"context"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/markdown-export/documentexport"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/markdown-export/documentexport"
 )
 
 // ListFormats handles export/formats.

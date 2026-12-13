@@ -1,4 +1,4 @@
-package loremaster.syncview
+package loregic.syncview
 
 import com.intellij.openapi.components.PersistentStateComponent
 import com.intellij.openapi.components.Service
@@ -34,7 +34,8 @@ class LocationDisplayState {
     var choices: MutableMap<String, String> = mutableMapOf()
 }
 
-/** Each location of the Sync view remembers its own display choices, for this project. */
+/** Each location of the Sync view remembers its own display choices, for this project.
+ * The state name keeps the former product name, LoreMaster, so choices saved before the rename load (#558). */
 @Service(Service.Level.PROJECT)
 @State(name = "LoreMasterSyncView", storages = [Storage(StoragePathMacros.WORKSPACE_FILE)])
 class LocationDisplayStore : PersistentStateComponent<LocationDisplayState> {

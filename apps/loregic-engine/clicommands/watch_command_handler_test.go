@@ -11,10 +11,10 @@ import (
 	"testing"
 	"time"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/apps/loregic-engine/watchcommands"
-	"lore-master/libs/documentation-sync/settingsfixture"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/watchcommands"
+	"loregic/libs/documentation-sync/settingsfixture"
 )
 
 const watchedSettings = `version: 1
@@ -30,7 +30,7 @@ generators:
 
 // settingsFixture is the name a test gives the project's configuration among its files: described as YAML, written as the
 // editor's .vscode/settings.json.
-const settingsFixture = "loreMaster-settings.yaml"
+const settingsFixture = "loregic-settings.yaml"
 
 func watchedWorkspace(t *testing.T) string {
 	t.Helper()
@@ -229,7 +229,7 @@ func TestOurOwnWritesAreNotTakenForTheNextChange(t *testing.T) {
 	double := syncEngine(changes, written)
 	// A sync writes the annotation back into the page it synced.
 	double.answer(rpcprotocol.MethodSyncExecute, func(rpcserver.Call) (any, error) {
-		edit(t, root, "docs/guide.md", "<!-- lore-master\npageId: 1\n-->\n# Guide\n\nMore.\n")
+		edit(t, root, "docs/guide.md", "<!-- loregic\npageId: 1\n-->\n# Guide\n\nMore.\n")
 
 		return written, nil
 	})

@@ -58,7 +58,7 @@ describe('LocationDisplayStore', () => {
 
 describe('rowContext', () => {
   it('names the kind of row and how it is shown, one word each, for the menus', () => {
-    expect(rowContext('loreMasterStorage', { label: 'fileName', view: 'flat', excluded: 'hidden' })).toBe('loreMasterStorage label-fileName view-flat ignored-hidden')
-    expect(rowContext('loreMasterLocal', defaults)).toBe('loreMasterLocal label-title view-storage ignored-faded')
+    expect(rowContext('loregicStorage', { label: 'fileName', view: 'flat', excluded: 'hidden' })).toBe('loregicStorage label-fileName view-flat ignored-hidden')
+    expect(rowContext('loregicLocal', defaults)).toBe('loregicLocal label-title view-storage ignored-faded')
   })
 })

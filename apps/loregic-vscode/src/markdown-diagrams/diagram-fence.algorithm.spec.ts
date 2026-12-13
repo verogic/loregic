@@ -44,7 +44,7 @@ describe('addDiagramFences', () => {
 
     const html = render(md, token('mermaid', 'graph TD\n  A-->B & C'))
 
-    expect(html).toBe('<pre class="loremaster-diagram loremaster-mermaid" data-line="3">graph TD\n  A--&gt;B &amp; C</pre>\n')
+    expect(html).toBe('<pre class="loregic-diagram loregic-mermaid" data-line="3">graph TD\n  A--&gt;B &amp; C</pre>\n')
   })
 
   it('does not ask the engine for a mermaid diagram', () => {
@@ -64,7 +64,7 @@ describe('addDiagramFences', () => {
 
     const html = render(md, token('d2', 'a -> b'))
 
-    expect(html).toBe('<div class="loremaster-diagram loremaster-d2" data-line="3"><svg>x</svg></div>\n')
+    expect(html).toBe('<div class="loregic-diagram loregic-d2" data-line="3"><svg>x</svg></div>\n')
     expect(known.asked).toEqual(['a -> b'])
   })
 
@@ -86,7 +86,7 @@ describe('addDiagramFences', () => {
     const { md } = markdown()
     addDiagramFences(md, drawings({ state: 'drawn', svg: '<svg/>' }), { mermaid: true })
 
-    expect(render(md, token('  D2 title=x', 'a'))).toContain('loremaster-d2')
+    expect(render(md, token('  D2 title=x', 'a'))).toContain('loregic-d2')
   })
 
   it('leaves mermaid to VS Code when it draws Mermaid itself, and still draws d2', () => {
@@ -95,7 +95,7 @@ describe('addDiagramFences', () => {
 
     expect(render(md, token('mermaid', 'graph TD'))).toBe('<pre>plain</pre>')
     expect(fallbackCalls).toEqual(['mermaid'])
-    expect(render(md, token('d2', 'a'))).toContain('loremaster-d2')
+    expect(render(md, token('d2', 'a'))).toContain('loregic-d2')
   })
 
   it('hands every other fence to the rule it replaced', () => {

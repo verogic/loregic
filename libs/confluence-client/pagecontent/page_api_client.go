@@ -8,8 +8,8 @@ import (
 	"net/url"
 	"strings"
 
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // listPageSize asks for large pages; the server may clamp it.

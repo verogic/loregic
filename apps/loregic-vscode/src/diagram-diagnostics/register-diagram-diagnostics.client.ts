@@ -4,7 +4,7 @@ import type { CheckedLanguage } from './diagram-fence.contract'
 import { locateDiagramFences } from './locate-diagram-fences.algorithm'
 
 /** The setting that turns the checks off. */
-export const DIAGRAM_DIAGNOSTICS_SETTING = 'loreMaster.diagrams.diagnostics'
+export const DIAGRAM_DIAGNOSTICS_SETTING = 'loregic.diagrams.diagnostics'
 
 /** How long to wait after the last keystroke before D2 is checked again. */
 const TYPING_PAUSE_MS = 500
@@ -24,7 +24,7 @@ export interface DiagramDiagnosticsDeps {
  * starts a browser for it, and is left out with a note in the output when the machine has none.
  */
 export function registerDiagramDiagnostics (deps: DiagramDiagnosticsDeps): vscode.Disposable {
-  const collection = vscode.languages.createDiagnosticCollection('LoreMaster diagrams')
+  const collection = vscode.languages.createDiagnosticCollection('loregic diagrams')
   const cache: CheckCache = new Map()
   const timers = new Map<string, ReturnType<typeof setTimeout>>()
   let said = false
@@ -45,7 +45,7 @@ export function registerDiagramDiagnostics (deps: DiagramDiagnosticsDeps): vscod
         const line = Math.min(finding.line, document.lineCount - 1)
         const range = new vscode.Range(line, finding.column, line, document.lineAt(line).text.length)
         const diagnostic = new vscode.Diagnostic(range, finding.message, vscode.DiagnosticSeverity.Error)
-        diagnostic.source = finding.language === 'd2' ? 'LoreMaster (D2)' : 'LoreMaster (Mermaid)'
+        diagnostic.source = finding.language === 'd2' ? 'loregic (D2)' : 'loregic (Mermaid)'
 
         return diagnostic
       }))

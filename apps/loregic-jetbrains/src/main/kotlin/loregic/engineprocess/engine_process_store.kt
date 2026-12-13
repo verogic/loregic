@@ -1,20 +1,20 @@
-package loremaster.engineprocess
+package loregic.engineprocess
 
 import com.google.gson.JsonElement
 import com.intellij.ide.plugins.PluginManagerCore
 import com.intellij.openapi.Disposable
 import com.intellij.openapi.components.Service
 import com.intellij.openapi.extensions.PluginId
-import loremaster.pluginsettings.PluginSettingsStore
+import loregic.pluginsettings.PluginSettingsStore
 import java.nio.file.Files
 import java.nio.file.Path
 import java.util.concurrent.CopyOnWriteArrayList
 
 /** The id in plugin.xml. */
-const val PLUGIN_ID = "app.loremaster.jetbrains"
+const val PLUGIN_ID = "app.loregic.jetbrains"
 
 /** The environment variable that points at a locally built engine, for development. */
-const val ENGINE_PATH_VARIABLE = "LORE_MASTER_ENGINE"
+const val ENGINE_PATH_VARIABLE = "LOREGIC_ENGINE"
 
 /**
  * Owns the one engine process of the IDE: started on first use, restarted if it has died, killed when the IDE
@@ -66,7 +66,7 @@ class EngineProcessStore : Disposable {
 
     private fun locateBinary(): Path {
         val pluginPath = PluginManagerCore.getPlugin(PluginId.getId(PLUGIN_ID))?.pluginPath
-            ?: error("the LoreMaster plugin is not installed")
+            ?: error("the loregic plugin is not installed")
 
         return resolveEngineBinary(enginePlatform(System.getProperty("os.name"), System.getProperty("os.arch")), pluginPath, PluginSettingsStore.current().enginePath.ifBlank { System.getenv(ENGINE_PATH_VARIABLE) })
     }

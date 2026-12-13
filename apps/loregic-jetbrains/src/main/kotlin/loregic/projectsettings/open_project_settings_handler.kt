@@ -1,4 +1,4 @@
-package loremaster.projectsettings
+package loregic.projectsettings
 
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.AnActionEvent
@@ -10,7 +10,7 @@ import java.nio.file.Files
 import java.nio.file.Path
 
 /**
- * "LoreMaster: Open Project Settings": the project's `.vscode/settings.json`. The engine reads the `loreMaster.*` keys there
+ * "loregic: Open Project Settings": the project's `.vscode/settings.json`. The engine reads the `loregic.*` keys there
  * (outputs, ignore, generators, ...), the same file VS Code uses, so a team can mix both editors. Created as `{}` when missing.
  */
 class OpenProjectSettingsHandler : AnAction() {

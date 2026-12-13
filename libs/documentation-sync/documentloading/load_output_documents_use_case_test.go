@@ -7,8 +7,8 @@ import (
 	"slices"
 	"testing"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 func workspaceWith(t *testing.T, files map[string]string) string {

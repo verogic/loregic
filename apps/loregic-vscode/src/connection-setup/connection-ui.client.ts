@@ -9,7 +9,7 @@ export function createConnectionUI (): ConnectionUI {
     async pickPlatform (platforms) {
       const picked = await vscode.window.showQuickPick(
         platforms.map(platform => ({ label: platform.label, description: platform.description, platform })),
-        { title: 'LoreMaster: add a connection', placeHolder: 'Which platform?' },
+        { title: 'loregic: add a connection', placeHolder: 'Which platform?' },
       )
 
       return picked?.platform
@@ -17,7 +17,7 @@ export function createConnectionUI (): ConnectionUI {
 
     promptBaseUrl (site) {
       return Promise.resolve(vscode.window.showInputBox({
-        title:          `LoreMaster: add a connection to ${site.platform}`,
+        title:          `loregic: add a connection to ${site.platform}`,
         prompt:         site.help ?? site.label,
         placeHolder:    site.placeholder,
         ignoreFocusOut: true,
@@ -27,7 +27,7 @@ export function createConnectionUI (): ConnectionUI {
     async pickAuthMethod (methods) {
       const picked = await vscode.window.showQuickPick(
         methods.map(method => ({ label: method.label, description: method.help, method })),
-        { title: 'LoreMaster: sign-in method', placeHolder: 'How do you sign in?' },
+        { title: 'loregic: sign-in method', placeHolder: 'How do you sign in?' },
       )
 
       return picked?.method
@@ -42,7 +42,7 @@ export function createConnectionUI (): ConnectionUI {
     },
 
     async showConnected (meta: ConnectionMeta) {
-      await vscode.window.showInformationMessage(`LoreMaster: connected to ${meta.baseUrl} as ${meta.displayName}.`)
+      await vscode.window.showInformationMessage(`loregic: connected to ${meta.baseUrl} as ${meta.displayName}.`)
     },
   }
 }
@@ -51,7 +51,7 @@ export function createConnectionUI (): ConnectionUI {
 async function askFields (method: CredentialKindDescriptor): Promise<Credential | undefined> {
   const answers: Record<string, string> = {}
   for (const field of method.fields) {
-    const answer = await vscode.window.showInputBox({ title: `LoreMaster: ${method.label}`, prompt: field.label, password: field.secret === true, ignoreFocusOut: true })
+    const answer = await vscode.window.showInputBox({ title: `loregic: ${method.label}`, prompt: field.label, password: field.secret === true, ignoreFocusOut: true })
     if (answer === undefined) {
       return undefined
     }

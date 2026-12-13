@@ -7,20 +7,20 @@ import (
 	"path/filepath"
 	"time"
 
-	"lore-master/apps/loregic-engine/diagramrouting"
-	"lore-master/apps/loregic-engine/hostbridge"
-	"lore-master/apps/loregic-engine/mermaidrendering"
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/apps/loregic-engine/sessionlifecycle"
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/syncexecution"
-	"lore-master/libs/documentation-sync/syncjournal"
+	"loregic/apps/loregic-engine/diagramrouting"
+	"loregic/apps/loregic-engine/hostbridge"
+	"loregic/apps/loregic-engine/mermaidrendering"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/sessionlifecycle"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/syncexecution"
+	"loregic/libs/documentation-sync/syncjournal"
 )
 
 // mermaidRendererVariable set to "editor" makes the editor draw Mermaid even when the engine could
 // do it in a browser of its own.
-const mermaidRendererVariable = "LORE_MASTER_MERMAID"
+const mermaidRendererVariable = "LOREGIC_MERMAID"
 
 // ExecuteSync handles sync/execute: carry the plan out, then write the annotations
 // back. A cancelled sync stops between pages and still reports, and still writes back

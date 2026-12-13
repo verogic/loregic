@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 func page(path string, body string) generatedfile.File {

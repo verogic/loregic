@@ -78,17 +78,17 @@ function hostOf (baseUrl: string): string {
   }
 }
 
-/** The settings as the `loreMaster.*` keys a settings file or `--settings` takes. */
+/** The settings as the `loregic.*` keys a settings file or `--settings` takes. */
 function settingsJson (settings: Settings): string {
-  const keys: Record<string, unknown> = { 'loreMaster.outputs': settings.outputs }
+  const keys: Record<string, unknown> = { 'loregic.outputs': settings.outputs }
   if (settings.generators && settings.generators.length > 0) {
-    keys['loreMaster.generators'] = settings.generators
+    keys['loregic.generators'] = settings.generators
   }
   if (settings.ignore && settings.ignore.length > 0) {
-    keys['loreMaster.ignore'] = settings.ignore
+    keys['loregic.ignore'] = settings.ignore
   }
   if (settings.skipGitignored !== undefined) {
-    keys['loreMaster.skipGitignored'] = settings.skipGitignored
+    keys['loregic.skipGitignored'] = settings.skipGitignored
   }
 
   return JSON.stringify(keys, undefined, 2)

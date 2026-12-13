@@ -1,6 +1,6 @@
-package loremaster.sync
+package loregic.sync
 
-import loremaster.projectsettings.OutputSettings
+import loregic.projectsettings.OutputSettings
 
 /** Which outputs a sync is for. */
 sealed interface SyncTarget {
@@ -29,7 +29,7 @@ sealed interface SyncSelection {
 /** The outputs a sync of [target] runs for, out of the [syncable] ones. */
 fun selectOutputs(target: SyncTarget, syncable: List<IndexedValue<OutputSettings>>): SyncSelection = when {
     syncable.isEmpty() ->
-        SyncSelection.Nothing("No output is ready to sync. Add one (Add Sync Storage) or edit loreMaster.outputs (LoreMaster Config).")
+        SyncSelection.Nothing("No output is ready to sync. Add one (Add Sync Storage) or edit loregic.outputs (loregic Config).")
     target is SyncTarget.All -> SyncSelection.Run(syncable)
     target is SyncTarget.Only -> syncable.filter { it.index in target.indices }.let {
         if (it.isEmpty()) SyncSelection.Nothing("That storage is not ready to sync yet: fill in what it is missing (Edit Storage).") else SyncSelection.Run(it)

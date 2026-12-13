@@ -21,7 +21,7 @@ function marked (token: LinkToken, documentPath: string, targets: LinkTargets): 
   const problem = target === undefined ? undefined : problemOf(target, documentPath, targets)
   if (target === undefined || problem === undefined) { return token }
   const copy: LinkToken = Object.assign(Object.create(Object.getPrototypeOf(token) as object) as LinkToken, token, { attrs: token.attrs?.map(pair => [...pair]) ?? null })
-  copy.attrJoin('class', `loremaster-link-${problem}`)
+  copy.attrJoin('class', `loregic-link-${problem}`)
   const shown = relative(dirname(documentPath), target)
   copy.attrSet('title', TITLES[problem](shown))
 

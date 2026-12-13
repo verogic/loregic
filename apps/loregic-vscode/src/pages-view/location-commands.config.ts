@@ -5,15 +5,15 @@ import type { DisplayOptions } from './page-tree.contract'
  * display ones sets one choice for the row it was invoked on; the menus offer the other choice for what the row shows now.
  */
 export const DISPLAY_COMMANDS: Record<string, Partial<DisplayOptions>> = {
-  'loreMaster.showPageTitles': { label: 'title' },
-  'loreMaster.showFileNames':  { label: 'fileName' },
-  'loreMaster.viewTree':       { view: 'storage' },
-  'loreMaster.viewFlat':       { view: 'flat' },
-  'loreMaster.viewRepository': { view: 'repo' },
-  'loreMaster.showIgnored':    { excluded: 'faded' },
-  'loreMaster.hideIgnored':    { excluded: 'hidden' },
+  'loregic.showPageTitles': { label: 'title' },
+  'loregic.showFileNames':  { label: 'fileName' },
+  'loregic.viewTree':       { view: 'storage' },
+  'loregic.viewFlat':       { view: 'flat' },
+  'loregic.viewRepository': { view: 'repo' },
+  'loregic.showIgnored':    { excluded: 'faded' },
+  'loregic.hideIgnored':    { excluded: 'hidden' },
 }
 
-export const REFRESH_STORAGE_COMMAND = 'loreMaster.refreshStorage'
-export const SYNC_STORAGE_COMMAND = 'loreMaster.syncStorage'
-export const GENERATE_AND_SYNC_STORAGE_COMMAND = 'loreMaster.generateAndSyncStorage'
+export const REFRESH_STORAGE_COMMAND = 'loregic.refreshStorage'
+export const SYNC_STORAGE_COMMAND = 'loregic.syncStorage'
+export const GENERATE_AND_SYNC_STORAGE_COMMAND = 'loregic.generateAndSyncStorage'

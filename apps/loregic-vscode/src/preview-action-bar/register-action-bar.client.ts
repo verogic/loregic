@@ -23,10 +23,10 @@ export function registerActionBar (deps: { engine: StatusEngine }): { extendMark
       pending = setTimeout(() => { void vscode.commands.executeCommand(REFRESH_PREVIEW_COMMAND).then(undefined, () => {}) }, REFRESH_AFTER_MS)
     },
   )
-  const enabled = (): boolean => vscode.workspace.getConfiguration('loreMaster.preview').get<boolean>('actionBar', true)
+  const enabled = (): boolean => vscode.workspace.getConfiguration('loregic.preview').get<boolean>('actionBar', true)
 
   const watcher = vscode.workspace.onDidChangeConfiguration(event => {
-    if (event.affectsConfiguration('loreMaster.preview')) {
+    if (event.affectsConfiguration('loregic.preview')) {
       void vscode.commands.executeCommand(REFRESH_PREVIEW_COMMAND).then(undefined, () => {})
     }
   })

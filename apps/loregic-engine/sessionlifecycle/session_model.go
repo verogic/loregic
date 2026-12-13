@@ -3,9 +3,9 @@ package sessionlifecycle
 import (
 	"context"
 
-	"lore-master/libs/documentation-sync/confluenceplatform"
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/confluenceplatform"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // Session is one open, verified connection.

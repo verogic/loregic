@@ -23,7 +23,7 @@ import { LOCAL_INDEX, PAGES_VIEW_ID, type PagesNode, PagesViewProvider } from '.
 import { SYNC_PAGE_COMMAND, syncPage } from './sync-page.handler'
 
 /** The command id contributed in package.json. */
-export const REFRESH_PAGES_COMMAND = 'loreMaster.refreshPages'
+export const REFRESH_PAGES_COMMAND = 'loregic.refreshPages'
 
 /** How long to wait for a burst of file changes to settle before re-reading the tree. */
 const REFRESH_DEBOUNCE_MS = 300
@@ -66,11 +66,11 @@ function locationOf (node: PagesNode | undefined): number | undefined {
 
 /**
  * Registers the Sync view (Local and every storage, with their pages), its commands, and what keeps it current: a watcher on the
- * Markdown files, the settings file, the sync state (lore-master.json) and the .gitignore files (a sync writes the state back, so
+ * Markdown files, the settings file, the sync state (loregic.json) and the .gitignore files (a sync writes the state back, so
  * it refreshes the view too), and the display settings. How each location is shown is kept in `memento`.
  */
 export function registerPagesView (deps: SyncCommandDeps, memento: DisplayMemento): vscode.Disposable {
-  const configuration = (): vscode.WorkspaceConfiguration => vscode.workspace.getConfiguration('loreMaster')
+  const configuration = (): vscode.WorkspaceConfiguration => vscode.workspace.getConfiguration('loregic')
   const display = new LocationDisplayStore(memento, () => ({
     label:    labelModeFrom(configuration().get(PAGE_LABEL_SETTING)),
     view:     viewModeFrom(configuration().get(PAGES_VIEW_SETTING)),
@@ -92,7 +92,7 @@ export function registerPagesView (deps: SyncCommandDeps, memento: DisplayMement
     clearTimeout(timer)
     timer = setTimeout(() => provider.refresh(), REFRESH_DEBOUNCE_MS)
   }
-  const watchers = ['**/*.md', '**/.vscode/settings.json', '**/lore-master.json', '**/.gitignore'].map(pattern => {
+  const watchers = ['**/*.md', '**/.vscode/settings.json', '**/loregic.json', '**/.gitignore'].map(pattern => {
     const watcher = vscode.workspace.createFileSystemWatcher(pattern)
 
     return vscode.Disposable.from(watcher.onDidCreate(refreshSoon), watcher.onDidChange(refreshSoon), watcher.onDidDelete(refreshSoon), watcher)
@@ -165,7 +165,7 @@ export function registerPagesView (deps: SyncCommandDeps, memento: DisplayMement
     }),
     vscode.workspace.onDidChangeConfiguration(event => {
       const names = [PAGE_LABEL_SETTING, PAGES_VIEW_SETTING, PAGES_EXCLUDED_SETTING]
-      if (names.some(name => event.affectsConfiguration(`loreMaster.${name}`))) {
+      if (names.some(name => event.affectsConfiguration(`loregic.${name}`))) {
         provider.redraw()
       }
     }),

@@ -1,4 +1,4 @@
-package loremaster.connection
+package loregic.connection
 
 /** What the connection dialog edits. */
 class ConnectionForm(

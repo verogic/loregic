@@ -1,4 +1,4 @@
-package loremaster.watch
+package loregic.watch
 
 import java.nio.file.Path
 

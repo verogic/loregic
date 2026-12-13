@@ -4,8 +4,8 @@ import (
 	"fmt"
 	"strings"
 
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/markdown-workspace/childrenmarker"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/markdown-workspace/childrenmarker"
 )
 
 // Links maps a synced page's final (prefixed) title to the Markdown target that links to its

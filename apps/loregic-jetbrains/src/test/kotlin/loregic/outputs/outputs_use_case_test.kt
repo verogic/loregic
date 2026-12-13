@@ -1,21 +1,21 @@
-package loremaster.outputs
+package loregic.outputs
 
 import com.google.gson.JsonObject
-import loremaster.configdescription.ConfigDescription
-import loremaster.configdescription.describeConfig
-import loremaster.configdescription.isPages
-import loremaster.configdescription.isSite
-import loremaster.configdescription.platformOf
-import loremaster.connection.Credential
-import loremaster.connection.CredentialKind
-import loremaster.connection.closeSession
-import loremaster.connection.openSession
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.projectsettings.readProjectSettings
-import loremaster.sync.RunSync
-import loremaster.sync.SyncChoice
-import loremaster.sync.SyncOutcome
-import loremaster.testing.FakeConfluenceFixture
+import loregic.configdescription.ConfigDescription
+import loregic.configdescription.describeConfig
+import loregic.configdescription.isPages
+import loregic.configdescription.isSite
+import loregic.configdescription.platformOf
+import loregic.connection.Credential
+import loregic.connection.CredentialKind
+import loregic.connection.closeSession
+import loregic.connection.openSession
+import loregic.engineprocess.EngineRpcClient
+import loregic.projectsettings.readProjectSettings
+import loregic.sync.RunSync
+import loregic.sync.SyncChoice
+import loregic.sync.SyncOutcome
+import loregic.testing.FakeConfluenceFixture
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.test.Test
@@ -26,10 +26,10 @@ import kotlin.test.assertTrue
 /** Finding a space and a parent page, then saving the output, through the real engine against a fake Confluence. */
 class OutputsUseCaseTest {
     private fun withWorld(body: (EngineRpcClient, Path, FakeConfluenceFixture) -> Unit) {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) return
         FakeConfluenceFixture().use { site ->
-            val root = Files.createTempDirectory("lore-master-outputs")
+            val root = Files.createTempDirectory("loregic-outputs")
             Files.writeString(root.resolve("README.md"), "# Home\n")
             val process = ProcessBuilder(binary.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start()
             try {
@@ -84,7 +84,7 @@ class OutputsUseCaseTest {
         val output = readProjectSettings(engine, root.toString()).settings.outputs.single()
         assertEquals("confluence", output.platform)
         assertEquals(site.root.id, output.parentPageId)
-        assertTrue(Files.readString(root.resolve(".vscode/settings.json")).contains("loreMaster.outputs"))
+        assertTrue(Files.readString(root.resolve(".vscode/settings.json")).contains("loregic.outputs"))
 
         val outcome = RunSync(engine, { Credential(CredentialKind.PAT, token = "t") }, { SyncChoice() }).run(root.toString(), output, index)
         assertIs<SyncOutcome.Done>(outcome)

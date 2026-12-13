@@ -1,8 +1,8 @@
-package loremaster.connection
+package loregic.connection
 
 import com.sun.net.httpserver.HttpServer
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.engineprocess.EngineRpcError
+import loregic.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcError
 import java.net.InetSocketAddress
 import java.nio.file.Files
 import java.nio.file.Path
@@ -42,7 +42,7 @@ class SessionUseCaseTest {
     }
 
     private fun withEngine(body: (EngineRpcClient) -> Unit) {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) {
             return
         }

@@ -1,4 +1,4 @@
-package loremaster.engineprocess
+package loregic.engineprocess
 
 import java.nio.file.Files
 import java.nio.file.Path
@@ -8,13 +8,13 @@ import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
 /**
- * The client against the real engine. Set LORE_MASTER_ENGINE to a built binary
+ * The client against the real engine. Set LOREGIC_ENGINE to a built binary
  * (`go build -o <path> ./apps/loregic-engine`); without it the test does nothing.
  */
 class EngineRpcClientIntegrationTest {
     @Test
     fun `the real engine answers ping`() {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) {
             return
         }

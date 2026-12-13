@@ -7,7 +7,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // Options says how a rollback runs.
@@ -142,7 +142,7 @@ func rollBackPage(ctx context.Context, platform platformport.DocumentationPlatfo
 
 		return result
 	}
-	if _, err := platform.RestorePage(ctx, *change.Before, current.Version, "Rolled back by LoreMaster"); err != nil {
+	if _, err := platform.RestorePage(ctx, *change.Before, current.Version, "Rolled back by loregic"); err != nil {
 		result.Result = ResultFailed
 		result.Reason = err.Error()
 

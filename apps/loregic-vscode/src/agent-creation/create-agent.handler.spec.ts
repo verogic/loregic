@@ -113,8 +113,8 @@ describe('createAgentCommand', () => {
 
     expect(scenario.requests).toEqual([AGENT_INSTRUCTIONS_METHOD])
     expect(store.files.size).toBe(1)
-    expect(store.files.has('.claude/agents/loremaster-writer.md')).toBe(true)
-    expect(scenario.messages).toEqual(['info: LoreMaster agent: created .claude/agents/loremaster-writer.md. For the place and validate tools, add the LoreMaster MCP server.'])
+    expect(store.files.has('.claude/agents/loregic-writer.md')).toBe(true)
+    expect(scenario.messages).toEqual(['info: loregic agent: created .claude/agents/loregic-writer.md. For the place and validate tools, add the loregic MCP server.'])
     expect(scenario.buttons).toEqual([['Open', 'Copy MCP Server Config']])
   })
 
@@ -126,7 +126,7 @@ describe('createAgentCommand', () => {
 
     expect(scenario.executed).toHaveLength(1)
     expect(scenario.executed[0][0]).toBe('vscode.open')
-    expect((scenario.executed[0][1] as { fsPath: string }).fsPath).toBe('/w/.github/agents/loremaster-writer.agent.md')
+    expect((scenario.executed[0][1] as { fsPath: string }).fsPath).toBe('/w/.github/agents/loregic-writer.agent.md')
   })
 
   it('copies the MCP server config when asked', async () => {
@@ -135,29 +135,29 @@ describe('createAgentCommand', () => {
 
     await createAgentCommand({ engine: engine(scenario), files: memory().factory })
 
-    expect(scenario.executed).toEqual([['loreMaster.copyMcpConfig']])
+    expect(scenario.executed).toEqual([['loregic.copyMcpConfig']])
   })
 
   it('asks before replacing a file it did not write, and keeps the file when declined', async () => {
-    const store = memory({ '.claude/agents/loremaster-writer.md': '# Mine\n' })
+    const store = memory({ '.claude/agents/loregic-writer.md': '# Mine\n' })
     scenario.quickPicks.push(pick('Claude Code subagent'))
 
     await createAgentCommand({ engine: engine(scenario), files: store.factory })
 
-    expect(scenario.messages[0]).toBe('warn: .claude/agents/loremaster-writer.md exists and was not written by LoreMaster. Replace it?')
-    expect(store.files.get('.claude/agents/loremaster-writer.md')).toBe('# Mine\n')
-    expect(scenario.messages[1]).toContain('skipped .claude/agents/loremaster-writer.md')
+    expect(scenario.messages[0]).toBe('warn: .claude/agents/loregic-writer.md exists and was not written by loregic. Replace it?')
+    expect(store.files.get('.claude/agents/loregic-writer.md')).toBe('# Mine\n')
+    expect(scenario.messages[1]).toContain('skipped .claude/agents/loregic-writer.md')
     expect(scenario.buttons[0]).toEqual(['Copy MCP Server Config'])
   })
 
   it('replaces it when the answer is yes', async () => {
-    const store = memory({ '.claude/agents/loremaster-writer.md': '# Mine\n' })
+    const store = memory({ '.claude/agents/loregic-writer.md': '# Mine\n' })
     scenario.quickPicks.push(pick('Claude Code subagent'))
     scenario.answers.push('Replace')
 
     await createAgentCommand({ engine: engine(scenario), files: store.factory })
 
-    expect(store.files.get('.claude/agents/loremaster-writer.md')).toContain('RULES')
+    expect(store.files.get('.claude/agents/loregic-writer.md')).toContain('RULES')
   })
 
   it('does nothing when no target is picked or the pick is cancelled', async () => {
@@ -177,7 +177,7 @@ describe('createAgentCommand', () => {
 
     await createAgentCommand({ engine: engine(scenario, 'outputs[0].mermaidMode "x" is not valid'), files: store.factory })
 
-    expect(scenario.messages).toEqual(['error: LoreMaster: outputs[0].mermaidMode "x" is not valid'])
+    expect(scenario.messages).toEqual(['error: loregic: outputs[0].mermaidMode "x" is not valid'])
     expect(store.files.size).toBe(0)
   })
 
@@ -186,6 +186,6 @@ describe('createAgentCommand', () => {
 
     await createAgentCommand({ engine: engine(scenario), files: memory().factory })
 
-    expect(scenario.messages).toEqual(['info: LoreMaster: open a folder to create its documentation agent.'])
+    expect(scenario.messages).toEqual(['info: loregic: open a folder to create its documentation agent.'])
   })
 })

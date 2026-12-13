@@ -36,7 +36,7 @@ describe('addCalloutPanels', () => {
 
     run([...tokens, inline])
 
-    expect(quote.attrs).toEqual({ 'class': 'loremaster-callout loremaster-callout-warning', 'data-callout': 'Warning' })
+    expect(quote.attrs).toEqual({ 'class': 'loregic-callout loregic-callout-warning', 'data-callout': 'Warning' })
     expect(inline.content).toBe('Mind the gap')
     expect(inline.children?.map(child => child.content)).toEqual(['Mind the gap'])
   })

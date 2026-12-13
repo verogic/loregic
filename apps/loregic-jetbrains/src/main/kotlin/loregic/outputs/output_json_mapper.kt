@@ -1,14 +1,14 @@
-package loremaster.outputs
+package loregic.outputs
 
 import com.google.gson.JsonArray
 import com.google.gson.JsonObject
-import loremaster.configdescription.ConfigDescription
-import loremaster.configdescription.FIELD_BOOL
-import loremaster.configdescription.FIELD_CHOICE
-import loremaster.configdescription.FIELD_LIST
-import loremaster.configdescription.FIELD_NUMBER
-import loremaster.configdescription.FieldDescriptor
-import loremaster.configdescription.PlatformDescriptor
+import loregic.configdescription.ConfigDescription
+import loregic.configdescription.FIELD_BOOL
+import loregic.configdescription.FIELD_CHOICE
+import loregic.configdescription.FIELD_LIST
+import loregic.configdescription.FIELD_NUMBER
+import loregic.configdescription.FieldDescriptor
+import loregic.configdescription.PlatformDescriptor
 
 private fun textArray(items: List<String>): JsonArray = JsonArray().also { array -> items.forEach(array::add) }
 

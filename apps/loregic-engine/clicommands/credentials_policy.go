@@ -4,8 +4,8 @@ import (
 	"errors"
 	"strings"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/libs/documentation-sync/configcatalog"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/libs/documentation-sync/configcatalog"
 )
 
 // The environment variables a credential is read from are the ones the platform's description names: each field of each sign-in

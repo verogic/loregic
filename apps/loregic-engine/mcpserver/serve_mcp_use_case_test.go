@@ -102,7 +102,7 @@ func TestToolsListAdvertisesEveryTool(t *testing.T) {
 }
 
 func TestToolCallReturnsTheRulesFromDocumenttree(t *testing.T) {
-	responses := run(t, `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"loremaster_nesting_rules","arguments":{}}}`)
+	responses := run(t, `{"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"loregic_nesting_rules","arguments":{}}}`)
 	var result toolCallResult
 	decodeResult(t, responses[0], &result)
 	if result.IsError {

@@ -1,7 +1,7 @@
-package loremaster.projectsettings
+package loregic.projectsettings
 
 import com.google.gson.JsonObject
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.util.concurrent.TimeUnit
 
 /** Reads the project's outputs and generators through the engine, which layers the user, workspace and folder settings. */

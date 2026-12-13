@@ -1,8 +1,8 @@
 # Configuration
 
-LoreMaster is configured in your editor's settings, under `loreMaster.*`. Open them from
-**Settings**, filtered with `@ext:LoreMaster.loremaster`, or from the command
-**LoreMaster: Open settings**. Every option has a description, its allowed values and a
+loregic is configured in your editor's settings, under `loregic.*`. Open them from
+**Settings**, filtered with `@ext:verogic.loregic`, or from the command
+**loregic: Open settings**. Every option has a description, its allowed values and a
 default.
 
 Secrets are never settings. The Confluence token is asked for once and kept in the editor's
@@ -20,18 +20,18 @@ differs:
 ```jsonc
 // User settings.json: applies to every workspace
 {
-  "loreMaster.confluence.baseUrl": "https://acme.atlassian.net/wiki",
-  "loreMaster.defaults.mermaidMode": "image"
+  "loregic.confluence.baseUrl": "https://acme.atlassian.net/wiki",
+  "loregic.defaults.mermaidMode": "image"
 }
 ```
 
 ```jsonc
 // .vscode/settings.json of one repository
 {
-  "loreMaster.outputs": [
+  "loregic.outputs": [
     { "platform": "confluence", "space": "ENG", "parentPageId": "98306", "titlePrefix": "ENG" }
   ],
-  "loreMaster.ignore": ["internal/"]
+  "loregic.ignore": ["internal/"]
 }
 ```
 
@@ -44,26 +44,26 @@ When you change a storage, a generator or the ignore list from the plugin, it wr
 **`.code-workspace` file you have open** (its `settings`), and to the folder's
 `.vscode/settings.json` only when there is no workspace file, so a workspace configured in its
 `.code-workspace` file never grows a competing `.vscode` folder. The exception is a folder whose
-`.vscode/settings.json` already holds LoreMaster keys: those win over the workspace file, so the
+`.vscode/settings.json` already holds loregic keys: those win over the workspace file, so the
 plugin keeps writing there. Comments and every other setting in the file are left as they were.
 
 `space` is the space's key. On Confluence Cloud the address can use an alias that differs from
-the key (`/wiki/spaces/LORE/...` for a space whose key is `TLM`), so LoreMaster accepts either, and
+the key (`/wiki/spaces/LORE/...` for a space whose key is `TLM`), so loregic accepts either, and
 when it finds neither it lists the spaces the signed-in user can see.
 
 ## The settings
 
 | Setting | What it is |
 |---|---|
-| `loreMaster.outputs` | The places the lore goes: `name`, platform, space, parent page, title prefix, direction, content, Mermaid mode and, for `html-macro`, `mermaidMaxWidth` (the widest inline diagram, any CSS `max-width` such as `800px` or `50%`; default `800px`), links, repository and branch, `include` and `exclude` lists, `template` ([page templates](templates.md)), and for Confluence `prune` (default off: on a full sync, move the pages LoreMaster made whose file was deleted to the Confluence trash; off only reports them; *Sync current file* and watch mode never trash anything). |
-| `loreMaster.confluence.baseUrl` | The Confluence address an output uses unless it sets its own `baseUrl`. |
-| `loreMaster.defaults.*` | The `direction`, `mermaidMode`, `linkMode`, `titleCollision` and `titlePrefix` of an output that does not set them. All of them are in the Settings UI; a prefix set here means the first sync does not ask for one. |
-| `loreMaster.ignore` | Gitignore-style patterns every output leaves out. |
-| `loreMaster.skipGitignored` | Leave out Markdown that `.gitignore` ignores. Default on. |
-| `loreMaster.generators` | Generators that write Markdown from test reports and source documentation. |
+| `loregic.outputs` | The places the lore goes: `name`, platform, space, parent page, title prefix, direction, content, Mermaid mode and, for `html-macro`, `mermaidMaxWidth` (the widest inline diagram, any CSS `max-width` such as `800px` or `50%`; default `800px`), links, repository and branch, `include` and `exclude` lists, `template` ([page templates](templates.md)), and for Confluence `prune` (default off: on a full sync, move the pages loregic made whose file was deleted to the Confluence trash; off only reports them; *Sync current file* and watch mode never trash anything). |
+| `loregic.confluence.baseUrl` | The Confluence address an output uses unless it sets its own `baseUrl`. |
+| `loregic.defaults.*` | The `direction`, `mermaidMode`, `linkMode`, `titleCollision` and `titlePrefix` of an output that does not set them. All of them are in the Settings UI; a prefix set here means the first sync does not ask for one. |
+| `loregic.ignore` | Gitignore-style patterns every output leaves out. |
+| `loregic.skipGitignored` | Leave out Markdown that `.gitignore` ignores. Default on. |
+| `loregic.generators` | Generators that write Markdown from test reports and source documentation. |
 
-The editor's own preferences (`loreMaster.credentials.useKeychain`, `loreMaster.pages.*`, `loreMaster.generateBeforeSync`,
-`loreMaster.watchDebounceSeconds`, `loreMaster.engine.path`, `loreMaster.export.*`, `loreMaster.markdown.*`) are separate and are not part of
+The editor's own preferences (`loregic.credentials.useKeychain`, `loregic.pages.*`, `loregic.generateBeforeSync`,
+`loregic.watchDebounceSeconds`, `loregic.engine.path`, `loregic.export.*`, `loregic.markdown.*`) are separate and are not part of
 the configuration.
 
 A misspelt key or field is reported with the file and the key, and a key that looks like a
@@ -74,22 +74,22 @@ secret (`token`, `password`, ...) is refused.
 | | Reads |
 |---|---|
 | The VS Code extension, the engine, the MCP server | The settings above: the user's `settings.json`, then the folder's `.vscode/settings.json`, the folder winning. |
-| The command line (`lore-master-engine sync`, `pages`, `generate`) | The same, plus the overrides below. Commit `.vscode/settings.json` for CI to find it. |
+| The command line (`loregic-engine sync`, `pages`, `generate`) | The same, plus the overrides below. Commit `.vscode/settings.json` for CI to find it. |
 | The GitHub Action | The same, with its inputs (`outputs`, `ignore`, `skip-gitignored`, `generators`, `settings`) as the most specific layer. See [the action](github-action.md). |
 
 ### A multi-root workspace
 
 A `.code-workspace` file's `settings` are the **workspace** layer, between your user settings and
 the folder's. The extension hands the file's location to the engine itself. On the command line,
-pass `--workspace-file team.code-workspace` (or set `LORE_MASTER_WORKSPACE_FILE`).
+pass `--workspace-file team.code-workspace` (or set `LOREGIC_WORKSPACE_FILE`).
 
 ### Overrides for CI
 
-`--settings` (or the `LORE_MASTER_SETTINGS` environment variable) takes the JSON of `loreMaster.*`
+`--settings` (or the `LOREGIC_SETTINGS` environment variable) takes the JSON of `loregic.*`
 keys, or `@` and a file, and wins over every settings file:
 
 ```bash
-lore-master-engine sync --yes --settings '{"loreMaster.outputs": [{"platform": "confluence", "space": "ENG", "parentPageId": "98306", "titlePrefix": "ENG"}]}'
+loregic-engine sync --yes --settings '{"loregic.outputs": [{"platform": "confluence", "space": "ENG", "parentPageId": "98306", "titlePrefix": "ENG"}]}'
 ```
 
 The order, least to most specific: defaults, user settings, the `.code-workspace` file, the
@@ -98,9 +98,9 @@ too; credentials come from the environment variables in [the command line guide]
 
 ## Moving from `.lore-master.yaml`
 
-LoreMaster no longer reads `.lore-master.yaml` (breaking, #316). If a workspace still has one,
-copy its keys into the folder's `.vscode/settings.json`, each prefixed with `loreMaster.`
-(`outputs` becomes `loreMaster.outputs`, `ignore` becomes `loreMaster.ignore`, and so on), drop
+loregic no longer reads `.lore-master.yaml` (breaking, #316). If a workspace still has one,
+copy its keys into the folder's `.vscode/settings.json`, each prefixed with `loregic.`
+(`outputs` becomes `loregic.outputs`, `ignore` becomes `loregic.ignore`, and so on), drop
 the `version` line, and delete the file. Earlier versions import the file automatically on
 first activation; upgrade through one of them first if you would rather not do it by hand.
 
@@ -135,7 +135,7 @@ Give each output a `name` when you have more than one of a kind, such as one Con
 technical documentation and another for user manuals:
 
 ```jsonc
-"loreMaster.outputs": [
+"loregic.outputs": [
   { "name": "Technical documentation", "platform": "confluence", "space": "ENG", "parentPageId": "98306" },
   { "name": "User manuals",            "platform": "confluence", "space": "MAN", "parentPageId": "55012" }
 ]

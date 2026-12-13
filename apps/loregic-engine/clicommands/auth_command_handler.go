@@ -5,8 +5,8 @@ import (
 	"flag"
 	"fmt"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 // authReport is what --json prints.
@@ -23,9 +23,9 @@ type authEntry struct {
 	Kind    string `json:"kind"`
 }
 
-const authUsage = "usage: lore-master-engine auth login --base-url URL   (the credential comes from the LORE_MASTER_* variables)\n" +
-	"       lore-master-engine auth logout --base-url URL\n" +
-	"       lore-master-engine auth status\n"
+const authUsage = "usage: loregic-engine auth login --base-url URL   (the credential comes from the LOREGIC_* variables)\n" +
+	"       loregic-engine auth logout --base-url URL\n" +
+	"       loregic-engine auth status\n"
 
 // authCommand remembers a Confluence connection in the operating system's keychain, so the
 // command line (and the extension, when it is set to use the keychain) signs in without the
@@ -131,5 +131,5 @@ func credentialFor(ctx context.Context, env Environment, engine *connection, bas
 		return found.Entry.Credential, nil
 	}
 
-	return rpcprotocol.Credential{}, fmt.Errorf("%w; or remember one with `lore-master-engine auth login --base-url %s`", err, baseURL)
+	return rpcprotocol.Credential{}, fmt.Errorf("%w; or remember one with `loregic-engine auth login --base-url %s`", err, baseURL)
 }

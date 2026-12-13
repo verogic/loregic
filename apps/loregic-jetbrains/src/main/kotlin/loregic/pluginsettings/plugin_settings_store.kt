@@ -1,4 +1,4 @@
-package loremaster.pluginsettings
+package loregic.pluginsettings
 
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.components.PersistentStateComponent
@@ -7,7 +7,7 @@ import com.intellij.openapi.components.State
 import com.intellij.openapi.components.Storage
 
 /**
- * What the user sets in Settings > Tools > LoreMaster. Blank means "the default".
+ * What the user sets in Settings > Tools > loregic. Blank means "the default".
  *
  * Only [enginePath] belongs to this plugin: the shell must find the engine before it can ask anything. Every other setting is one
  * the engine describes (`config/describe`), kept by its key in [values] ("export.pageSize", "watchDebounceSeconds").
@@ -49,7 +49,8 @@ data class PluginSettings(
     }
 }
 
-/** The IDE-wide preferences of the plugin, kept in loremaster.xml. Connections and secrets are not here. */
+/** The IDE-wide preferences of the plugin, kept in loremaster.xml. Connections and secrets are not here.
+ * The state name and file keep the former product name, LoreMaster, so preferences saved before the rename load (#558). */
 @Service(Service.Level.APP)
 @State(name = "LoreMasterSettings", storages = [Storage("loremaster.xml")])
 class PluginSettingsStore : PersistentStateComponent<PluginSettings> {

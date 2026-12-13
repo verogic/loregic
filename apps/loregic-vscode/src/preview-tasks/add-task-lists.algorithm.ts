@@ -2,7 +2,7 @@ import { previewActionLink } from '../preview-actions'
 import type { TaskMarkdownIt, TaskMeta, TaskRenderRule, TaskState, TaskToken } from './task-list.contract'
 
 /** The token type of a task's checkbox. */
-const TASK_TOKEN = 'loremaster_task'
+const TASK_TOKEN = 'loregic_task'
 
 /** The action the checkbox asks for; the extension answers it by editing the file. */
 export const TOGGLE_TASK_ACTION = 'toggle-task'
@@ -49,10 +49,10 @@ function markTasks (state: TaskState): void {
 
 /** A checkbox that only shows the state: a render that does not know the file cannot offer to change it. */
 function staticCheckbox (meta: TaskMeta): string {
-  return `<input class="loremaster-task-static" type="checkbox" disabled${meta.checked ? ' checked' : ''}>`
+  return `<input class="loregic-task-static" type="checkbox" disabled${meta.checked ? ' checked' : ''}>`
 }
 
-/** Writes a task's checkbox as a link of LoreMaster's action scheme, or as a plain checkbox when no file is open. */
+/** Writes a task's checkbox as a link of loregic's action scheme, or as a plain checkbox when no file is open. */
 const drawTask: TaskRenderRule = (tokens, index, _options, env) => {
   const meta = tokens[index].meta as TaskMeta
   const document = env.currentDocument
@@ -60,12 +60,12 @@ const drawTask: TaskRenderRule = (tokens, index, _options, env) => {
   const link = previewActionLink(TOGGLE_TASK_ACTION, { document: document.toString(), line: String(meta.line) })
   const title = meta.checked ? 'Mark as not done' : 'Mark as done'
 
-  return `<a class="loremaster-task${meta.checked ? ' loremaster-task-done' : ''}" href="${escapeHtml(link)}" role="checkbox" aria-checked="${meta.checked}" title="${title}"></a>`
+  return `<a class="loregic-task${meta.checked ? ' loregic-task-done' : ''}" href="${escapeHtml(link)}" role="checkbox" aria-checked="${meta.checked}" title="${title}"></a>`
 }
 
 /**
  * Teaches the Markdown preview task lists, which VS Code does not draw: `- [ ] item` and `- [x] item` get a checkbox, and clicking
- * it asks LoreMaster to flip the `[ ]` in the file. The checkbox is a link of LoreMaster's action scheme (the preview runs no
+ * it asks loregic to flip the `[ ]` in the file. The checkbox is a link of loregic's action scheme (the preview runs no
  * commands), written when the page is rendered because only then is the open file known.
  */
 export function addTaskLists<Md extends TaskMarkdownIt> (md: Md): Md {

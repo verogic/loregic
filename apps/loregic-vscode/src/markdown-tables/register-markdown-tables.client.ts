@@ -3,7 +3,7 @@ import type { TableOperation } from './edit-table.algorithm'
 import { editMarkdownTable, IN_TABLE_CONTEXT, TABLE_COMMANDS, tableFormattingEdits } from './edit-markdown-table.handler'
 import { findTable } from './find-table.algorithm'
 
-const settings = (): vscode.WorkspaceConfiguration => vscode.workspace.getConfiguration('loreMaster.markdown')
+const settings = (): vscode.WorkspaceConfiguration => vscode.workspace.getConfiguration('loregic.markdown')
 
 /** The lines of the run of lines with a pipe around a line, and where the line is in them: all a table can be made of. */
 function blockAround (document: vscode.TextDocument, line: number): { lines: string[], index: number } {
@@ -51,7 +51,7 @@ export function registerMarkdownTables (): vscode.Disposable {
     vscode.window.onDidChangeTextEditorSelection(update),
     vscode.window.onDidChangeActiveTextEditor(update),
     vscode.workspace.onDidChangeConfiguration(event => {
-      if (event.affectsConfiguration('loreMaster.markdown')) {
+      if (event.affectsConfiguration('loregic.markdown')) {
         update()
       }
     }),

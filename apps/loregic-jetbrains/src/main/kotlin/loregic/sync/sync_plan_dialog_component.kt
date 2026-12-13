@@ -1,4 +1,4 @@
-package loremaster.sync
+package loregic.sync
 
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.DialogWrapper
@@ -29,7 +29,7 @@ class SyncPlanDialogComponent(project: Project?, private val plan: SyncPlanResul
     private val prune = JBCheckBox("Move pages that no longer have a Markdown file to the trash")
 
     init {
-        title = "LoreMaster: Sync to $destination"
+        title = "loregic: Sync to $destination"
         setOKButtonText("Sync")
         init()
     }

@@ -1,4 +1,4 @@
-package loremaster.connection
+package loregic.connection
 
 /** The engine's `session/open`: connects to a documentation platform and verifies the credential. */
 const val METHOD_SESSION_OPEN = "session/open"

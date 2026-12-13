@@ -1,4 +1,4 @@
-package loremaster.engineprocess
+package loregic.engineprocess
 
 import com.google.gson.Gson
 import com.google.gson.JsonElement
@@ -37,8 +37,8 @@ class EngineRpcClient(
     private val gson = Gson()
     private val nextId = AtomicLong(1)
     private val pending = ConcurrentHashMap<Long, CompletableFuture<JsonElement?>>()
-    private val answers = Executors.newCachedThreadPool { task -> Thread(task, "lore-master-engine-request").apply { isDaemon = true } }
-    private val reader = Thread(::readLoop, "lore-master-engine-reader").apply { isDaemon = true }
+    private val answers = Executors.newCachedThreadPool { task -> Thread(task, "loregic-engine-request").apply { isDaemon = true } }
+    private val reader = Thread(::readLoop, "loregic-engine-reader").apply { isDaemon = true }
 
     init {
         reader.start()

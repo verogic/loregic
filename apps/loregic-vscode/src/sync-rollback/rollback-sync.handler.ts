@@ -7,7 +7,7 @@ import { describeJournal } from './rollback-report.mapper'
 import { rollbackSync, type RollbackUI } from './rollback-sync.use-case'
 
 /** The command id contributed in package.json. */
-export const ROLLBACK_SYNC_COMMAND = 'loreMaster.rollbackSync'
+export const ROLLBACK_SYNC_COMMAND = 'loregic.rollbackSync'
 
 export interface RollbackCommandDeps {
   engine:      EngineClient
@@ -23,7 +23,7 @@ function createUI (output: vscode.OutputChannel): RollbackUI {
     async pickJournal (journals: JournalSummary[]) {
       const picked = await vscode.window.showQuickPick(
         journals.map(journal => ({ label: describeJournal(journal), description: journal.space, detail: journal.baseUrl, journal })),
-        { title: 'LoreMaster: which sync should be rolled back?' },
+        { title: 'loregic: which sync should be rolled back?' },
       )
 
       return picked?.journal
@@ -44,7 +44,7 @@ function createUI (output: vscode.OutputChannel): RollbackUI {
       void vscode.window.showInformationMessage(message)
     },
     async error (message) {
-      await vscode.window.showErrorMessage(`LoreMaster: ${message}`)
+      await vscode.window.showErrorMessage(`loregic: ${message}`)
     },
   }
 }
@@ -53,13 +53,13 @@ function createUI (output: vscode.OutputChannel): RollbackUI {
 export async function rollbackSyncCommand (deps: RollbackCommandDeps, journalId?: string): Promise<void> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder first.')
+    await vscode.window.showInformationMessage('loregic: open a folder first.')
 
     return
   }
   try {
     await rollbackSync({ engine: deps.engine, connections: deps.connections, workspaceRoot: folder, ui: createUI(deps.output), journalId })
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${error instanceof Error ? error.message : String(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${error instanceof Error ? error.message : String(error)}`)
   }
 }

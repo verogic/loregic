@@ -36,7 +36,7 @@ export async function planCiSetup (deps: CiSetupDeps): Promise<CiSetupPlan> {
   }
 
   const folderSettings = await deps.files.read(FOLDER_SETTINGS)
-  const settingsInRepo = folderSettings?.includes('"loreMaster.outputs"') ?? false
+  const settingsInRepo = folderSettings?.includes('"loregic.outputs"') ?? false
 
   return { kind: 'ready', needs: planCiNeeds({ settings: read.settings, description: await describeConfig(deps.engine), version: deps.version, settingsInRepo }) }
 }

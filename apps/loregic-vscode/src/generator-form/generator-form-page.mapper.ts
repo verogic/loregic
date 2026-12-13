@@ -58,7 +58,7 @@ export function renderGeneratorFormPage (nonce: string, title: string): string {
     <div class="error" data-error="command"></div>
 
     <label><input type="checkbox" id="executeOnly" style="width:auto" /> Execute only</label>
-    <p class="hint">The command writes the pages into the output folder itself: LoreMaster runs it and copies nothing. What it reads is then not used.</p>
+    <p class="hint">The command writes the pages into the output folder itself: loregic runs it and copies nothing. What it reads is then not used.</p>
 
     <label for="title">Index page title</label>
     <input id="title" autocomplete="off" placeholder="(the default)" />

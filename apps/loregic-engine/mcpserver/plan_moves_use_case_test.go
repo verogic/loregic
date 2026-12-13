@@ -35,7 +35,7 @@ func TestPlanMovesKeepsAnExplicitParentNamingTheSameDocument(t *testing.T) {
 	root := workspace(t, map[string]string{
 		settingsFixture: docsSettings,
 		"a/index.md":        "# Index\n",
-		"a/page.md":         "<!-- lore-master\nparent: index.md\n-->\n# Page\n",
+		"a/page.md":         "<!-- loregic\nparent: index.md\n-->\n# Page\n",
 	})
 
 	result := toolCall(t, root, planMovesToolName, `{"moves":[{"from":"a/page.md","to":"b/page.md"}]}`)

@@ -5,16 +5,16 @@ import (
 	"path/filepath"
 	"slices"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/content-generation/formatdetection"
-	"lore-master/libs/content-generation/generatorpreparing"
-	"lore-master/libs/content-generation/generatorregistry"
-	"lore-master/libs/content-generation/generatorrunning"
-	"lore-master/libs/content-generation/markdowndocs"
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/formatdetection"
+	"loregic/libs/content-generation/generatorpreparing"
+	"loregic/libs/content-generation/generatorregistry"
+	"loregic/libs/content-generation/generatorrunning"
+	"loregic/libs/content-generation/markdowndocs"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // RunGenerators handles generators/run. Settings that are not valid are an invalid-settings

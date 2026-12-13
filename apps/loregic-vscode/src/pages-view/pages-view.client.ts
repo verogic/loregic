@@ -16,8 +16,8 @@ import type { DisplayOptions, PageEntry, RemoteCheck } from './page-tree.contrac
 import { rowContext } from './row-context.policy'
 import { rowState, rowStateLines } from './row-state.policy'
 
-/** The view id contributed in package.json (inside the LoreMaster view container). */
-export const PAGES_VIEW_ID = 'loreMaster.sync'
+/** The view id contributed in package.json (inside the loregic view container). */
+export const PAGES_VIEW_ID = 'loregic.sync'
 
 /** The index the Local node stands for: every Markdown file, whatever the storages leave out. */
 export const LOCAL_INDEX = -1
@@ -46,7 +46,7 @@ export type PagesNode =
 const pathOfItem = (item: RepoItem): string => item.kind === 'page' ? item.entry.node.path : item.file.path
 
 /**
- * The LoreMaster "Pages" sidebar view: every Markdown file as the tree it is, or will be, on
+ * The loregic "Pages" sidebar view: every Markdown file as the tree it is, or will be, on
  * the storage, each with an icon for where it stands. A "Local" node shows every file of the
  * repository and which storages sync it; each storage node shows what that storage will, or
  * does, hold. The tree and the local half of the status come from the engine's `workspace/tree`
@@ -192,7 +192,7 @@ export class PagesViewProvider implements vscode.TreeDataProvider<PagesNode> {
     item.description = rowState(options)
     item.iconPath = new vscode.ThemeIcon('root-folder')
     item.tooltip = ['Every Markdown file of the workspace, including the ones a storage leaves out. Each row says which storages sync it.', '', ...rowStateLines(options, 'Files git ignores')].join('\n')
-    item.contextValue = rowContext('loreMasterLocal', this.options(LOCAL_INDEX))
+    item.contextValue = rowContext('loregicLocal', this.options(LOCAL_INDEX))
 
     return item
   }
@@ -204,7 +204,7 @@ export class PagesViewProvider implements vscode.TreeDataProvider<PagesNode> {
     item.description = node.detail === '' ? rowState(options) : `${rowState(options)} · ${node.detail}`
     item.iconPath = new vscode.ThemeIcon(node.icon)
     item.tooltip = [node.detail, '', ...rowStateLines(options, 'Files this storage leaves out')].join('\n')
-    item.contextValue = rowContext('loreMasterStorage', this.options(node.index))
+    item.contextValue = rowContext('loregicStorage', this.options(node.index))
 
     return item
   }
@@ -214,7 +214,7 @@ export class PagesViewProvider implements vscode.TreeDataProvider<PagesNode> {
     item.id = `folder:${node.index}:${node.folder.path}`
     item.iconPath = vscode.ThemeIcon.Folder
     item.resourceUri = vscode.Uri.file(join(this.folder, node.folder.path))
-    item.contextValue = 'loreMasterFolder'
+    item.contextValue = 'loregicFolder'
 
     return item
   }
@@ -245,18 +245,18 @@ export class PagesViewProvider implements vscode.TreeDataProvider<PagesNode> {
     if (entry.status) {
       const presentation = statusPresentation(entry.status)
       item.iconPath = new vscode.ThemeIcon(presentation.icon, new vscode.ThemeColor(presentation.color))
-      item.contextValue = 'loreMasterPage'
+      item.contextValue = 'loregicPage'
       lines.push('', `${presentation.label}: ${presentation.detail}`)
       if (!entry.remoteChecked) {
         lines.push('The platform has not been checked; run "Check remote status".')
       }
     } else if (local && entry.node.gitIgnored) {
       item.iconPath = new vscode.ThemeIcon('markdown', new vscode.ThemeColor('disabledForeground'))
-      item.contextValue = 'loreMasterIgnoredFile'
+      item.contextValue = 'loregicIgnoredFile'
       lines.push('', 'Git ignores this file, so no storage syncs it.')
     } else {
       item.iconPath = new vscode.ThemeIcon('markdown')
-      item.contextValue = 'loreMasterPageUntracked'
+      item.contextValue = 'loregicPageUntracked'
     }
     lines.push(...(entry.node.warnings ?? []).map(warning => `! ${warning}`))
     item.tooltip = lines.join('\n')
@@ -270,7 +270,7 @@ export class PagesViewProvider implements vscode.TreeDataProvider<PagesNode> {
     item.description = 'Markdown the sync does not read'
     item.iconPath = new vscode.ThemeIcon('eye-closed')
     item.tooltip = 'Markdown files this storage leaves out, and the setting that leaves each one out.'
-    item.contextValue = 'loreMasterLeftOut'
+    item.contextValue = 'loregicLeftOut'
 
     return item
   }
@@ -287,7 +287,7 @@ ${reason.detail}`
     item.command = { command: 'vscode.open', title: 'Open', arguments: [vscode.Uri.file(join(this.folder, node.file.path))] }
     // A file git ignores, or that sits outside the storage's roots, cannot be brought back by an
     // include: the first is never synced, the second is not read at all.
-    item.contextValue = node.file.rule === 'gitignore' || node.file.rule === 'outside-roots' ? 'loreMasterIgnoredFile' : 'loreMasterLeftOutFile'
+    item.contextValue = node.file.rule === 'gitignore' || node.file.rule === 'outside-roots' ? 'loregicIgnoredFile' : 'loregicLeftOutFile'
 
     return item
   }
@@ -297,7 +297,7 @@ ${reason.detail}`
     item.description = 'no file any more'
     item.iconPath = new vscode.ThemeIcon('trash', new vscode.ThemeColor('list.warningForeground'))
     item.tooltip = `${node.title}\nA page the sync made whose file is gone; turn on "Trash pages whose file is gone" in the storage to move it to the trash on the next full sync.${node.url ? `\n${node.url}` : ''}`
-    item.contextValue = 'loreMasterOrphan'
+    item.contextValue = 'loregicOrphan'
 
     return item
   }

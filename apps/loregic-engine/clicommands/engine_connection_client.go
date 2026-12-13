@@ -11,8 +11,8 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 // connection is a client of the engine's own methods, over an in-process pipe.
@@ -43,7 +43,7 @@ func connect(ctx context.Context, methods rpcserver.Methods, logger *slog.Logger
 
 			return nil, nil
 		case rpcprotocol.MethodHostRenderDiagram:
-			return nil, &jsonrpc2.Error{Code: rpcprotocol.CodeInternalError, Message: "the command line has no editor to draw diagrams in, and no Chrome, Chromium or Edge was found for the engine to draw Mermaid in itself (install one, or set LORE_MASTER_BROWSER); the block stays code"}
+			return nil, &jsonrpc2.Error{Code: rpcprotocol.CodeInternalError, Message: "the command line has no editor to draw diagrams in, and no Chrome, Chromium or Edge was found for the engine to draw Mermaid in itself (install one, or set LOREGIC_BROWSER); the block stays code"}
 		default:
 			return nil, nil
 		}

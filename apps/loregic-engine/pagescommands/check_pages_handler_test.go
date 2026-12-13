@@ -7,7 +7,7 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcprotocol"
 )
 
 func check(t *testing.T, conn *jsonrpc2.Conn, root string) rpcprotocol.PagesCheckResult {

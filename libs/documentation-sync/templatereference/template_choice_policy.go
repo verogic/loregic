@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// builtins are the templates LoreMaster ships, per platform.
+// builtins are the templates loregic ships, per platform.
 var builtins = map[string][]string{
 	"github-pages": {DefaultName, "minimal", "handbook", "headless"},
 	"github-wiki":  {DefaultName},

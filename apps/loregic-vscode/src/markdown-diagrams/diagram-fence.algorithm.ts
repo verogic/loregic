@@ -11,10 +11,10 @@ function d2Markup (drawing: Drawing, attributes: string): string {
       return `<div${attributes}>${drawing.svg}</div>\n`
     }
     case 'failed': {
-      return `<div${attributes}><span class="loremaster-diagram-error">The D2 diagram could not be drawn: ${escapeHtml(drawing.message)}</span></div>\n`
+      return `<div${attributes}><span class="loregic-diagram-error">The D2 diagram could not be drawn: ${escapeHtml(drawing.message)}</span></div>\n`
     }
     case 'drawing': {
-      return `<div${attributes}><span class="loremaster-diagram-pending">Drawing the D2 diagram...</span></div>\n`
+      return `<div${attributes}><span class="loregic-diagram-pending">Drawing the D2 diagram...</span></div>\n`
     }
   }
 }
@@ -39,8 +39,8 @@ export function addDiagramFences<Md extends MarkdownItLike> (md: Md, drawings: D
     if (language !== 'd2' && !(language === 'mermaid' && fences.mermaid)) {
       return fallback ? fallback(tokens, index, options, env, self) : `<pre><code>${escapeHtml(token.content)}</code></pre>\n`
     }
-    token.attrJoin('class', 'loremaster-diagram')
-    token.attrJoin('class', `loremaster-${language}`)
+    token.attrJoin('class', 'loregic-diagram')
+    token.attrJoin('class', `loregic-${language}`)
     const attributes = self.renderAttrs(token)
 
     return language === 'mermaid'

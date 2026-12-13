@@ -5,15 +5,15 @@ import (
 	"context"
 	"path/filepath"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/code-notes/notescanning"
-	"lore-master/libs/code-notes/notetags"
-	"lore-master/libs/documentation-sync/editorsettings"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/code-notes/notescanning"
+	"loregic/libs/code-notes/notetags"
+	"loregic/libs/documentation-sync/editorsettings"
 )
 
 // ScanNotes handles notes/scan. It reads files by the workspace's ignore list and .gitignore files, as a sync does; a
-// workspace with no LoreMaster settings, or settings that are not valid, is scanned with the defaults, since the notes
+// workspace with no loregic settings, or settings that are not valid, is scanned with the defaults, since the notes
 // do not depend on a storage being set up: the ignore list counts even where nothing is synced.
 func ScanNotes() rpcserver.Method {
 	return func(ctx context.Context, call rpcserver.Call) (any, error) {

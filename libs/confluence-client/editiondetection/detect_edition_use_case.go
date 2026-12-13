@@ -8,8 +8,8 @@ import (
 	"net/http"
 	"net/url"
 
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // Detection is what DetectEdition found.

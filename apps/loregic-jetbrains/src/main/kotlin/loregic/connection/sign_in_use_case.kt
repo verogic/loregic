@@ -1,7 +1,7 @@
-package loremaster.connection
+package loregic.connection
 
 import com.intellij.openapi.project.Project
-import loremaster.engineprogress.onUiThread
+import loregic.engineprogress.onUiThread
 
 /**
  * The credential to sign in to [baseUrl] with: the one in the password safe, else one the user types in a dialog (and which is

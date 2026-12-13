@@ -5,7 +5,7 @@ import (
 	"net/http"
 	"testing"
 
-	"lore-master/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/connection"
 )
 
 func TestFindPages(t *testing.T) {

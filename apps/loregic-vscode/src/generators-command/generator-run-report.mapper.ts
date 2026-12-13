@@ -34,7 +34,7 @@ function describeRun (run: GeneratorRun): string[] {
  */
 export function summariseRun (result: GeneratorsRunResult): GeneratorRunReport {
   if (result.runs.length === 0) {
-    return { headline: 'LoreMaster: there are no generators to run.', lines: [], hasProblems: false }
+    return { headline: 'loregic: there are no generators to run.', lines: [], hasProblems: false }
   }
 
   let written = 0
@@ -56,7 +56,7 @@ export function summariseRun (result: GeneratorsRunResult): GeneratorRunReport {
   if (failed > 0) {
     parts.push(`${failed} failed`)
   }
-  const headline = `LoreMaster: ${parts.join(', ')} by ${plural(result.runs.length, 'generator')}.`
+  const headline = `loregic: ${parts.join(', ')} by ${plural(result.runs.length, 'generator')}.`
 
   return { headline, lines: result.runs.flatMap(run => describeRun(run)), hasProblems: failed > 0 || warnings > 0 }
 }

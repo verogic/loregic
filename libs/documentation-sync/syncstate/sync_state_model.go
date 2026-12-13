@@ -3,7 +3,7 @@ package syncstate
 import "slices"
 
 // FileName is the state file, at the workspace root.
-const FileName = "lore-master.json"
+const FileName = "loregic.json"
 
 // CurrentVersion is the layout this build reads and writes.
 const CurrentVersion = 1

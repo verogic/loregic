@@ -1,6 +1,6 @@
 package rpcprotocol
 
-// MethodGeneratorsRun runs the generators of the loreMaster.generators setting: each reads project artifacts
+// MethodGeneratorsRun runs the generators of the loregic.generators setting: each reads project artifacts
 // (JUnit test reports today) and writes ordinary Markdown pages into its output folder, which
 // then sync like any other page. A generator that fails does not stop the others; its
 // error comes back in its own entry.

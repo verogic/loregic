@@ -29,7 +29,7 @@ describe('addActionBar', () => {
     const { tokens, html } = render({ state: 'checking' }, file)
 
     expect(tokens).toHaveLength(2)
-    expect(html).toContain('loremaster-action-bar')
+    expect(html).toContain('loregic-action-bar')
   })
 
   it('writes nothing when the setting turns the bar off', () => {

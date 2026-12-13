@@ -7,17 +7,17 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/libs/github-pages/siterender"
+	"loregic/libs/github-pages/siterender"
 )
 
 const (
 	defaultBranch        = "gh-pages"
 	defaultWikiBranch    = "master"
-	defaultCommitMessage = "docs: publish site with LoreMaster"
+	defaultCommitMessage = "docs: publish site with loregic"
 	// commitIdentity is used only when the repository has no configured author, so a
 	// publish from a bare CI checkout still commits.
-	commitAuthorName  = "LoreMaster"
-	commitAuthorEmail = "lore-master@users.noreply.github.com"
+	commitAuthorName  = "loregic"
+	commitAuthorEmail = "loregic@users.noreply.github.com"
 )
 
 // PublishSite writes the generated site as the entire content of the target folder (the
@@ -25,7 +25,7 @@ const (
 // used. It never touches the workspace's working tree: it clones the remote into a
 // temporary directory, replaces its contents with the site, commits and pushes. When the
 // site already matches the branch the result is a no-op (Changed is false). A folder that
-// holds other content LoreMaster did not write is refused, so a branch shared with another
+// holds other content loregic did not write is refused, so a branch shared with another
 // site is never wiped.
 func PublishSite(ctx context.Context, opts PublishOptions, files []siterender.SiteFile) (PublishResult, error) {
 	git := newGitClient()
@@ -151,7 +151,7 @@ func stageSite(ctx context.Context, git gitClient, opts PublishOptions, files []
 		return stagedSite{}, err
 	}
 
-	tmp, err := os.MkdirTemp("", "lore-master-pages-*")
+	tmp, err := os.MkdirTemp("", "loregic-pages-*")
 	if err != nil {
 		return stagedSite{}, err
 	}

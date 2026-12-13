@@ -107,7 +107,7 @@ describe('WatchMode', () => {
     const [item] = stub.statusBarItems
     expect(item).toMatchObject({ visible: true, command: TOGGLE_WATCH_COMMAND })
     expect(item.text).toContain('watching')
-    expect(messages[0]).toContain('LoreMaster is watching /work/repo')
+    expect(messages[0]).toContain('loregic is watching /work/repo')
   })
 
   it('syncs only the pages that changed, once, after the quiet time', async () => {
@@ -145,7 +145,7 @@ describe('WatchMode', () => {
   })
 
   it('uses the debounce the setting asks for', async () => {
-    stub.settings.set(`loreMaster.${WATCH_DEBOUNCE_SETTING}`, 5)
+    stub.settings.set(`loregic.${WATCH_DEBOUNCE_SETTING}`, 5)
     const engine: Engine = { requests: [], outputs: githubPages, fail: false }
     await new WatchMode(deps(engine, [])).toggle()
 
@@ -190,7 +190,7 @@ describe('WatchMode', () => {
     expect(watcher.disposed).toBe(true)
     expect(item.disposed).toBe(true)
     expect(engine.requests.some(request => request.method === WATCH_ROUTE_METHOD)).toBe(false)
-    expect(messages.at(-1)).toBe('info: LoreMaster: stopped watching.')
+    expect(messages.at(-1)).toBe('info: loregic: stopped watching.')
   })
 
   it('does not start without a storage to send the pages to', async () => {

@@ -1,4 +1,4 @@
-package loremaster.engineprogress
+package loregic.engineprogress
 
 import com.intellij.notification.NotificationGroupManager
 import com.intellij.notification.NotificationType
@@ -8,8 +8,8 @@ import com.intellij.openapi.progress.ProgressIndicator
 import com.intellij.openapi.progress.ProgressManager
 import com.intellij.openapi.progress.Task
 import com.intellij.openapi.project.Project
-import loremaster.engineprocess.EngineProcessStore
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineProcessStore
+import loregic.engineprocess.EngineRpcClient
 import java.util.concurrent.ExecutionException
 
 /** What a task says when it ends. */
@@ -36,8 +36,8 @@ fun runEngineTask(project: Project, title: String, work: (engine: EngineRpcClien
 
 /** Shows a report as a balloon. */
 fun notify(project: Project, report: TaskReport) {
-    NotificationGroupManager.getInstance().getNotificationGroup("LoreMaster")
-        .createNotification("LoreMaster", report.message, report.type)
+    NotificationGroupManager.getInstance().getNotificationGroup("loregic")
+        .createNotification("loregic", report.message, report.type)
         .notify(project)
 }
 

@@ -4,7 +4,7 @@ import (
 	"fmt"
 	"strings"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // matchSpace finds the space a setting names. The key wins; then the alias the space's address

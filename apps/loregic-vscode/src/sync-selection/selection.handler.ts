@@ -15,7 +15,7 @@ async function report (action: () => Promise<void>, done: () => void): Promise<v
     await action()
     done()
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${error instanceof Error ? error.message : String(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${error instanceof Error ? error.message : String(error)}`)
   }
 }
 

@@ -14,8 +14,8 @@ import (
 	cdpruntime "github.com/chromedp/cdproto/runtime"
 	"github.com/chromedp/chromedp"
 
-	"lore-master/libs/content-generation/storybookdocs"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/content-generation/storybookdocs"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // Language is the diagram language this renderer draws.
@@ -41,7 +41,7 @@ type Renderer struct {
 var _ platformport.DiagramRenderer = (*Renderer)(nil)
 
 // New makes a renderer that finds the browser the way Storybook generation does:
-// LORE_MASTER_BROWSER, then PATH, then the usual install folders.
+// LOREGIC_BROWSER, then PATH, then the usual install folders.
 func New() *Renderer {
 	return &Renderer{find: storybookdocs.FindBrowser, timeout: DefaultTimeout}
 }
@@ -102,8 +102,8 @@ func (r *Renderer) draw(ctx context.Context, tab context.Context, source string)
 		}
 	}()
 
-	script := `(async () => { window.__loreMasterDiagram = (window.__loreMasterDiagram || 0) + 1; ` +
-		`const drawn = await mermaid.render('diagram-' + window.__loreMasterDiagram, ` + string(encoded) + `); return drawn.svg })()`
+	script := `(async () => { window.__LoregicDiagram = (window.__LoregicDiagram || 0) + 1; ` +
+		`const drawn = await mermaid.render('diagram-' + window.__LoregicDiagram, ` + string(encoded) + `); return drawn.svg })()`
 	var svg string
 	err = chromedp.Run(timed, chromedp.Evaluate(script, &svg, func(params *cdpruntime.EvaluateParams) *cdpruntime.EvaluateParams {
 		return params.WithAwaitPromise(true)

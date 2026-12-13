@@ -11,7 +11,7 @@ import (
 	"strconv"
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 // Options says where the document came from.

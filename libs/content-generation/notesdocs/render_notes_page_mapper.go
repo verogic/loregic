@@ -5,7 +5,7 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/code-notes/notetags"
+	"loregic/libs/code-notes/notetags"
 )
 
 // cell makes text safe inside a Markdown table cell: a pipe would end it and angle brackets would start a tag.

@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/github-pages/siterender"
+	"loregic/libs/github-pages/siterender"
 )
 
 // runGit runs git in dir and fails the test on error; it is the test's own setup helper,
@@ -135,11 +135,11 @@ func TestPublishSiteUpdatesAnExistingBranch(t *testing.T) {
 }
 
 func TestResolveRemoteBuildsAGitHubURLFromOwnerName(t *testing.T) {
-	url, err := resolveRemote(context.Background(), newGitClient(), PublishOptions{Repo: "russoedu/LoreMaster"})
+	url, err := resolveRemote(context.Background(), newGitClient(), PublishOptions{Repo: "verogic/loregic"})
 	if err != nil {
 		t.Fatal(err)
 	}
-	if url != "https://github.com/russoedu/LoreMaster.git" {
+	if url != "https://github.com/verogic/loregic.git" {
 		t.Fatalf("got %q", url)
 	}
 }

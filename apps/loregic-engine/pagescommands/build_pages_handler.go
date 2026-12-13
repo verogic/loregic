@@ -5,9 +5,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/github-pages/sitepublish"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/github-pages/sitepublish"
 )
 
 // BuildPages handles pages/build: the rendered site (see RenderSite) written into a local

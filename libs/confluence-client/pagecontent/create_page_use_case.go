@@ -6,7 +6,7 @@ import (
 	"net/http"
 	"strings"
 
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // CreatePageInput is a new page. SpaceKey is required on every edition (v1 creates by

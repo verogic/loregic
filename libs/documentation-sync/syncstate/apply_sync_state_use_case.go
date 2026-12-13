@@ -3,9 +3,9 @@ package syncstate
 import (
 	"fmt"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // Applied is what applying the state to the documents left behind.
@@ -18,7 +18,7 @@ type Applied struct {
 	Warnings []string
 }
 
-// Apply gives each document the state recorded for it under key in lore-master.json, so
+// Apply gives each document the state recorded for it under key in loregic.json, so
 // planning sees the page a file became. A file the state does not know keeps the annotation
 // it carries, which is how an old workspace is read before its first migrating sync.
 func Apply(workspaceRoot string, key string, documents []documentparsing.MarkdownDocument) Applied {

@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // Attaches the engine's six platform zips (and a checksum file) to the extension's GitHub
-// Release, so a CI pipeline can download a versioned `lore-master-engine` with one `curl`
+// Release, so a CI pipeline can download a versioned `loregic-engine` with one `curl`
 // (#201). The engine has no tag of its own: it is stamped with, and released as, the version of
 // the extension that carries it.
 //
@@ -13,8 +13,8 @@ const { createHash } = require('node:crypto')
 const { existsSync, readdirSync, readFileSync, writeFileSync } = require('node:fs')
 const { join } = require('node:path')
 
-const ENGINE = 'lore-master-engine'
-const EXTENSION = 'lore-master-vscode'
+const ENGINE = 'loregic-engine'
+const EXTENSION = 'loregic-vscode'
 const DROP = 'dist/drop'
 
 function fail (message) {

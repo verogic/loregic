@@ -7,8 +7,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 func scan(t *testing.T, params rpcprotocol.NotesScanParams) (rpcprotocol.NotesScanResult, error) {
@@ -31,7 +31,7 @@ func TestScanNotesWorksInAWorkspaceWithNoSettingsAndReadsTheIgnoreList(t *testin
 		"src/a.ts":              "// TODO(#3): first\n",
 		"build/out.ts":          "// TODO: generated\n",
 		".gitignore":            "build/\n",
-		".vscode/settings.json": "{ \"loreMaster.ignore\": [\"legacy/\"] }\n",
+		".vscode/settings.json": "{ \"loregic.ignore\": [\"legacy/\"] }\n",
 		"legacy/old.ts":         "// FIXME: ignored by the list\n",
 	} {
 		path := filepath.Join(root, filepath.FromSlash(name))

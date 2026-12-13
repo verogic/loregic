@@ -1,4 +1,4 @@
-package loremaster.engineprocess
+package loregic.engineprocess
 
 import java.nio.file.Path
 
@@ -26,7 +26,7 @@ fun resolveEngineBinary(platform: String, pluginPath: Path, configuredPath: Stri
     if (!override.isNullOrEmpty()) {
         return Path.of(override)
     }
-    val name = if (platform.startsWith("windows")) "lore-master-engine.exe" else "lore-master-engine"
+    val name = if (platform.startsWith("windows")) "loregic-engine.exe" else "loregic-engine"
 
     return pluginPath.resolve("bin").resolve(platform).resolve(name)
 }

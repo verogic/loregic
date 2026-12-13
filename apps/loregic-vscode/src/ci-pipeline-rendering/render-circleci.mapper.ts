@@ -7,16 +7,16 @@ const indented = (lines: string[], spaces: number): string[] => lines.map(line =
 /** The CircleCI configuration for these needs. */
 export function renderCircleCi (needs: CiNeeds): string {
   const lines: string[] = [
-    '# LoreMaster: syncs the repository documentation. CircleCI reads one file, .circleci/config.yml: if you already have',
+    '# loregic: syncs the repository documentation. CircleCI reads one file, .circleci/config.yml: if you already have',
     '# one, copy the job and the workflow into it instead of replacing the file.',
     'version: 2.1',
     '',
     'jobs:',
-    '  lore-master-docs:',
+    '  loregic-docs:',
     '    docker:',
     '      - image: cimg/base:stable',
     '    environment:',
-    `      LORE_MASTER_VERSION: '${needs.version}'`,
+    `      LOREGIC_VERSION: '${needs.version}'`,
     '    steps:',
     '      - checkout',
   ]
@@ -30,9 +30,9 @@ export function renderCircleCi (needs: CiNeeds): string {
 
   lines.push(
     '      - run:',
-    '          name: Install the LoreMaster engine',
+    '          name: Install the loregic engine',
     '          command: |',
-    ...indented(installEngineLines('$LORE_MASTER_VERSION'), 12),
+    ...indented(installEngineLines('$LOREGIC_VERSION'), 12),
     '      - run:',
     '          name: Sync the documentation',
     `          command: ./${ENGINE_BINARY} ${needs.command}`,
@@ -44,9 +44,9 @@ export function renderCircleCi (needs: CiNeeds): string {
   lines.push(
     '',
     'workflows:',
-    '  lore-master:',
+    '  loregic:',
     '    jobs:',
-    '      - lore-master-docs:',
+    '      - loregic-docs:',
     '          filters:',
     '            branches:',
     '              only: main',

@@ -8,7 +8,7 @@ import (
 	"slices"
 	"testing"
 
-	"lore-master/libs/documentation-sync/configcatalog"
+	"loregic/libs/documentation-sync/configcatalog"
 )
 
 // VS Code reads the shape of its settings from package.json, which cannot be built at run time, so
@@ -81,9 +81,9 @@ func manifestType(field configcatalog.Field) string {
 
 func TestTheVSCodeManifestHasEveryPlatformAndOutputField(t *testing.T) {
 	properties := loadManifest(t)
-	outputs, found := properties["loreMaster.outputs"]
+	outputs, found := properties["loregic.outputs"]
 	if !found || outputs.Items == nil {
-		t.Fatal("the manifest has no loreMaster.outputs")
+		t.Fatal("the manifest has no loregic.outputs")
 	}
 	description := configcatalog.Describe()
 
@@ -109,9 +109,9 @@ func TestTheVSCodeManifestHasEveryPlatformAndOutputField(t *testing.T) {
 
 func TestTheVSCodeManifestHasEveryGeneratorTypeAndField(t *testing.T) {
 	properties := loadManifest(t)
-	generators, found := properties["loreMaster.generators"]
+	generators, found := properties["loregic.generators"]
 	if !found || generators.Items == nil {
-		t.Fatal("the manifest has no loreMaster.generators")
+		t.Fatal("the manifest has no loregic.generators")
 	}
 	description := configcatalog.Describe()
 
@@ -133,7 +133,7 @@ func TestTheVSCodeManifestHasEverySetting(t *testing.T) {
 	properties := loadManifest(t)
 	for _, section := range configcatalog.Describe().Sections {
 		for _, field := range section.Settings {
-			name := "loreMaster." + field.Key
+			name := "loregic." + field.Key
 			property, found := properties[name]
 			if !found {
 				t.Errorf("the manifest has no setting %s", name)

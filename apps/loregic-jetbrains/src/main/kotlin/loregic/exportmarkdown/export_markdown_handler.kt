@@ -1,4 +1,4 @@
-package loremaster.exportmarkdown
+package loregic.exportmarkdown
 
 import com.intellij.ide.actions.RevealFileAction
 import com.intellij.notification.Notification
@@ -17,11 +17,11 @@ import com.intellij.openapi.progress.Task
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.popup.JBPopupFactory
 import com.intellij.openapi.vfs.VirtualFile
-import loremaster.engineprocess.EngineProcessStore
-import loremaster.pluginsettings.PluginSettingsStore
+import loregic.engineprocess.EngineProcessStore
+import loregic.pluginsettings.PluginSettingsStore
 import java.nio.file.Path
 
-/** "LoreMaster: Export Markdown As...": pick a format, the engine writes the file next to the document. */
+/** "loregic: Export Markdown As...": pick a format, the engine writes the file next to the document. */
 class ExportMarkdownHandler : AnAction() {
     override fun getActionUpdateThread() = ActionUpdateThread.BGT
 
@@ -34,7 +34,7 @@ class ExportMarkdownHandler : AnAction() {
         val file = event.getData(CommonDataKeys.VIRTUAL_FILE)?.takeIf(::isMarkdown) ?: return
         val unsaved = FileDocumentManager.getInstance().getCachedDocument(file)?.text
 
-        ProgressManager.getInstance().run(object : Task.Backgroundable(project, "Loading the LoreMaster export formats", false) {
+        ProgressManager.getInstance().run(object : Task.Backgroundable(project, "Loading the loregic export formats", false) {
             override fun run(indicator: ProgressIndicator) {
                 val formats = runCatching { listExportFormats(engine()) }
                 ApplicationManager.getApplication().invokeLater {
@@ -105,7 +105,7 @@ class ExportMarkdownHandler : AnAction() {
     private fun tell(project: Project, message: String, type: NotificationType) = notification(message, type).notify(project)
 
     private fun notification(message: String, type: NotificationType): Notification =
-        NotificationGroupManager.getInstance().getNotificationGroup("LoreMaster").createNotification("LoreMaster", message, type)
+        NotificationGroupManager.getInstance().getNotificationGroup("loregic").createNotification("loregic", message, type)
 
     private fun engine() = ApplicationManager.getApplication().getService(EngineProcessStore::class.java).connection()
 

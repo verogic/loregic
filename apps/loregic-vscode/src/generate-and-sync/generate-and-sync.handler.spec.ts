@@ -85,7 +85,7 @@ describe('generate and sync', () => {
 
       expect(scenario.requests).toEqual([SETTINGS_READ_METHOD, GENERATORS_RUN_METHOD])
       expect(scenario.syncs).toEqual(['/w'])
-      expect(scenario.messages).toEqual(['info: LoreMaster: 1 page written, 0 unchanged, 0 removed by 1 generator.'])
+      expect(scenario.messages).toEqual(['info: loregic: 1 page written, 0 unchanged, 0 removed by 1 generator.'])
     })
 
     it('syncs on warnings alone, without asking', async () => {
@@ -94,7 +94,7 @@ describe('generate and sync', () => {
       await generateAndSyncCommand(deps())
 
       expect(scenario.syncs).toEqual(['/w'])
-      expect(scenario.messages.some(message => message.startsWith('warn: LoreMaster: 0 pages written'))).toBe(true)
+      expect(scenario.messages.some(message => message.startsWith('warn: loregic: 0 pages written'))).toBe(true)
       expect(scenario.messages.some(message => message.includes('Sync anyway?'))).toBe(false)
     })
 
@@ -116,7 +116,7 @@ describe('generate and sync', () => {
       await generateAndSyncCommand(deps())
 
       expect(scenario.requests).toEqual([SETTINGS_READ_METHOD])
-      expect(scenario.messages).toEqual(['info: LoreMaster: no generators are configured, so only the Markdown is synced. Add one from the Generators view.'])
+      expect(scenario.messages).toEqual(['info: loregic: no generators are configured, so only the Markdown is synced. Add one from the Generators view.'])
       expect(scenario.syncs).toEqual(['/w'])
     })
 
@@ -125,7 +125,7 @@ describe('generate and sync', () => {
 
       await generateAndSyncCommand(deps())
 
-      expect(scenario.messages.at(-1)).toBe('error: LoreMaster: settings are invalid')
+      expect(scenario.messages.at(-1)).toBe('error: loregic: settings are invalid')
       expect(scenario.syncs).toEqual([])
     })
 
@@ -134,7 +134,7 @@ describe('generate and sync', () => {
 
       await generateAndSyncCommand(deps())
 
-      expect(scenario.messages).toEqual(['info: LoreMaster: open a folder to generate and sync its documentation.'])
+      expect(scenario.messages).toEqual(['info: loregic: open a folder to generate and sync its documentation.'])
       expect(scenario.syncs).toEqual([])
     })
   })

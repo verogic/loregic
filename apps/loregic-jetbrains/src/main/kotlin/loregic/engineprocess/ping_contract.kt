@@ -1,4 +1,4 @@
-package loremaster.engineprocess
+package loregic.engineprocess
 
 /** The engine's `ping` method: no params, answers [PingResult]. */
 const val METHOD_PING = "ping"

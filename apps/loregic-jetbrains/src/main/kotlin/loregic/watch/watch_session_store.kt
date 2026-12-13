@@ -1,4 +1,4 @@
-package loremaster.watch
+package loregic.watch
 
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.Disposable
@@ -9,19 +9,19 @@ import com.intellij.openapi.project.Project
 import com.intellij.openapi.vfs.VirtualFileManager
 import com.intellij.openapi.vfs.newvfs.BulkFileListener
 import com.intellij.openapi.vfs.newvfs.events.VFileEvent
-import loremaster.engineprocess.EngineProcessStore
-import loremaster.engineprogress.TaskReport
-import loremaster.engineprogress.notify
-import loremaster.configdescription.describeConfig
-import loremaster.pluginsettings.PluginSettingsStore
-import loremaster.pluginsettings.effectiveNumber
-import loremaster.projectsettings.readProjectSettings
+import loregic.engineprocess.EngineProcessStore
+import loregic.engineprogress.TaskReport
+import loregic.engineprogress.notify
+import loregic.configdescription.describeConfig
+import loregic.pluginsettings.PluginSettingsStore
+import loregic.pluginsettings.effectiveNumber
+import loregic.projectsettings.readProjectSettings
 import java.nio.file.Files
 import java.nio.file.Path
 import java.security.MessageDigest
 import java.util.concurrent.ConcurrentHashMap
 
-private val LOG = Logger.getInstance("loremaster.watch")
+private val LOG = Logger.getInstance("loregic.watch")
 
 /**
  * Watch mode of one project: while on, a change to a Markdown file, the settings, or a file a generator reads is synced on its
@@ -46,7 +46,7 @@ class WatchSessionStore(private val project: Project) : Disposable {
         val engineStore = ApplicationManager.getApplication().getService(EngineProcessStore::class.java)
         val engine = engineStore.connection()
         if (readProjectSettings(engine, root).settings.outputs.isEmpty()) {
-            return "Set up an output first (LoreMaster: Open Project Settings); watching needs somewhere to send the pages."
+            return "Set up an output first (loregic: Open Project Settings); watching needs somewhere to send the pages."
         }
         val quietMs = (effectiveNumber(describeConfig(engine), PluginSettingsStore.current(), "watchDebounceSeconds") ?: 2) * 1000L
         val folder = Path.of(root)

@@ -58,7 +58,7 @@ function placeOutput (description: ConfigDescription, read: SettingsReadResult, 
     return read.firstSync ? [created] : [...current, created]
   }
   if (index < 0 || index >= current.length) {
-    return 'That storage is no longer in your LoreMaster settings.'
+    return 'That storage is no longer in your loregic settings.'
   }
 
   return current.map((output, position) => position === index ? valuesToOutput(description, values, output) : output)

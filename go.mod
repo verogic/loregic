@@ -1,4 +1,4 @@
-module lore-master
+module loregic
 
 go 1.25.0
 

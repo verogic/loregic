@@ -1,12 +1,12 @@
-package loremaster.outputs
+package loregic.outputs
 
-import loremaster.configdescription.ChoiceDescriptor
-import loremaster.configdescription.ConfigDescription
-import loremaster.configdescription.FIELD_CHOICE
-import loremaster.configdescription.FIELD_LIST
-import loremaster.configdescription.FIELD_NUMBER
-import loremaster.configdescription.FieldDescriptor
-import loremaster.configdescription.PlatformDescriptor
+import loregic.configdescription.ChoiceDescriptor
+import loregic.configdescription.ConfigDescription
+import loregic.configdescription.FIELD_CHOICE
+import loregic.configdescription.FIELD_LIST
+import loregic.configdescription.FIELD_NUMBER
+import loregic.configdescription.FieldDescriptor
+import loregic.configdescription.PlatformDescriptor
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse

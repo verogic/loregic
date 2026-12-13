@@ -3,7 +3,7 @@ package syncexecution
 import (
 	"slices"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // diagramSource is one diagram of a document: its language and its source.

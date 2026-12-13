@@ -57,14 +57,14 @@ describe('addLinkChecks', () => {
   it('marks a link to a missing file as broken', () => {
     const attrs = check('./gone.md', { exists: false, synced: BOTH })
 
-    expect(attrs.class).toBe('loremaster-link-broken')
+    expect(attrs.class).toBe('loregic-link-broken')
     expect(attrs.title).toContain('gone.md')
   })
 
   it('marks a link from a synced file to one no storage syncs', () => {
     const attrs = check('./b.md', { exists: true, synced: { [DOC]: true, [B]: false } })
 
-    expect(attrs.class).toBe('loremaster-link-unsynced')
+    expect(attrs.class).toBe('loregic-link-unsynced')
   })
 
   it('leaves a resolving link alone, whatever follows the file name', () => {
@@ -80,7 +80,7 @@ describe('addLinkChecks', () => {
   it('draws the mark without changing the parsed page, which VS Code renders again', () => {
     const { token, attrs } = drawn('./gone.md', { exists: false, synced: BOTH })
 
-    expect(attrs.class).toBe('loremaster-link-broken')
+    expect(attrs.class).toBe('loregic-link-broken')
     expect(token.attrs).toEqual([['href', './gone.md']])
   })
 

@@ -5,7 +5,7 @@ Status: accepted (2026-10-01). Issues: #5 (engine), #6 (VS Code), #10 (Visual St
 ## Decision
 
 All logic that touches Markdown or a documentation platform lives in Go libraries
-(`libs/*`) behind one binary, `lore-master-engine` (`apps/loregic-engine`). Each editor
+(`libs/*`) behind one binary, `loregic-engine` (`apps/loregic-engine`). Each editor
 extension spawns that binary and talks JSON-RPC 2.0 over stdin/stdout: the
 language-server pattern. The engine never imports anything editor-specific.
 
@@ -73,6 +73,6 @@ cross-compilation, a mature Markdown parser (goldmark), and existing `go-app` /
 - The slice architecture is applied in Go by convention plus `tools/slicecheck`, since the
   ESLint rules are TypeScript-only.
 - The engine is cross-compiled by mnci's `go-app` `build-all` target (mnci #226, released
-  in 4.11.0): one static binary per platform under `dist/platforms/lore-master-engine/`.
+  in 4.11.0): one static binary per platform under `dist/platforms/loregic-engine/`.
   Shipping it inside the extension needs a `vscode-extension` kind that can bundle a
   sidecar (mnci #225).

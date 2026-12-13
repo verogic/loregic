@@ -59,7 +59,7 @@ describe('GeneratorsViewProvider', () => {
     const item = view.getTreeItem(first)
     expect(item.description).toBe('→ docs/tests')
     expect((item.iconPath as { id: string }).id).toBe('beaker')
-    expect(item.contextValue).toBe('loreMasterGenerator')
+    expect(item.contextValue).toBe('loregicGenerator')
     expect(String(item.tooltip)).toContain('Writes to: docs/tests')
     expect(String(item.tooltip)).toContain('Reads: reports/, **/junit*.xml')
     expect(String(item.tooltip)).toContain('Index page title: CI results')

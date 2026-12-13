@@ -5,11 +5,11 @@ import (
 	"os"
 	"path/filepath"
 
-	"lore-master/apps/loregic-engine/mermaidrendering"
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/d2rendering"
-	"lore-master/libs/markdown-export/documentexport"
+	"loregic/apps/loregic-engine/mermaidrendering"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/d2rendering"
+	"loregic/libs/markdown-export/documentexport"
 )
 
 // RunExport handles export/run: one document converted and written next to it or into a folder, or

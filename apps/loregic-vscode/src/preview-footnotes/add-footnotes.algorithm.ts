@@ -51,7 +51,7 @@ function referencesIn (text: FootnoteToken, state: FootnoteState, definitions: M
     const before = new state.Token('text', '', 0)
     before.content = text.content.slice(last, match.index)
     const reference = new state.Token('html_inline', '', 0)
-    reference.content = `<sup class="loremaster-footnote-ref"><a id="fnref-${slug(id)}" href="#fn-${slug(id)}">[${numbers.get(id)}]</a></sup>`
+    reference.content = `<sup class="loregic-footnote-ref"><a id="fnref-${slug(id)}" href="#fn-${slug(id)}">[${numbers.get(id)}]</a></sup>`
     parts.push(before, reference)
     last = match.index + match[0].length
   }
@@ -75,7 +75,7 @@ function inlineHtml (md: FootnoteMarkdownIt, source: string, env: unknown): stri
  * defined is left as written.
  */
 export function addFootnotes<Md extends FootnoteMarkdownIt> (md: Md): Md {
-  md.core.ruler.push('loremaster_footnotes', state => {
+  md.core.ruler.push('loregic_footnotes', state => {
     const definitions = takeDefinitions(state.tokens)
     if (definitions.size === 0) { return }
     const numbers = new Map<string, number>()
@@ -85,10 +85,10 @@ export function addFootnotes<Md extends FootnoteMarkdownIt> (md: Md): Md {
     }
     if (numbers.size === 0) { return }
     const items = [...numbers].map(([id]) =>
-      `<li id="fn-${slug(id)}">${inlineHtml(md, definitions.get(id) ?? '', state.env)} <a class="loremaster-footnote-back" href="#fnref-${slug(id)}" title="Back to the text">↩</a></li>`)
+      `<li id="fn-${slug(id)}">${inlineHtml(md, definitions.get(id) ?? '', state.env)} <a class="loregic-footnote-back" href="#fnref-${slug(id)}" title="Back to the text">↩</a></li>`)
     const list = new state.Token('html_block', '', 0)
     list.block = true
-    list.content = `<hr class="loremaster-footnotes-rule"><ol class="loremaster-footnotes">${items.join('')}</ol>\n`
+    list.content = `<hr class="loregic-footnotes-rule"><ol class="loregic-footnotes">${items.join('')}</ol>\n`
     state.tokens.push(list)
   })
 

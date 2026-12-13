@@ -1,7 +1,7 @@
 import type { DisplayOptions } from './page-tree.contract'
 
 /** The kinds of location row, as the `viewItem` of a menu `when` clause names them. */
-export type LocationKind = 'loreMasterLocal' | 'loreMasterStorage'
+export type LocationKind = 'loregicLocal' | 'loregicStorage'
 
 /**
  * The context value of a location row: its kind and how it is shown now, one word each, so a menu can offer the other choice

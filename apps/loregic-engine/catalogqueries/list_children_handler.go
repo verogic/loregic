@@ -3,10 +3,10 @@ package catalogqueries
 import (
 	"context"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/apps/loregic-engine/sessionlifecycle"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/sessionlifecycle"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // ListChildren handles page/children.

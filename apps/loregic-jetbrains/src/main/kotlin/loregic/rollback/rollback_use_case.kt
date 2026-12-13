@@ -1,6 +1,6 @@
-package loremaster.rollback
+package loregic.rollback
 
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter

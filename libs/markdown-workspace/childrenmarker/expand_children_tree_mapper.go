@@ -4,8 +4,8 @@ import (
 	"path"
 	"strings"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 // ExpandTree returns the documents whose Markdown holds a children marker, each with the

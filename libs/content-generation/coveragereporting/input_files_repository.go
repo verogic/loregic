@@ -7,7 +7,7 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/libs/content-generation/inputselection"
+	"loregic/libs/content-generation/inputselection"
 )
 
 // defaultInput selects the reports the common tools write: Cobertura (coverlet, coverage.py,

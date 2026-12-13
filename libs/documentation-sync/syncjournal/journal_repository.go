@@ -36,7 +36,7 @@ func DirFor(cacheRoot string, workspaceRoot string) string {
 	}
 	sum := sha256.Sum256([]byte(strings.ToLower(filepath.ToSlash(absolute))))
 
-	return filepath.Join(cacheRoot, "lore-master", "journals", hex.EncodeToString(sum[:])[:16])
+	return filepath.Join(cacheRoot, "loregic", "journals", hex.EncodeToString(sum[:])[:16])
 }
 
 // NewID makes an id that sorts by time.

@@ -1,4 +1,4 @@
-package loremaster.pages
+package loregic.pages
 
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.actionSystem.AnAction
@@ -7,15 +7,15 @@ import com.intellij.openapi.fileChooser.FileChooser
 import com.intellij.openapi.fileChooser.FileChooserDescriptorFactory
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.engineprogress.TaskReport
-import loremaster.engineprogress.chooseOne
-import loremaster.engineprogress.runEngineTask
-import loremaster.configdescription.DELIVERY_SITE
-import loremaster.configdescription.describeConfig
-import loremaster.configdescription.isSite
-import loremaster.projectsettings.OutputSettings
-import loremaster.projectsettings.readProjectSettings
+import loregic.engineprocess.EngineRpcClient
+import loregic.engineprogress.TaskReport
+import loregic.engineprogress.chooseOne
+import loregic.engineprogress.runEngineTask
+import loregic.configdescription.DELIVERY_SITE
+import loregic.configdescription.describeConfig
+import loregic.configdescription.isSite
+import loregic.projectsettings.OutputSettings
+import loregic.projectsettings.readProjectSettings
 
 /** What a Pages action does once its output is chosen. */
 typealias PagesStep = (engine: EngineRpcClient, root: String, index: Int, output: OutputSettings) -> TaskReport
@@ -34,7 +34,7 @@ abstract class PagesAction(private val title: String) : AnAction() {
             val outputs = readProjectSettings(engine, root).settings.outputs.withIndex().filter { description.isSite(it.value.platform) }
             if (outputs.isEmpty()) {
                 val sites = description.platforms.filter { it.delivery == DELIVERY_SITE }.joinToString(" or ") { it.id }
-                return@runEngineTask TaskReport("No $sites output is configured in loreMaster.outputs.", NotificationType.WARNING)
+                return@runEngineTask TaskReport("No $sites output is configured in loregic.outputs.", NotificationType.WARNING)
             }
             val chosen = if (outputs.size == 1) outputs.single() else choose(project, outputs)
 
@@ -47,12 +47,12 @@ abstract class PagesAction(private val title: String) : AnAction() {
     }
 }
 
-/** "LoreMaster: Check GitHub Pages": what a publish would add, change or remove. */
+/** "loregic: Check GitHub Pages": what a publish would add, change or remove. */
 class CheckPagesHandler : PagesAction("Checking GitHub Pages") {
     override fun prepare(project: Project): PagesStep = { engine, root, index, output -> checkReport(output, checkPages(engine, root, index)) }
 }
 
-/** "LoreMaster: Build GitHub Pages Site...": the static site into a folder you pick; no git, no network. */
+/** "loregic: Build GitHub Pages Site...": the static site into a folder you pick; no git, no network. */
 class BuildPagesHandler : PagesAction("Building the site") {
     override fun prepare(project: Project): PagesStep? {
         val descriptor = FileChooserDescriptorFactory.createSingleFolderDescriptor().withTitle("Folder for the site")
@@ -69,10 +69,10 @@ class BuildPagesHandler : PagesAction("Building the site") {
     }
 }
 
-/** "LoreMaster: Publish GitHub Pages": pushes the site to the output's branch with your own git. Asks first. */
+/** "loregic: Publish GitHub Pages": pushes the site to the output's branch with your own git. Asks first. */
 class PublishPagesHandler : PagesAction("Publishing GitHub Pages") {
     override fun prepare(project: Project): PagesStep? {
-        val answer = Messages.showYesNoDialog(project, "Publish the site to its branch with git now?", "LoreMaster: Publish", Messages.getQuestionIcon())
+        val answer = Messages.showYesNoDialog(project, "Publish the site to its branch with git now?", "loregic: Publish", Messages.getQuestionIcon())
         if (answer != Messages.YES) {
             return null
         }

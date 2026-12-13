@@ -10,7 +10,7 @@ import (
 	"net/url"
 	"path"
 
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // attachmentV1 is an attachment as v1 returns it. The comment sits in metadata on some

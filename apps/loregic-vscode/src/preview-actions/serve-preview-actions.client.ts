@@ -5,7 +5,7 @@ import { ACTION_SCHEME, parsePreviewActionLink } from './preview-action-link.map
 export type PreviewActionHandler = (params: Record<string, string>) => Promise<void> | void
 
 /**
- * Serves the links LoreMaster puts in the Markdown preview. The preview opens such a link as a document; reading it runs the
+ * Serves the links loregic puts in the Markdown preview. The preview opens such a link as a document; reading it runs the
  * handler of the action it names, and the tab it opened is closed again. A link for an action nobody handles does nothing.
  */
 export function servePreviewActions (handlers: Record<string, PreviewActionHandler>): vscode.Disposable {

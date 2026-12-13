@@ -8,7 +8,7 @@ import (
 	"path/filepath"
 	"slices"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 // builtinDefaults are what an output gets when it says nothing; writing them out would
@@ -21,7 +21,7 @@ var builtinDefaults = map[string]string{
 }
 
 // SaveFolderSettings writes configuration into the workspace folder's
-// .vscode/settings.json (#308). Only the loreMaster.outputs, ignore, skipGitignored and
+// .vscode/settings.json (#308). Only the loregic.outputs, ignore, skipGitignored and
 // generators keys are touched: every comment and every other setting stays where it was.
 // Values an output would inherit anyway (the user's base URL, a default) are left out, so
 // a base URL set once in User settings is not copied into the folder. The settings are
@@ -31,7 +31,7 @@ func SaveFolderSettings(workspaceRoot string, settings workspacesettings.Setting
 }
 
 // saveInto writes the configuration into path: a settings.json, or, with nested, the `settings`
-// object of a .code-workspace file. Only LoreMaster's keys are touched either way.
+// object of a .code-workspace file. Only loregic's keys are touched either way.
 func saveInto(path string, nested bool, workspaceRoot string, settings workspacesettings.Settings) error {
 	if err := workspacesettings.ValidateAllowingNoOutputs(settings); err != nil {
 		return err

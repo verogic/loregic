@@ -4,8 +4,8 @@ package commentscanning
 import (
 	"strings"
 
-	"lore-master/libs/code-notes/commentsyntax"
-	"lore-master/libs/code-notes/notetags"
+	"loregic/libs/code-notes/commentsyntax"
+	"loregic/libs/code-notes/notetags"
 )
 
 // leadingMarks are what may sit between a comment's marker and its text: blanks, the stars down the side of a

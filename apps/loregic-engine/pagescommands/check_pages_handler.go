@@ -7,9 +7,9 @@ import (
 	"slices"
 	"strings"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/github-pages/sitepublish"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/github-pages/sitepublish"
 )
 
 // maxCheckChanges caps the file list of a check result; the total is always complete.

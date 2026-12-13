@@ -3,8 +3,8 @@ package commentscanning
 import (
 	"testing"
 
-	"lore-master/libs/code-notes/commentsyntax"
-	"lore-master/libs/code-notes/notetags"
+	"loregic/libs/code-notes/commentsyntax"
+	"loregic/libs/code-notes/notetags"
 )
 
 func scan(t *testing.T, file string, text string) []notetags.Note {

@@ -1,16 +1,16 @@
-package loremaster.exportmarkdown
+package loregic.exportmarkdown
 
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertTrue
 
-/** The export against the real engine. Needs LORE_MASTER_ENGINE (a built engine); without it nothing runs. */
+/** The export against the real engine. Needs LOREGIC_ENGINE (a built engine); without it nothing runs. */
 class ExportMarkdownUseCaseTest {
     private fun withEngine(body: (EngineRpcClient) -> Unit) {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) {
             return
         }
@@ -31,7 +31,7 @@ class ExportMarkdownUseCaseTest {
 
     @Test
     fun `a document is exported next to itself, from the editor's unsaved text`() = withEngine { engine ->
-        val folder = Files.createTempDirectory("lore-master-export")
+        val folder = Files.createTempDirectory("loregic-export")
         try {
             val file = folder.resolve("note.md")
             Files.writeString(file, "# On disk\n")

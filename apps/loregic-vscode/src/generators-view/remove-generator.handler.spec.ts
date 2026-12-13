@@ -80,6 +80,6 @@ describe('removeGeneratorCommand', () => {
 
     await removeGeneratorCommand(deps('settings are invalid'), { index: 1, generator: api })
 
-    expect(messages.at(-1)).toBe('error: LoreMaster: settings are invalid')
+    expect(messages.at(-1)).toBe('error: loregic: settings are invalid')
   })
 })

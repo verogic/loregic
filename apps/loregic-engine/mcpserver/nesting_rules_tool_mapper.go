@@ -4,12 +4,12 @@ import (
 	"fmt"
 	"strings"
 
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
-const nestingRulesToolName = "loremaster_nesting_rules"
+const nestingRulesToolName = "loregic_nesting_rules"
 
-const nestingRulesToolDescription = "Returns LoreMaster's documentation nesting and titling rules, so a Markdown file you create nests under the right page and is titled the way the sync expects."
+const nestingRulesToolDescription = "Returns loregic's documentation nesting and titling rules, so a Markdown file you create nests under the right page and is titled the way the sync expects."
 
 // nestingRulesTool is the tool's advertised shape. It takes no arguments.
 func nestingRulesTool() toolDescriptor {
@@ -30,7 +30,7 @@ func nestingRulesResult() toolCallResult {
 	conventions := documenttree.NestingConventions()
 
 	var text strings.Builder
-	text.WriteString("LoreMaster places and titles pages by these rules. The nesting rules are tried in order; the first that applies decides the page's parent.\n")
+	text.WriteString("loregic places and titles pages by these rules. The nesting rules are tried in order; the first that applies decides the page's parent.\n")
 	for _, convention := range conventions {
 		fmt.Fprintf(&text, "\n- %s: %s", convention.Key, convention.Summary)
 	}

@@ -97,7 +97,7 @@ describe('rollbackSync', () => {
 
     expect(calls.rollbacks.map(call => [call.dryRun ?? false, call.force ?? false])).toEqual([[true, false], [false, false]])
     expect(log.confirmed[0]).toContain('Delete 1 page the sync created.')
-    expect(log.infos).toEqual(['LoreMaster: the sync was rolled back.'])
+    expect(log.infos).toEqual(['loregic: the sync was rolled back.'])
     expect(calls.closed).toBe(1)
   })
 
@@ -120,7 +120,7 @@ describe('rollbackSync', () => {
 
     expect(log.forced).toBe(1)
     expect(calls.rollbacks.map(call => call.force ?? false)).toEqual([false, false, true])
-    expect(log.infos).toEqual(['LoreMaster: the sync was rolled back.'])
+    expect(log.infos).toEqual(['loregic: the sync was rolled back.'])
   })
 
   it('leaves edited pages alone when the user declines to force', async () => {

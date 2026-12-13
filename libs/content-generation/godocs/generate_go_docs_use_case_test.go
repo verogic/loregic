@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 func joined(files []generatedfile.File) string {

@@ -3,8 +3,8 @@ package configcommands
 import (
 	"context"
 
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/configcatalog"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/configcatalog"
 )
 
 // DescribeConfig handles config/describe: the catalog of everything that can be configured.

@@ -9,7 +9,7 @@ import (
 )
 
 // BrowserEnvironmentVariable names the browser to use when the usual places hold none.
-const BrowserEnvironmentVariable = "LORE_MASTER_BROWSER"
+const BrowserEnvironmentVariable = "LOREGIC_BROWSER"
 
 // browserNames are looked up on PATH, in order.
 var browserNames = []string{"google-chrome", "google-chrome-stable", "chromium", "chromium-browser", "chrome", "msedge", "microsoft-edge"}
@@ -36,7 +36,7 @@ func systemLocator() locator {
 }
 
 // findBrowser answers the path of a Chromium-based browser: the one named by
-// LORE_MASTER_BROWSER, then one on PATH, then the install folders of Chrome, Chromium and Edge.
+// LOREGIC_BROWSER, then one on PATH, then the install folders of Chrome, Chromium and Edge.
 func findBrowser(l locator) (string, error) {
 	if named := l.getenv(BrowserEnvironmentVariable); named != "" {
 		if l.exists(named) {
@@ -92,7 +92,7 @@ func installedBrowsers(l locator) []string {
 }
 
 // FindBrowser answers the path of the Chrome, Chromium or Edge to drive: the one named by
-// LORE_MASTER_BROWSER, then one on PATH, then the usual install folders. Anything that draws in a
+// LOREGIC_BROWSER, then one on PATH, then the usual install folders. Anything that draws in a
 // browser (Storybook pages, Mermaid diagrams) finds it the same way.
 func FindBrowser() (string, error) {
 	return findBrowser(systemLocator())

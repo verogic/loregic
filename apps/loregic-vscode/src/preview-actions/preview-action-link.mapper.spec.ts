@@ -23,6 +23,6 @@ describe('the action links of the preview', () => {
 
   it('ignore any other link', () => {
     expect(parsePreviewActionLink(parts('https://example.com/export?document=x'))).toBeUndefined()
-    expect(parsePreviewActionLink(parts('loremaster-action:'))).toBeUndefined()
+    expect(parsePreviewActionLink(parts('loregic-action:'))).toBeUndefined()
   })
 })

@@ -5,7 +5,7 @@ import (
 	"strconv"
 	"strings"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 // nameAttachments gives each distinct file a name that is unique on the page. A file

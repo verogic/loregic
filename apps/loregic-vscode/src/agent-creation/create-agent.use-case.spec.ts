@@ -43,8 +43,8 @@ describe('createAgent', () => {
     expect(requests).toEqual([{ method: AGENT_INSTRUCTIONS_METHOD, params: { workspaceRoot: '/w' } }])
     expect(result.outcomes.map(entry => entry.outcome)).toEqual(['created', 'created', 'created'])
     expect(result.hasConfig).toBe(true)
-    expect(files.files.get('.claude/agents/loremaster-writer.md')).toContain('RULES')
-    expect(files.files.get('.github/agents/loremaster-writer.agent.md')).toContain('RULES')
+    expect(files.files.get('.claude/agents/loregic-writer.md')).toContain('RULES')
+    expect(files.files.get('.github/agents/loregic-writer.agent.md')).toContain('RULES')
     expect(files.files.get('AGENTS.md')).toContain('RULES')
   })
 
@@ -54,7 +54,7 @@ describe('createAgent', () => {
     await createAgent(deps(files), [targetById('vscode-agent')])
 
     expect(files.files.size).toBe(1)
-    expect(files.files.has('.github/agents/loremaster-writer.agent.md')).toBe(true)
+    expect(files.files.has('.github/agents/loregic-writer.agent.md')).toBe(true)
   })
 
   it('updates what it wrote before, reports what is already current, and appends to a shared file', async () => {
@@ -82,7 +82,7 @@ describe('createAgent', () => {
   })
 
   it('asks before replacing a file it did not write, and leaves it when the answer is no', async () => {
-    const files = memoryFiles({ '.claude/agents/loremaster-writer.md': '# My own agent\n' })
+    const files = memoryFiles({ '.claude/agents/loregic-writer.md': '# My own agent\n' })
     const asked: string[] = []
 
     const declined = await createAgent({
@@ -94,14 +94,14 @@ describe('createAgent', () => {
       },
     }, [targetById('claude-code')])
 
-    expect(asked).toEqual(['.claude/agents/loremaster-writer.md'])
+    expect(asked).toEqual(['.claude/agents/loregic-writer.md'])
     expect(declined.outcomes[0].outcome).toBe('skipped')
-    expect(files.files.get('.claude/agents/loremaster-writer.md')).toBe('# My own agent\n')
+    expect(files.files.get('.claude/agents/loregic-writer.md')).toBe('# My own agent\n')
 
     const accepted = await createAgent(deps(files, [true]), [targetById('claude-code')])
 
     expect(accepted.outcomes[0].outcome).toBe('updated')
-    expect(files.files.get('.claude/agents/loremaster-writer.md')).toContain(FILE_MARKER)
+    expect(files.files.get('.claude/agents/loregic-writer.md')).toContain(FILE_MARKER)
   })
 
   it('reports that the instructions are general when the workspace has no config', async () => {

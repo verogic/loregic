@@ -39,7 +39,7 @@ function nonce (): string {
 export async function addStorageForm (deps: StorageFormDeps): Promise<void> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder first.')
+    await vscode.window.showInformationMessage('loregic: open a folder first.')
 
     return
   }
@@ -49,7 +49,7 @@ export async function addStorageForm (deps: StorageFormDeps): Promise<void> {
     read = await deps.engine.request<SettingsReadResult>(SETTINGS_READ_METHOD, { workspaceRoot: folder })
     description = await describeConfig(deps.engine)
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${messageOf(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${messageOf(error)}`)
 
     return
   }
@@ -66,7 +66,7 @@ export async function addStorageForm (deps: StorageFormDeps): Promise<void> {
 export async function editStorageForm (deps: StorageFormDeps, node: StorageNode | undefined): Promise<void> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder first.')
+    await vscode.window.showInformationMessage('loregic: open a folder first.')
 
     return
   }
@@ -76,7 +76,7 @@ export async function editStorageForm (deps: StorageFormDeps, node: StorageNode 
     read = await deps.engine.request<SettingsReadResult>(SETTINGS_READ_METHOD, { workspaceRoot: folder })
     description = await describeConfig(deps.engine)
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${messageOf(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${messageOf(error)}`)
 
     return
   }
@@ -90,7 +90,7 @@ export async function editStorageForm (deps: StorageFormDeps, node: StorageNode 
 
 async function pickStorage (options: ConfiguredOutput[]): Promise<ConfiguredOutput | undefined> {
   if (options.length === 0) {
-    await vscode.window.showInformationMessage('LoreMaster: no storage to edit yet. Add one with "Add sync storage".')
+    await vscode.window.showInformationMessage('loregic: no storage to edit yet. Add one with "Add sync storage".')
 
     return undefined
   }
@@ -99,7 +99,7 @@ async function pickStorage (options: ConfiguredOutput[]): Promise<ConfiguredOutp
   }
   const picked = await vscode.window.showQuickPick(
     options.map(each => ({ label: each.label, description: each.detail, each })),
-    { title: 'LoreMaster: which storage?' },
+    { title: 'loregic: which storage?' },
   )
 
   return picked?.each
@@ -108,8 +108,8 @@ async function pickStorage (options: ConfiguredOutput[]): Promise<ConfiguredOutp
 /** One form panel: lookups and saving are driven by its messages until it closes. */
 function open (deps: StorageFormDeps, folder: string, init: StorageFormInit, index: number | undefined): void {
   const panel = vscode.window.createWebviewPanel(
-    'loreMasterStorageForm',
-    init.mode === 'edit' ? 'LoreMaster: edit storage' : 'LoreMaster: add storage',
+    'loregicStorageForm',
+    init.mode === 'edit' ? 'loregic: edit storage' : 'loregic: add storage',
     vscode.ViewColumn.Active,
     { enableScripts: true, retainContextWhenHidden: true },
   )
@@ -154,7 +154,7 @@ function open (deps: StorageFormDeps, folder: string, init: StorageFormInit, ind
         if (result.saved) {
           panel.dispose()
           await vscode.commands.executeCommand(REFRESH_STORAGES_COMMAND)
-          await vscode.window.showInformationMessage('LoreMaster: storage saved.')
+          await vscode.window.showInformationMessage('loregic: storage saved.')
         } else {
           reply({ type: 'invalid', errors: result.errors, message: result.message })
         }

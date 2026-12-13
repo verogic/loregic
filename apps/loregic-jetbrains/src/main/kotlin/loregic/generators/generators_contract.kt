@@ -1,4 +1,4 @@
-package loremaster.generators
+package loregic.generators
 
 const val METHOD_GENERATORS_RUN = "generators/run"
 

@@ -1,4 +1,4 @@
-package loremaster.connection
+package loregic.connection
 
 import kotlin.test.Test
 import kotlin.test.assertEquals

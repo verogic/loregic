@@ -14,9 +14,9 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/settingsfixture"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/settingsfixture"
 )
 
 func connect(t *testing.T) *jsonrpc2.Conn {
@@ -117,7 +117,7 @@ func TestPublishPagesGeneratesAndPushesTheSite(t *testing.T) {
 	if _, err := os.Stat(filepath.Join(clone, "index.html")); err != nil {
 		t.Errorf("published site is missing index.html: %v", err)
 	}
-	if _, err := os.Stat(filepath.Join(clone, "assets", "lore-master.css")); err != nil {
+	if _, err := os.Stat(filepath.Join(clone, "assets", "loregic.css")); err != nil {
 		t.Errorf("published site is missing the stylesheet: %v", err)
 	}
 }

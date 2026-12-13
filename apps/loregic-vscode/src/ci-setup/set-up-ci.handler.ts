@@ -7,7 +7,7 @@ import { detectCiProviders } from './detect-ci-providers.policy'
 import { buildCiSetupGuide, planCiSetup, writePipeline } from './set-up-ci.use-case'
 
 /** The command id contributed in package.json. */
-export const SET_UP_CI_COMMAND = 'loreMaster.setUpCi'
+export const SET_UP_CI_COMMAND = 'loregic.setUpCi'
 
 export interface SetUpCiCommandDeps {
   engine:  EngineClient
@@ -18,14 +18,14 @@ export interface SetUpCiCommandDeps {
 const COPY = 'Copy pipeline'
 
 /**
- * Guides adding LoreMaster to the repository's CI. It reads the settings configured locally,
+ * Guides adding loregic to the repository's CI. It reads the settings configured locally,
  * works out which CI the repository uses (and asks when it cannot tell), opens a guide written
  * from those settings and offers the pipeline file to copy or to add.
  */
 export async function setUpCiCommand (deps: SetUpCiCommandDeps): Promise<void> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder to add it to your CI pipeline.')
+    await vscode.window.showInformationMessage('loregic: open a folder to add it to your CI pipeline.')
 
     return
   }
@@ -34,7 +34,7 @@ export async function setUpCiCommand (deps: SetUpCiCommandDeps): Promise<void> {
   try {
     const plan = await planCiSetup({ engine: deps.engine, files, workspaceRoot: folder, version: deps.version })
     if (plan.kind === 'no-outputs') {
-      await vscode.window.showInformationMessage('LoreMaster: this folder has no outputs yet. Add a storage first, then add it to your CI.')
+      await vscode.window.showInformationMessage('loregic: this folder has no outputs yet. Add a storage first, then add it to your CI.')
 
       return
     }
@@ -50,24 +50,24 @@ export async function setUpCiCommand (deps: SetUpCiCommandDeps): Promise<void> {
 
     const add = `Add ${pipeline.path}`
     const answer = await vscode.window.showInformationMessage(
-      `LoreMaster: the ${provider.label} guide is open. The pipeline is ready to copy or add.`,
+      `loregic: the ${provider.label} guide is open. The pipeline is ready to copy or add.`,
       COPY,
       add,
     )
 
     if (answer === COPY) {
       await vscode.env.clipboard.writeText(pipeline.content)
-      await vscode.window.showInformationMessage('LoreMaster: the pipeline is on your clipboard.')
+      await vscode.window.showInformationMessage('loregic: the pipeline is on your clipboard.')
     } else if (answer === add) {
       const outcome = await writePipeline(files, pipeline, async path =>
         await vscode.window.showWarningMessage(`${path} exists with other content. Replace it?`, { modal: true }, 'Replace') === 'Replace')
-      await vscode.window.showInformationMessage(`LoreMaster: ${outcome} ${pipeline.path}. Create the secrets from the guide, then commit it.`)
+      await vscode.window.showInformationMessage(`loregic: ${outcome} ${pipeline.path}. Create the secrets from the guide, then commit it.`)
       if (outcome === 'created' || outcome === 'updated') {
         await vscode.commands.executeCommand('vscode.open', vscode.Uri.joinPath(vscode.Uri.file(folder), ...pipeline.path.split('/')))
       }
     }
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${error instanceof Error ? error.message : String(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${error instanceof Error ? error.message : String(error)}`)
   }
 }
 
@@ -84,7 +84,7 @@ async function chooseProvider (folder: string): Promise<CiProvider | undefined> 
       provider,
     })).sort((a, b) => Number(b.description !== undefined) - Number(a.description !== undefined)),
     {
-      title:       'LoreMaster: which CI should run it?',
+      title:       'loregic: which CI should run it?',
       placeHolder: detected.length === 0 ? 'No pipeline found in this repository: pick the CI you use' : 'Pick the CI to write the guide for',
     },
   )

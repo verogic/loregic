@@ -9,7 +9,7 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/libs/documentation-sync/templatereference"
+	"loregic/libs/documentation-sync/templatereference"
 )
 
 // Template is a Confluence output's page layout as it was read: the storage format with its

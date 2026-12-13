@@ -36,7 +36,7 @@ function goAvailable (): boolean {
 
 function buildEngine (): string {
   const directory = mkdtempSync(join(tmpdir(), 'lore-engine-'))
-  const binary = join(directory, process.platform === 'win32' ? 'lore-master-engine.exe' : 'lore-master-engine')
+  const binary = join(directory, process.platform === 'win32' ? 'loregic-engine.exe' : 'loregic-engine')
   execFileSync('go', ['build', '-o', binary, './apps/loregic-engine'], { cwd: repoRoot, stdio: 'pipe' })
 
   return binary
@@ -223,7 +223,7 @@ function fakeConfluence (): { server: Server; rootId: string; pageCount: () => n
 
 // --- the test ------------------------------------------------------------------------
 
-const configured = process.env.LORE_MASTER_ENGINE_BIN
+const configured = process.env.LOREGIC_ENGINE_BIN
 const canRun = (configured && existsSync(configured)) || goAvailable()
 const describeWithEngine = canRun ? describe : describe.skip
 
@@ -271,7 +271,7 @@ describeWithEngine('a full sync through the real engine against a fake Confluenc
     }
   }
 
-  it('creates the pages, records them in lore-master.json, and is unchanged on the second run', async () => {
+  it('creates the pages, records them in loregic.json, and is unchanged on the second run', async () => {
     client = createEngineClient({ binaryPath })
 
     const session = await client.request<SessionOpenResult>(SESSION_OPEN_METHOD, {
@@ -294,8 +294,8 @@ describeWithEngine('a full sync through the real engine against a fake Confluenc
 
     // The engine recorded the pages in one state file and left the Markdown alone, so the second
     // run detects true no-ops rather than re-adopting by title.
-    expect(readFileSync(join(workspace, 'README.md'), 'utf8')).not.toContain('<!-- lore-master')
-    const state = JSON.parse(readFileSync(join(workspace, 'lore-master.json'), 'utf8')) as { storages: Record<string, { pages: Record<string, { pageId: string }> }> }
+    expect(readFileSync(join(workspace, 'README.md'), 'utf8')).not.toContain('<!-- loregic')
+    const state = JSON.parse(readFileSync(join(workspace, 'loregic.json'), 'utf8')) as { storages: Record<string, { pages: Record<string, { pageId: string }> }> }
     const [storage] = Object.values(state.storages)
     expect(Object.keys(storage.pages).sort((a, b) => a.localeCompare(b))).toEqual(expect.arrayContaining(['README.md']))
 

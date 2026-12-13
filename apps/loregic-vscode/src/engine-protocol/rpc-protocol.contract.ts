@@ -184,7 +184,7 @@ export interface Output {
   prune?:           boolean
 }
 
-/** One generator of the loreMaster.generators setting: what it reads and the folder it writes its pages to. */
+/** One generator of the loregic.generators setting: what it reads and the folder it writes its pages to. */
 export interface Generator {
   /** test-results (JUnit XML); other types are reserved. */
   type:         string
@@ -324,7 +324,7 @@ export interface AgentInstructionsParams {
 export interface AgentInstructionsResult {
   /** Markdown without a top-level heading, composed from the live rules and the workspace. */
   instructions: string
-  /** False when the workspace has no LoreMaster configuration yet. */
+  /** False when the workspace has no loregic configuration yet. */
   hasConfig:    boolean
 }
 

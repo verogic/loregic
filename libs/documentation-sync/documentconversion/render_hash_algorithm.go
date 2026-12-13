@@ -8,7 +8,7 @@ import (
 	"reflect"
 	"strconv"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // renderHash is the hash of a converted page body. The encoding names every node's

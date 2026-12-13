@@ -13,19 +13,19 @@ export const CI_PROVIDERS: readonly CiProvider[] = [
   {
     id:          'github-actions',
     label:       'GitHub Actions',
-    path:        '.github/workflows/lore-master.yml',
+    path:        '.github/workflows/loregic.yml',
     detectGlobs: ['.github/workflows/*.yml', '.github/workflows/*.yaml'],
   },
   {
     id:          'azure-pipelines',
     label:       'Azure Pipelines',
-    path:        '.azure-pipelines/lore-master.yml',
+    path:        '.azure-pipelines/loregic.yml',
     detectGlobs: ['azure-pipelines.yml', 'azure-pipelines.yaml', '.azure-pipelines/*.yml', '.azure-pipelines/*.yaml'],
   },
   {
     id:          'gitlab-ci',
     label:       'GitLab CI/CD',
-    path:        '.gitlab/lore-master.yml',
+    path:        '.gitlab/loregic.yml',
     detectGlobs: ['.gitlab-ci.yml', '.gitlab-ci.yaml', '.gitlab/*.yml'],
   },
   {
@@ -37,7 +37,7 @@ export const CI_PROVIDERS: readonly CiProvider[] = [
   {
     id:          'jenkins',
     label:       'Jenkins',
-    path:        'Jenkinsfile.lore-master',
+    path:        'Jenkinsfile.loregic',
     detectGlobs: ['Jenkinsfile', 'Jenkinsfile.*'],
   },
   {

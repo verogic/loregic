@@ -59,14 +59,14 @@ describe('runGeneratorCommand', () => {
     await runGeneratorCommand(view, row)
 
     expect(requests).toEqual([{ workspaceRoot: '/w', generators: [0] }])
-    expect(messages).toEqual(['info: LoreMaster: 1 page written, 1 unchanged, 0 removed by 1 generator.'])
+    expect(messages).toEqual(['info: loregic: 1 page written, 1 unchanged, 0 removed by 1 generator.'])
     expect(view.provider.getTreeItem(row).description).toBe('→ docs/tests · 1 written, 1 unchanged, 0 removed')
   })
 
   it('shows the engine\'s reason when the call fails', async () => {
     await runGeneratorCommand(deps('boom'), { index: 0, generator: tests })
 
-    expect(messages).toEqual(['error: LoreMaster: boom'])
+    expect(messages).toEqual(['error: loregic: boom'])
   })
 
   it('does nothing without a row', async () => {

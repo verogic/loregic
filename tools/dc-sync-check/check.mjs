@@ -5,7 +5,7 @@
 // command line or in a file that is committed). It cleans up after itself, so it is safe to
 // run against a shared automation space.
 //
-//   LORE_MASTER_ENGINE_BIN=... \
+//   LOREGIC_ENGINE_BIN=... \
 //   CONFLUENCE_DC_BASE_URL=https://atlassian.jato.com/confluence \
 //   CONFLUENCE_DC_PAT=<token> CONFLUENCE_DC_SPACE=AUT \
 //   node tools/dc-sync-check/check.mjs
@@ -27,9 +27,9 @@ function required (name) {
 
 const baseUrl = required('CONFLUENCE_DC_BASE_URL')
 const token = required('CONFLUENCE_DC_PAT')
-const enginePath = required('LORE_MASTER_ENGINE_BIN')
+const enginePath = required('LOREGIC_ENGINE_BIN')
 const space = process.env.CONFLUENCE_DC_SPACE || 'AUT'
-const titlePrefix = process.env.CONFLUENCE_DC_TITLE_PREFIX || 'LoreMaster check'
+const titlePrefix = process.env.CONFLUENCE_DC_TITLE_PREFIX || 'loregic check'
 // A unique H1 so the page never clashes with anything already in the space.
 const stamp = new Date().toISOString().replaceAll(/[:.]/g, '-')
 const h1 = `Sync check ${stamp}`

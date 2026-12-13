@@ -6,7 +6,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentdiscovery"
 )
 
 // MaxTitleLength is Confluence's limit on a page title, in characters.
@@ -55,12 +55,12 @@ func PageTitles(tree DocumentTree, prefix string) (map[documentdiscovery.Documen
 	if len(clashes) > 0 {
 		problems = append(problems, "These documents would get the same page title, and Confluence allows a title only once per space:\n"+
 			strings.Join(clashes, "\n")+
-			"\nGive all but one of each a \"title:\" line in its lore-master annotation, or change its H1.")
+			"\nGive all but one of each a \"title:\" line in its loregic annotation, or change its H1.")
 	}
 	if len(tooLong) > 0 {
 		problems = append(problems, fmt.Sprintf("These page titles are longer than Confluence's %d characters:\n", MaxTitleLength)+
 			strings.Join(tooLong, "\n")+
-			"\nShorten the H1, set a shorter \"title:\" in the lore-master annotation, or choose a shorter title prefix.")
+			"\nShorten the H1, set a shorter \"title:\" in the loregic annotation, or choose a shorter title prefix.")
 	}
 	if len(problems) > 0 {
 		return nil, fmt.Errorf("%s", strings.Join(problems, "\n\n"))

@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 func writeTemplateFile(t *testing.T, root string, name string, content string) {

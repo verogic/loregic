@@ -1,6 +1,6 @@
-package loremaster.outputs
+package loregic.outputs
 
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.util.concurrent.TimeUnit
 
 private const val LOOKUP_TIMEOUT_SECONDS = 60L

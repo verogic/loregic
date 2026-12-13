@@ -4,14 +4,14 @@ import (
 	"fmt"
 	"strings"
 
-	"lore-master/libs/content-generation/generatorregistry"
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/documentation-sync/workspacesettings"
+	"loregic/libs/content-generation/generatorregistry"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/documentation-sync/workspacesettings"
 )
 
 const listGeneratorsToolName = "list_generators"
 
-const listGeneratorsToolDescription = "Lists the generators LoreMaster has (test results, coverage, OpenAPI, Markdown imports, Storybook, and code documentation for Go, TypeScript, Python, C# and Dart) with what each reads and writes, and the generators configured in this workspace with the folder each writes to. Pages in those folders are written by a generator and overwritten on every run, so edit the source instead. Writes nothing."
+const listGeneratorsToolDescription = "Lists the generators loregic has (test results, coverage, OpenAPI, Markdown imports, Storybook, and code documentation for Go, TypeScript, Python, C# and Dart) with what each reads and writes, and the generators configured in this workspace with the folder each writes to. Pages in those folders are written by a generator and overwritten on every run, so edit the source instead. Writes nothing."
 
 func listGeneratorsTool() toolDescriptor {
 	return toolDescriptor{
@@ -81,7 +81,7 @@ func describeGenerators(report generatorsReport, hasWorkspace bool) string {
 	case !hasWorkspace:
 		text.WriteString("\n\nNo workspace is open, so the generators configured for it are not known.")
 	case len(report.Configured) == 0:
-		text.WriteString("\n\nThis workspace configures no generators (the `loreMaster.generators` setting).")
+		text.WriteString("\n\nThis workspace configures no generators (the `loregic.generators` setting).")
 	default:
 		text.WriteString("\n\nConfigured in this workspace (the pages in each output folder are generated, so do not edit them by hand):")
 		for _, generator := range report.Configured {

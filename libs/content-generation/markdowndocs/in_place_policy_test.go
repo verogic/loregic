@@ -5,7 +5,7 @@ import (
 	"reflect"
 	"testing"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 func TestInPlaceWhenTheInputIsTheOutputFolderOrMissing(t *testing.T) {

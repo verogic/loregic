@@ -23,7 +23,7 @@ func browserOrSkip(t *testing.T) string {
 }
 
 func TestHeightIsReadBackFromTheDump(t *testing.T) {
-	height, found := pageHeight(`<head><meta name="lore-master-height" content="1234"></head>`)
+	height, found := pageHeight(`<head><meta name="loregic-height" content="1234"></head>`)
 	if !found || height != 1234 {
 		t.Fatalf("got %d, %v", height, found)
 	}

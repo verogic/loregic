@@ -20,8 +20,8 @@ describe('every pipeline', () => {
 
     expect(file).toContain('1.2.3')
     expect(file).toContain('sha256sum --check')
-    expect(file).toContain('lore-master-vscode%40$LORE_MASTER_VERSION')
-    expect(file).toContain('./lore-master-engine sync --yes')
+    expect(file).toContain('loregic-vscode%40$LOREGIC_VERSION')
+    expect(file).toContain('./loregic-engine sync --yes')
     expect(file.endsWith('\n')).toBe(true)
     expect(file).not.toContain('\t')
   })
@@ -30,7 +30,7 @@ describe('every pipeline', () => {
     const withState = renderCiPipeline(provider, confluence)
     const without = renderCiPipeline(provider, pagesOnly)
 
-    expect(withState).toContain('git add -- lore-master.json || true')
+    expect(withState).toContain('git add -- loregic.json || true')
     expect(withState).toContain('[skip ci]')
     expect(without).not.toContain('git commit')
   })
@@ -49,15 +49,15 @@ describe('GitLab CI/CD', () => {
   const file = renderCiPipeline('gitlab-ci', confluence)
 
   it('is its own file that the main one includes, and runs on a push to the default branch that touches Markdown', () => {
-    expect(file).toContain('- local: .gitlab/lore-master.yml')
+    expect(file).toContain('- local: .gitlab/loregic.yml')
     expect(file).toContain('$CI_PIPELINE_SOURCE == "push" && $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH')
     expect(file).toContain("- '**/*.md'")
   })
 
   it('points the remote at a token only when the job writes', () => {
-    expect(file).toContain('${LORE_MASTER_GIT_TOKEN}')
-    expect(renderCiPipeline('gitlab-ci', { ...confluence, commitsAnnotations: false })).not.toContain('LORE_MASTER_GIT_TOKEN')
-    expect(renderCiPipeline('gitlab-ci', pagesOnly)).toContain('LORE_MASTER_GIT_TOKEN')
+    expect(file).toContain('${LOREGIC_GIT_TOKEN}')
+    expect(renderCiPipeline('gitlab-ci', { ...confluence, commitsAnnotations: false })).not.toContain('LOREGIC_GIT_TOKEN')
+    expect(renderCiPipeline('gitlab-ci', pagesOnly)).toContain('LOREGIC_GIT_TOKEN')
   })
 
   it('takes its secrets from the CI variables of the same name, so it lists none', () => {
@@ -80,7 +80,7 @@ describe('Jenkins', () => {
   const file = renderCiPipeline('jenkins', confluence)
 
   it('is a declarative pipeline that binds each secret as a credential of the same ID', () => {
-    expect(file.startsWith('// LoreMaster')).toBe(true)
+    expect(file.startsWith('// loregic')).toBe(true)
     expect(file).toContain('pipeline {')
     expect(file).toContain("CONFLUENCE_API_TOKEN = credentials('CONFLUENCE_API_TOKEN')")
     expect(file).toContain("CONFLUENCE_USER = credentials('CONFLUENCE_USER')")
@@ -106,7 +106,7 @@ describe('CircleCI', () => {
     const file = renderCiPipeline('circleci', confluence)
 
     expect(file).toContain('version: 2.1')
-    expect(file).toContain('lore-master-docs:')
+    expect(file).toContain('loregic-docs:')
     expect(file).toContain('only: main')
     expect(file).toContain('copy the job and the workflow into it')
   })

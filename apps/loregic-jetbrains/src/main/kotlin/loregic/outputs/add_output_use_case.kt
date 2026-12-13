@@ -1,11 +1,11 @@
-package loremaster.outputs
+package loregic.outputs
 
 import com.google.gson.Gson
 import com.google.gson.JsonArray
 import com.google.gson.JsonElement
 import com.google.gson.JsonObject
-import loremaster.configdescription.ConfigDescription
-import loremaster.engineprocess.EngineRpcClient
+import loregic.configdescription.ConfigDescription
+import loregic.engineprocess.EngineRpcClient
 import java.util.concurrent.TimeUnit
 
 private const val METHOD_SETTINGS_READ = "settings/read"
@@ -24,7 +24,7 @@ private fun isPlaceholder(description: ConfigDescription, output: JsonElement): 
 }
 
 /**
- * Adds [output] to the project's `loreMaster.outputs`, keeping everything else the settings hold. The engine reads the whole
+ * Adds [output] to the project's `loregic.outputs`, keeping everything else the settings hold. The engine reads the whole
  * configuration, we add one output to it, and the engine validates and writes it back (to `.vscode/settings.json`, keeping the
  * author's comments). Returns the index of the new output.
  */

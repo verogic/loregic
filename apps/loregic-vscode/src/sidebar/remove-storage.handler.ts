@@ -4,9 +4,9 @@ import { removeStorage } from './remove-storage.use-case'
 import type { StorageNode } from './configured-outputs.use-case'
 
 /** The command ids contributed in package.json. */
-export const REMOVE_STORAGE_COMMAND = 'loreMaster.removeStorage'
+export const REMOVE_STORAGE_COMMAND = 'loregic.removeStorage'
 /** Re-reads the Sync view, which lists the storages: after one is added, edited or removed. */
-export const REFRESH_STORAGES_COMMAND = 'loreMaster.refreshPages'
+export const REFRESH_STORAGES_COMMAND = 'loregic.refreshPages'
 
 /** Removes the storage the context menu was invoked on, after confirming. The node is the
  *  tree element VS Code passes from the view/item/context menu. */
@@ -19,7 +19,7 @@ export async function removeStorageCommand (deps: { engine: EngineClient }, node
     return
   }
 
-  const confirmed = await vscode.window.showWarningMessage('Remove this storage from your LoreMaster settings?', { modal: true }, 'Remove')
+  const confirmed = await vscode.window.showWarningMessage('Remove this storage from your loregic settings?', { modal: true }, 'Remove')
   if (confirmed !== 'Remove') {
     return
   }
@@ -27,6 +27,6 @@ export async function removeStorageCommand (deps: { engine: EngineClient }, node
   try {
     await removeStorage({ engine: deps.engine, workspaceRoot: folder, index: node.index })
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${error instanceof Error ? error.message : String(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${error instanceof Error ? error.message : String(error)}`)
   }
 }

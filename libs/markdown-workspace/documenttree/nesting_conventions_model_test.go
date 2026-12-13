@@ -4,8 +4,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
 )
 
 // The nesting conventions must stay aligned with the Rule constants the policy uses: the
@@ -49,7 +49,7 @@ func TestTheRulesNameTheAnnotationAndTheTreeBuilderAgrees(t *testing.T) {
 		if convention.Key != string(RuleExplicitParent) && convention.Key != "title" {
 			continue
 		}
-		if !strings.Contains(convention.Summary, "<!-- lore-master") || !strings.Contains(convention.Summary, "not YAML front matter") {
+		if !strings.Contains(convention.Summary, "<!-- loregic") || !strings.Contains(convention.Summary, "not YAML front matter") {
 			t.Errorf("%s does not say the annotation, not front matter, carries it: %s", convention.Key, convention.Summary)
 		}
 	}
@@ -64,7 +64,7 @@ func TestTheRulesNameTheAnnotationAndTheTreeBuilderAgrees(t *testing.T) {
 	}
 	tree, err := BuildTree([]documentparsing.MarkdownDocument{
 		parse("parent.md", "# Parent\n"),
-		parse("a/by-annotation.md", "<!-- lore-master\nparent: /parent.md\ntitle: Renamed\n-->\n# Original\n"),
+		parse("a/by-annotation.md", "<!-- loregic\nparent: /parent.md\ntitle: Renamed\n-->\n# Original\n"),
 		parse("a/by-front-matter.md", "---\nparent: /parent.md\ntitle: Ignored\n---\n# Heading\n"),
 	})
 	if err != nil {

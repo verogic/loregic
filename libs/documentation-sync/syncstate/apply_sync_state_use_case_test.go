@@ -7,8 +7,8 @@ import (
 	"testing"
 	"time"
 
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 func TestApplyGivesEachDocumentItsRecordedPageAndKeepsWhatTheAuthorSet(t *testing.T) {

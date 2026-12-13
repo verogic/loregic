@@ -1,8 +1,8 @@
-package loremaster.watch
+package loregic.watch
 
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.generators.describeRuns
-import loremaster.generators.runGenerators
+import loregic.engineprocess.EngineRpcClient
+import loregic.generators.describeRuns
+import loregic.generators.runGenerators
 import java.util.concurrent.TimeUnit
 
 /** What applying a batch did: the files it is known to have written (so their change events are not mistaken for the user's). */

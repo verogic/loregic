@@ -1,8 +1,8 @@
 # Releasing
 
-Every merge to `main` releases the extension, `lore-master-vscode`: `nx release` reads the
+Every merge to `main` releases the extension, `loregic-vscode`: `nx release` reads the
 conventional commits since the last tag, versions it, tags it, creates the GitHub Release,
-publishes to the Marketplace, and attaches the engine binaries (`lore-master-engine-<version>`
+publishes to the Marketplace, and attaches the engine binaries (`loregic-engine-<version>`
 zips and a `sha256` file; see [the CLI](../cli.md#getting-the-binary-in-ci)).
 
 ## What decides the version
@@ -21,7 +21,7 @@ zips and a `sha256` file; see [the CLI](../cli.md#getting-the-binary-in-ci)).
 Put a **version directive** commit in the PR:
 
 ```
-version(lore-master-vscode)[0.16.0]: the first minor with the Storybook generator
+version(loregic-vscode)[0.16.0]: the first minor with the Storybook generator
 ```
 
 The release uses exactly `0.16.0`. No repository variable is needed. This needs `@mnci/cli`

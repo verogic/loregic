@@ -1,10 +1,10 @@
-package loremaster.pages
+package loregic.pages
 
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.generators.describeRuns
-import loremaster.generators.runGenerators
-import loremaster.syncview.readPageTree
-import loremaster.projectsettings.readProjectSettings
+import loregic.engineprocess.EngineRpcClient
+import loregic.generators.describeRuns
+import loregic.generators.runGenerators
+import loregic.syncview.readPageTree
+import loregic.projectsettings.readProjectSettings
 import java.nio.file.Files
 import java.nio.file.Path
 import kotlin.test.Test
@@ -14,16 +14,16 @@ import kotlin.test.assertTrue
 /** Pages, the page tree and the generators through the real engine, on a project with a github-pages output. */
 class PagesUseCaseTest {
     private fun withProject(body: (EngineRpcClient, Path) -> Unit) {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) {
             return
         }
-        val root = Files.createTempDirectory("lore-master-pages")
+        val root = Files.createTempDirectory("loregic-pages")
         Files.writeString(root.resolve("README.md"), "# Home\n\nSee [guide](docs/guide.md).\n")
         Files.createDirectories(root.resolve("docs"))
         Files.writeString(root.resolve("docs/guide.md"), "# Guide\n\nHello.\n")
         Files.createDirectories(root.resolve(".vscode"))
-        Files.writeString(root.resolve(".vscode/settings.json"), """{ "loreMaster.outputs": [ { "platform": "github-pages", "repo": "acme/docs" } ] }""")
+        Files.writeString(root.resolve(".vscode/settings.json"), """{ "loregic.outputs": [ { "platform": "github-pages", "repo": "acme/docs" } ] }""")
         val process = ProcessBuilder(binary.toString()).redirectError(ProcessBuilder.Redirect.DISCARD).start()
         try {
             EngineRpcClient(process.inputStream, process.outputStream).use { body(it, root) }
@@ -35,7 +35,7 @@ class PagesUseCaseTest {
 
     @Test
     fun `the site is built into a folder`() = withProject { engine, root ->
-        val out = root.resolveSibling("lore-master-site-${System.nanoTime()}")
+        val out = root.resolveSibling("loregic-site-${System.nanoTime()}")
         try {
             val result = buildPages(engine, root.toString(), 0, out.toString())
 
@@ -59,6 +59,6 @@ class PagesUseCaseTest {
 
     @Test
     fun `no generators configured is said plainly`() = withProject { engine, root ->
-        assertEquals("No generator is configured (loreMaster.generators).", describeRuns(runGenerators(engine, root.toString(), prepare = false)))
+        assertEquals("No generator is configured (loregic.generators).", describeRuns(runGenerators(engine, root.toString(), prepare = false)))
     }
 }

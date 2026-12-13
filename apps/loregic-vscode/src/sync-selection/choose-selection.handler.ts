@@ -3,8 +3,8 @@ import type { ConfiguredOutput } from '../sidebar'
 import type { SelectionScope } from './selection-lists.algorithm'
 
 /** The command ids contributed in package.json. */
-export const EXCLUDE_FROM_SYNC_COMMAND = 'loreMaster.excludeFromSync'
-export const INCLUDE_IN_SYNC_COMMAND = 'loreMaster.includeInSync'
+export const EXCLUDE_FROM_SYNC_COMMAND = 'loregic.excludeFromSync'
+export const INCLUDE_IN_SYNC_COMMAND = 'loregic.includeInSync'
 
 /** A file or folder a view row stands for, and the storage whose view it was chosen in (-1 for Local). */
 export interface SelectionTarget {
@@ -44,7 +44,7 @@ export async function askExcludeScope (targets: SelectionTarget[], outputs: Conf
     })),
   ]
   const picked = await vscode.window.showQuickPick<Choice>(items, {
-    title:       `LoreMaster: do not sync ${describe(targets)}`,
+    title:       `loregic: do not sync ${describe(targets)}`,
     placeHolder: 'Leave out of which storages?',
     canPickMany: true,
   })
@@ -68,7 +68,7 @@ export async function askIncludeIndexes (targets: SelectionTarget[], outputs: Co
     label: each.label, indexes: [each.index], picked: isChosenIn(targets, each.index),
   }))
   const picked = await vscode.window.showQuickPick<Choice>(items, {
-    title:       `LoreMaster: sync ${describe(targets)}`,
+    title:       `loregic: sync ${describe(targets)}`,
     placeHolder: 'Bring into which storages?',
     canPickMany: true,
   })

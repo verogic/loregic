@@ -1,9 +1,9 @@
 # Choosing what goes where
 
 A repository often feeds several places at once: some pages on a public GitHub Pages site,
-internal documents on Confluence, public details in the repository wiki. LoreMaster reads every
+internal documents on Confluence, public details in the repository wiki. loregic reads every
 Markdown file by default and lets you say what each **storage** (an output of
-LoreMaster's settings) leaves out, or takes back.
+loregic's settings) leaves out, or takes back.
 
 ## The model
 
@@ -61,9 +61,9 @@ GitHub Pages
 
 - **Arrange:** the button in the view title switches between the *storage tree* (pages as the
   storage nests them), a *flat list* and the *repository tree* (the files where they sit, folders
-  included). The setting is `loreMaster.pages.view`.
+  included). The setting is `loregic.pages.view`.
 - **Left-out files:** the eye button shows them faded, with the setting that left each out, or
-  hides them (`loreMaster.pages.excluded`).
+  hides them (`loregic.pages.excluded`).
 - **Do not sync…** (right-click a page or folder) asks which storages to leave it out of, or
   *All storages*, and writes the entry to `.vscode/settings.json`. With one storage configured it
   does not ask. Select several rows (Ctrl or Shift click) to leave them all out in one go.
@@ -75,7 +75,7 @@ GitHub Pages
 ## Moving and renaming files
 
 Nesting follows file names and `parent:` lines, so a move can quietly change it. When you move or
-rename a Markdown file (or a folder) in the editor, LoreMaster keeps it intact:
+rename a Markdown file (or a folder) in the editor, loregic keeps it intact:
 
 - **Dotted children follow.** Renaming `readme.api.md` to `readme.rest.md` renames
   `readme.api.config.md` to `readme.rest.config.md` (and deeper levels with it), in the same
@@ -85,7 +85,7 @@ rename a Markdown file (or a folder) in the editor, LoreMaster keeps it intact:
 - **`parent:` lines are rewritten.** A `parent:` that names the moved file is updated, and so are
   the `parent:` lines inside a moved file, whose relative paths change.
 
-It asks first (**Update** / **Always** / **Not now**); the setting is `loreMaster.pages.updateOnMove`
+It asks first (**Update** / **Always** / **Not now**); the setting is `loregic.pages.updateOnMove`
 (`prompt`, `always` or `never`). A rename that would collide with an existing file is skipped with a
 warning. Links to the moved file are VS Code's job: turn on `markdown.updateLinksOnFileMove.enabled`.
 

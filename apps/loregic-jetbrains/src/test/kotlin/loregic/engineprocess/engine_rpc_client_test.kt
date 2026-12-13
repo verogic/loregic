@@ -1,4 +1,4 @@
-package loremaster.engineprocess
+package loregic.engineprocess
 
 import com.google.gson.JsonParser
 import java.io.PipedInputStream

@@ -18,7 +18,7 @@ func choicesOf(values ...string) []Choice {
 }
 
 // sections are the settings that are not an output or a generator, grouped for a settings page.
-// A key is the setting's name after "loreMaster.", the same in every editor that keeps it.
+// A key is the setting's name after "loregic.", the same in every editor that keeps it.
 func sections() []Section {
 	return []Section{
 		{

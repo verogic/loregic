@@ -1,6 +1,6 @@
-package loremaster.configdescription
+package loregic.configdescription
 
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.util.Collections
 import java.util.WeakHashMap
 import java.util.concurrent.TimeUnit

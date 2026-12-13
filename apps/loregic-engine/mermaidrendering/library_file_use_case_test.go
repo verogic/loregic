@@ -8,7 +8,7 @@ import (
 )
 
 func TestLibraryPathPrefersWhatIsAskedThenTheVariableThenTheEmbeddedCopy(t *testing.T) {
-	t.Setenv("LORE_MASTER_MERMAID", "")
+	t.Setenv("LOREGIC_MERMAID", "")
 	if got := LibraryPath("/mine/mermaid.js"); got != "/mine/mermaid.js" {
 		t.Fatalf("asked path was not kept: %q", got)
 	}
@@ -16,16 +16,16 @@ func TestLibraryPathPrefersWhatIsAskedThenTheVariableThenTheEmbeddedCopy(t *test
 	if err := os.WriteFile(named, []byte("x"), 0o600); err != nil {
 		t.Fatal(err)
 	}
-	t.Setenv("LORE_MASTER_MERMAID", named)
+	t.Setenv("LOREGIC_MERMAID", named)
 	if got := LibraryPath(""); got != named {
 		t.Fatalf("the variable was not used: %q", got)
 	}
-	t.Setenv("LORE_MASTER_MERMAID", "editor")
+	t.Setenv("LOREGIC_MERMAID", "editor")
 	if got := LibraryPath(""); got == "editor" || got == "" {
 		t.Fatalf("the word editor is not a library: %q", got)
 	}
 
-	t.Setenv("LORE_MASTER_MERMAID", "")
+	t.Setenv("LOREGIC_MERMAID", "")
 	path := LibraryPath("")
 	content, err := os.ReadFile(path)
 	if err != nil {

@@ -3,18 +3,18 @@ package generatorregistry
 import (
 	"slices"
 
-	"lore-master/libs/content-generation/coveragereporting"
-	"lore-master/libs/content-generation/csharpdocs"
-	"lore-master/libs/content-generation/dartdocs"
-	"lore-master/libs/content-generation/generatedfile"
-	"lore-master/libs/content-generation/godocs"
-	"lore-master/libs/content-generation/markdowndocs"
-	"lore-master/libs/content-generation/notesdocs"
-	"lore-master/libs/content-generation/openapidocs"
-	"lore-master/libs/content-generation/pythondocs"
-	"lore-master/libs/content-generation/storybookdocs"
-	"lore-master/libs/content-generation/testreporting"
-	"lore-master/libs/content-generation/tsdocs"
+	"loregic/libs/content-generation/coveragereporting"
+	"loregic/libs/content-generation/csharpdocs"
+	"loregic/libs/content-generation/dartdocs"
+	"loregic/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/godocs"
+	"loregic/libs/content-generation/markdowndocs"
+	"loregic/libs/content-generation/notesdocs"
+	"loregic/libs/content-generation/openapidocs"
+	"loregic/libs/content-generation/pythondocs"
+	"loregic/libs/content-generation/storybookdocs"
+	"loregic/libs/content-generation/testreporting"
+	"loregic/libs/content-generation/tsdocs"
 )
 
 // generators maps a configured type to the function that generates it.

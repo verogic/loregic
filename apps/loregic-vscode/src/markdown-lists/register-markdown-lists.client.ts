@@ -5,7 +5,7 @@ import { parseListItem } from './parse-list-item.algorithm'
 /** Whether every cursor of the active editor is on a list item of a Markdown file, with list editing on. */
 function cursorsOnListItems (): boolean {
   const editor = vscode.window.activeTextEditor
-  if (editor?.document.languageId !== 'markdown' || !vscode.workspace.getConfiguration('loreMaster.markdown').get<boolean>('listEditing', true)) {
+  if (editor?.document.languageId !== 'markdown' || !vscode.workspace.getConfiguration('loregic.markdown').get<boolean>('listEditing', true)) {
     return false
   }
 
@@ -26,7 +26,7 @@ export function registerMarkdownLists (): vscode.Disposable {
     vscode.window.onDidChangeTextEditorSelection(update),
     vscode.window.onDidChangeActiveTextEditor(update),
     vscode.workspace.onDidChangeConfiguration(event => {
-      if (event.affectsConfiguration('loreMaster.markdown')) {
+      if (event.affectsConfiguration('loregic.markdown')) {
         update()
       }
     }),

@@ -12,7 +12,7 @@ import (
 	"strings"
 	"time"
 
-	"lore-master/libs/content-generation/externaltool"
+	"loregic/libs/content-generation/externaltool"
 )
 
 // Runner runs an external tool. The generator takes one so that tests need no .NET.

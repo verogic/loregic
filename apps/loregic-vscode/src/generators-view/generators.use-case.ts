@@ -65,7 +65,7 @@ export async function addGenerator (engine: GeneratorsViewEngine, workspaceRoot:
 export async function updateGenerator (engine: GeneratorsViewEngine, workspaceRoot: string, index: number, patch: GeneratorPatch): Promise<void> {
   await saveGenerators(engine, workspaceRoot, generators => {
     if (index < 0 || index >= generators.length) {
-      throw new Error('That generator is no longer in your LoreMaster settings.')
+      throw new Error('That generator is no longer in your loregic settings.')
     }
     const current = generators[index]
     // Spread first: whatever the patch does not name must survive the save.
@@ -87,7 +87,7 @@ export async function updateGenerator (engine: GeneratorsViewEngine, workspaceRo
 export async function removeGenerator (engine: GeneratorsViewEngine, workspaceRoot: string, index: number): Promise<void> {
   await saveGenerators(engine, workspaceRoot, generators => {
     if (index < 0 || index >= generators.length) {
-      throw new Error('That generator is no longer in your LoreMaster settings.')
+      throw new Error('That generator is no longer in your loregic settings.')
     }
 
     return generators.filter((_, position) => position !== index)

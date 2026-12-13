@@ -19,9 +19,9 @@ describe('copyMcpConfig', () => {
     await copyMcpConfig(fakeContext())
 
     const copied = JSON.parse(await vscode.env.clipboard.readText()) as {
-      mcpServers: { loremaster: { command: string; args: string[] } }
+      mcpServers: { loregic: { command: string; args: string[] } }
     }
-    const server = copied.mcpServers.loremaster
+    const server = copied.mcpServers.loregic
     expect(server.command).toBeTruthy()
     expect(server.args[0]).toBe('--mcp')
     expect(server.args).toContain('--workspace')
@@ -34,8 +34,8 @@ describe('copyMcpConfig', () => {
     await copyMcpConfig(fakeContext())
 
     const copied = JSON.parse(await vscode.env.clipboard.readText()) as {
-      mcpServers: { loremaster: { args: string[] } }
+      mcpServers: { loregic: { args: string[] } }
     }
-    expect(copied.mcpServers.loremaster.args).toEqual(['--mcp'])
+    expect(copied.mcpServers.loregic.args).toEqual(['--mcp'])
   })
 })

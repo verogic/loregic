@@ -1,4 +1,4 @@
-package loremaster.generators
+package loregic.generators
 
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
@@ -10,7 +10,7 @@ import com.intellij.openapi.ui.Messages
 fun askToPrepare(project: Project, title: String): Boolean? {
     val answer = Messages.showYesNoCancelDialog(
         project,
-        "Run each generator's prepare command first (a shell command from loreMaster.generators)?",
+        "Run each generator's prepare command first (a shell command from loregic.generators)?",
         title,
         "Run prepare commands",
         "Only generate",

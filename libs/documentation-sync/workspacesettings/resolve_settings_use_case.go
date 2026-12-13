@@ -13,7 +13,7 @@ func ResolveSettings(settings Settings) (Settings, bool, error) {
 }
 
 // ResolveEditorSettings is ResolveSettings for settings read from the editor's layers, where an
-// empty loreMaster.outputs is meaningful: the user removed every storage. It is configured as
+// empty loregic.outputs is meaningful: the user removed every storage. It is configured as
 // having none.
 func ResolveEditorSettings(settings Settings) (Settings, bool, error) {
 	applyDefaults(&settings)

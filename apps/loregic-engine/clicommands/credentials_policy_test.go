@@ -4,16 +4,16 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/configcatalog"
+	"loregic/libs/documentation-sync/configcatalog"
 )
 
 // The variables the description names for Confluence sign-in.
 const (
-	envEmail    = "LORE_MASTER_EMAIL"
-	envToken    = "LORE_MASTER_TOKEN"
-	envPAT      = "LORE_MASTER_PAT"
-	envUser     = "LORE_MASTER_USER"
-	envPassword = "LORE_MASTER_PASSWORD"
+	envEmail    = "LOREGIC_EMAIL"
+	envToken    = "LOREGIC_TOKEN"
+	envPAT      = "LOREGIC_PAT"
+	envUser     = "LOREGIC_USER"
+	envPassword = "LOREGIC_PASSWORD"
 )
 
 func environment(values map[string]string) func(string) string {

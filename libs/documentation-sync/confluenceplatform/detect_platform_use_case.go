@@ -5,9 +5,9 @@ import (
 	"log/slog"
 	"net/http"
 
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/editiondetection"
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/editiondetection"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // DetectOptions is a site to probe for its edition, without signing in.

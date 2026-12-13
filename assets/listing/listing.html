@@ -8,7 +8,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<title>LoreMaster listing pictures</title>
+<title>loregic listing pictures</title>
 <style>
   :root {
     --ink: #1c1740; --ink2: #2b2563; --line: #4b4390; --gold: #f5b942; --sky: #5ec8f2;
@@ -63,7 +63,7 @@
     </div>
     <div class="arrow">&#10140;</div>
     <div class="engine">
-      <h3>LoreMaster engine</h3>
+      <h3>loregic engine</h3>
       <div class="step"><i>1</i><div>Discover and build the page tree<small>folders, README indexes, dotted names, parent: lines</small></div></div>
       <div class="step"><i>2</i><div>Plan before it writes<small>create · update · move · rename · adopt · conflict</small></div></div>
       <div class="step"><i>3</i><div>Execute, parents first<small>diagrams drawn, images uploaded, links resolved</small></div></div>
@@ -83,7 +83,7 @@
 <!-- 2. In the editor ---------------------------------------------------------------------- -->
 <section id="editor">
   <h2>In VS Code: <span class="gold">a sidebar, not a pile of commands</span></h2>
-  <p class="sub">Four views in the LoreMaster activity-bar icon, and the Command Palette for the rest.</p>
+  <p class="sub">Four views in the loregic activity-bar icon, and the Command Palette for the rest.</p>
   <div class="grid" style="grid-template-columns: repeat(4, 1fr);">
     <div class="tile"><h4>Sync</h4><p><strong>Preview, then publish.</strong> Every storage in one go, or just the current file.</p><p>Generate and sync in a single step.</p></div>
     <div class="tile"><h4>Pages</h4><p><strong>Your Markdown as the tree it becomes.</strong> An icon per page: new, synced, local change, remote change, conflict.</p><p>Show titles or file names.</p></div>
@@ -101,7 +101,7 @@
 <!-- 3. Generators ------------------------------------------------------------------------- -->
 <section id="generators">
   <h2>Generators: <span class="gold">pages written from what you already produce</span></h2>
-  <p class="sub">Leave the type out and LoreMaster recognises the format. If it cannot, it says so, instead of staying silent.</p>
+  <p class="sub">Leave the type out and loregic recognises the format. If it cannot, it says so, instead of staying silent.</p>
   <div class="grid">
     <div class="tile"><h4>test-results</h4><p><strong>JUnit XML</strong></p><p>A page per suite: cases, failures, stacks, totals.</p></div>
     <div class="tile"><h4>coverage</h4><p><strong>Cobertura · LCOV</strong></p><p>A page per folder with coverage bars, nested like the code.</p></div>
@@ -132,23 +132,23 @@
   </div>
   <div class="row">
     <pre class="wide"><span class="c"># fetch the engine, verify it, run it</span>
-<span class="k">curl</span> -fsSLO "$BASE/go-app-lore-master-engine-linux-amd64.zip"
-<span class="k">sha256sum</span> --check --ignore-missing lore-master-engine-$VERSION-sha256.txt
-<span class="k">unzip</span> go-app-lore-master-engine-linux-amd64.zip
+<span class="k">curl</span> -fsSLO "$BASE/go-app-loregic-engine-linux-amd64.zip"
+<span class="k">sha256sum</span> --check --ignore-missing loregic-engine-$VERSION-sha256.txt
+<span class="k">unzip</span> go-app-loregic-engine-linux-amd64.zip
 
 <span class="c"># reports -> pages -> storage, in one command</span>
-<span class="y">lore-master-engine</span> sync --generate --prepare --yes
+<span class="y">loregic-engine</span> sync --generate --prepare --yes
 <span class="c"># or only plan, to review a pull request</span>
-<span class="y">lore-master-engine</span> sync --generate --dry-run --json</pre>
+<span class="y">loregic-engine</span> sync --generate --dry-run --json</pre>
     <pre class="wide"><span class="c"># a workflow step: docs beside your app</span>
-- <span class="k">uses:</span> LoreMaster-App/LoreMaster/actions/pages@main
+- <span class="k">uses:</span> verogic/loregic/actions/pages@main
   <span class="k">with:</span>
     <span class="k">out:</span> dist/docs   <span class="c"># shown at &lt;site&gt;/docs/</span>
 - <span class="k">uses:</span> actions/upload-pages-artifact@v4
   <span class="k">with:</span> { <span class="k">path:</span> dist }
 
 <span class="c"># and a watch mode while you work</span>
-<span class="y">lore-master-engine</span> watch --yes</pre>
+<span class="y">loregic-engine</span> watch --yes</pre>
   </div>
   <p class="foot">Linux, macOS and Windows, on amd64 and arm64. Credentials come from the environment, never from the repository.</p>
 </section>

@@ -5,9 +5,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"lore-master/libs/github-pages/siterender"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
+	"loregic/libs/github-pages/siterender"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
 )
 
 // collectSiteAssets gathers the local files the documents reference — images (Markdown and

@@ -31,7 +31,7 @@ export async function checkRemote (deps: CheckRemoteDeps, output: Output, index:
 
   const meta = connections.list().find(connection => sameSite(connection.baseUrl, output.baseUrl))
   if (!meta) {
-    return { ok: false, reason: `No connection for ${output.baseUrl}. Add it with "LoreMaster: Add Connection".` }
+    return { ok: false, reason: `No connection for ${output.baseUrl}. Add it with "loregic: Add Connection".` }
   }
   const credential = await connections.credential(meta.baseUrl)
   if (!credential) {

@@ -4,9 +4,9 @@ import (
 	"context"
 	"path/filepath"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/markdown-workspace/filemoves"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/markdown-workspace/filemoves"
 )
 
 // PlanMove handles files/planMove.

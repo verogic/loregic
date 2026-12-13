@@ -4,8 +4,8 @@ import (
 	"context"
 	"errors"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 // PlatformError gives a platform failure the code the editor acts on: a missing page,

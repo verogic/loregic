@@ -4,11 +4,11 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 var visibleSpaces = []platformport.Space{
-	{ID: "98336", Key: "TLM", Alias: "LORE", Name: "Lore Master"},
+	{ID: "98336", Key: "TLM", Alias: "LORE", Name: "loregic"},
 	{ID: "131077", Key: "SD", Name: "Software Development"},
 	{ID: "7", Key: "LORE", Name: "Another space whose key is the alias of the first"},
 }
@@ -45,7 +45,7 @@ func TestMatchSpaceFindsNothingForAnUnknownOrEmptyName(t *testing.T) {
 
 func TestDescribeSpacesShowsKeyAliasAndName(t *testing.T) {
 	got := describeSpaces(visibleSpaces[:2], 10)
-	want := `TLM (alias LORE, "Lore Master"), SD ("Software Development")`
+	want := `TLM (alias LORE, "loregic"), SD ("Software Development")`
 	if got != want {
 		t.Fatalf("got %q, want %q", got, want)
 	}

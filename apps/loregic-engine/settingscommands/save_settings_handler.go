@@ -3,9 +3,9 @@ package settingscommands
 import (
 	"context"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/editorsettings"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/editorsettings"
 )
 
 // SaveSettings handles settings/save: validate, refusing with each problem named, then write the

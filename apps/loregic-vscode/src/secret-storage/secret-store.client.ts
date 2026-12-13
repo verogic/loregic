@@ -18,9 +18,9 @@ export interface ConnectionStore {
   remove (baseUrl: string): Promise<void>
 }
 
-const CONNECTIONS_KEY = 'loreMaster.connections'
+const CONNECTIONS_KEY = 'loregic.connections'
 
-const credentialKey = (baseUrl: string): string => `loreMaster.credential.${baseUrl}`
+const credentialKey = (baseUrl: string): string => `loregic.credential.${baseUrl}`
 
 /**
  * A {@link ConnectionStore} over VS Code's `SecretStorage` (the credential) and a

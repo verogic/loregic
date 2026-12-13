@@ -17,13 +17,13 @@ export interface CiNeeds {
   secrets:            CiSecret[]
   /** Pages and wiki outputs are pushed with git, so the job needs write access to the repository. */
   pushesToGit:        boolean
-  /** Confluence syncs record each page in lore-master.json; CI has to commit that file back. */
+  /** Confluence syncs record each page in loregic.json; CI has to commit that file back. */
   commitsAnnotations: boolean
   /** Generators whose `prepare` command runs in the job, with their toolchains. */
   prepareCommands:    string[]
   /** False when the outputs live in user or workspace-file settings, which CI does not have. */
   settingsInRepo:     boolean
-  /** The `loreMaster.*` settings as JSON, to commit when settingsInRepo is false. */
+  /** The `loregic.*` settings as JSON, to commit when settingsInRepo is false. */
   settingsJson:       string
 }
 

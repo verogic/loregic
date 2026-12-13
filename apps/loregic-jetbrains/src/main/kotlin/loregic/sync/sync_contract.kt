@@ -1,4 +1,4 @@
-package loremaster.sync
+package loregic.sync
 
 /** The engine's `sync/plan`: plans a sync of one output and writes nothing. */
 const val METHOD_SYNC_PLAN = "sync/plan"

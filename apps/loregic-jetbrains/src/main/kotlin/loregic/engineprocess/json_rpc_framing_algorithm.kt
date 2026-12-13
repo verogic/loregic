@@ -1,4 +1,4 @@
-package loremaster.engineprocess
+package loregic.engineprocess
 
 import java.io.InputStream
 import java.io.OutputStream

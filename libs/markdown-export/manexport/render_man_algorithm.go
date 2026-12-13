@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 // Render writes the document as a man page in section 7. The first level-1 heading is the page's

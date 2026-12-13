@@ -7,7 +7,7 @@ type Template struct {
 	Name string
 	// Shell is the HTML of one page; see Placeholders for what it can hold.
 	Shell string
-	// LayoutCSS is appended to the shared content styles in assets/lore-master.css. A custom
+	// LayoutCSS is appended to the shared content styles in assets/loregic.css. A custom
 	// template brings its own styles as Assets and leaves this empty.
 	LayoutCSS string
 	// Assets are extra files the shell refers to, at their site paths.

@@ -1,4 +1,4 @@
-package loremaster.testing
+package loregic.testing
 
 import com.google.gson.Gson
 import com.google.gson.JsonObject

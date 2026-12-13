@@ -8,14 +8,14 @@ import (
 )
 
 // LibraryPath is the Mermaid library (mermaid.min.js) a pdf, png or html export draws diagrams with: the one asked for, else the
-// one the LORE_MASTER_MERMAID variable names, else the copy embedded in the engine, written once to the temporary folder. The
+// one the LOREGIC_MERMAID variable names, else the copy embedded in the engine, written once to the temporary folder. The
 // result is empty only when that copy cannot be written, in which case diagrams stay code.
 func LibraryPath(asked string) string {
 	if asked != "" {
 		return asked
 	}
 	// The variable also takes the word "editor" for a sync, so it only counts when it names a file.
-	if named := os.Getenv("LORE_MASTER_MERMAID"); named != "" {
+	if named := os.Getenv("LOREGIC_MERMAID"); named != "" {
 		if info, err := os.Stat(named); err == nil && info.Mode().IsRegular() {
 			return named
 		}
@@ -25,7 +25,7 @@ func LibraryPath(asked string) string {
 		return ""
 	}
 	digest := sha256.Sum256([]byte(text))
-	path := filepath.Join(os.TempDir(), "lore-master-mermaid-"+hex.EncodeToString(digest[:6])+".js")
+	path := filepath.Join(os.TempDir(), "loregic-mermaid-"+hex.EncodeToString(digest[:6])+".js")
 	if info, statErr := os.Stat(path); statErr == nil && info.Size() == int64(len(text)) {
 		return path
 	}

@@ -1,17 +1,17 @@
-package loremaster.syncview
+package loregic.syncview
 
 import com.intellij.openapi.actionSystem.AnAction
 import com.intellij.openapi.actionSystem.ToggleAction
 import com.intellij.testFramework.PlatformTestUtil
 import com.intellij.testFramework.TestActionEvent
 import com.intellij.testFramework.fixtures.BasePlatformTestCase
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.nio.file.Files
 import java.nio.file.Path
 
 /** The Sync view built in a headless IDE over the real engine, in a project with a GitHub Pages storage. */
 class SyncViewComponentTest : BasePlatformTestCase() {
-    private fun engineConfigured(): Boolean = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let { Files.exists(Path.of(it)) } ?: false
+    private fun engineConfigured(): Boolean = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let { Files.exists(Path.of(it)) } ?: false
 
     private fun writeProject(settings: String) {
         val root = Path.of(project.basePath!!)
@@ -34,14 +34,14 @@ class SyncViewComponentTest : BasePlatformTestCase() {
     }.map { it.templateText.orEmpty() }
 
     fun `test the tool window is the Sync view`() {
-        val factory = com.intellij.openapi.wm.ToolWindowEP.EP_NAME.extensionList.first { it.id == "LoreMaster" }
+        val factory = com.intellij.openapi.wm.ToolWindowEP.EP_NAME.extensionList.first { it.id == "loregic" }
 
-        assertEquals("loremaster.syncview.SyncToolWindowFactory", factory.factoryClass)
+        assertEquals("loregic.syncview.SyncToolWindowFactory", factory.factoryClass)
     }
 
     fun `test Local and the storage are rows, and each shows only the actions that are about it`() {
         if (!engineConfigured()) return
-        writeProject("""{ "loreMaster.outputs": [ { "platform": "github-pages", "repo": "acme/docs" } ] }""")
+        writeProject("""{ "loregic.outputs": [ { "platform": "github-pages", "repo": "acme/docs" } ] }""")
         val view = SyncViewComponent(project)
         try {
             waitFor { view.storages.isNotEmpty() }
@@ -68,7 +68,7 @@ class SyncViewComponentTest : BasePlatformTestCase() {
 
     fun `test a display choice is made on one row and remembered for it alone`() {
         if (!engineConfigured()) return
-        writeProject("""{ "loreMaster.outputs": [ { "platform": "github-pages", "repo": "acme/docs" } ] }""")
+        writeProject("""{ "loregic.outputs": [ { "platform": "github-pages", "repo": "acme/docs" } ] }""")
         val view = SyncViewComponent(project)
         try {
             waitFor { view.storages.isNotEmpty() }
@@ -90,7 +90,7 @@ class SyncViewComponentTest : BasePlatformTestCase() {
 
     fun `test a project with no storage says so instead of listing Local alone`() {
         if (!engineConfigured()) return
-        writeProject("""{ "loreMaster.outputs": [] }""")
+        writeProject("""{ "loregic.outputs": [] }""")
         val view = SyncViewComponent(project)
         try {
             waitFor { view.storages.isEmpty() && view.selectedLocation == null }
@@ -103,10 +103,10 @@ class SyncViewComponentTest : BasePlatformTestCase() {
     }
 
     fun `test the real engine names and summarises the storages the view reads`() {
-        val binary = System.getenv("LORE_MASTER_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
+        val binary = System.getenv("LOREGIC_ENGINE")?.takeIf { it.isNotBlank() }?.let(Path::of)
         if (binary == null || !Files.exists(binary)) return
         writeProject(
-            """{ "loreMaster.outputs": [
+            """{ "loregic.outputs": [
                  { "platform": "confluence", "baseUrl": "", "space": "", "parentPageId": "", "titlePrefix": "" },
                  { "platform": "github-wiki", "repo": "acme/docs" } ] }""",
         )

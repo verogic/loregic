@@ -41,7 +41,7 @@ function fakeConfluence () {
   return { server, calls }
 }
 
-suite('LoreMaster connection flow in a real VS Code host', () => {
+suite('loregic connection flow in a real VS Code host', () => {
   let server
   let calls
   let baseUrl
@@ -52,7 +52,7 @@ suite('LoreMaster connection flow in a real VS Code host', () => {
     this.timeout(60_000)
     const extension = vscode.extensions.getExtension(EXTENSION_ID)
     assert.ok(extension, 'extension present')
-    const engineName = process.platform === 'win32' ? 'lore-master-engine.exe' : 'lore-master-engine'
+    const engineName = process.platform === 'win32' ? 'loregic-engine.exe' : 'loregic-engine'
     if (!fs.existsSync(path.join(extension.extensionPath, 'bin', engineName))) {
       this.skip()
     }
@@ -90,7 +90,7 @@ suite('LoreMaster connection flow in a real VS Code host', () => {
     // chain ran: scripted UI → engine spawn → edition detect → session/open → verify →
     // store → showConnected. (setUpConnection stores the credential after a clean verify and
     // only then reports success, so no error here implies it was stored.)
-    await vscode.commands.executeCommand('loreMaster.addConnection')
+    await vscode.commands.executeCommand('loregic.addConnection')
 
     assert.deepStrictEqual(errors, [], 'the flow reported no error')
     assert.ok(calls.some(call => call.includes('/rest/applinks/1.0/manifest')), 'the engine detected the edition')

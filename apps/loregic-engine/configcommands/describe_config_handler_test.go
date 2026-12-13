@@ -5,8 +5,8 @@ import (
 	"encoding/json"
 	"testing"
 
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/libs/documentation-sync/configcatalog"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/libs/documentation-sync/configcatalog"
 )
 
 func TestDescribeConfigAnswersWithTheCatalogAsJSON(t *testing.T) {

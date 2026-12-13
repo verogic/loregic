@@ -1,8 +1,8 @@
-package loremaster.pages
+package loregic.pages
 
 import com.intellij.notification.NotificationType
-import loremaster.engineprogress.TaskReport
-import loremaster.projectsettings.OutputSettings
+import loregic.engineprogress.TaskReport
+import loregic.projectsettings.OutputSettings
 
 /** A line per warning after the text. */
 fun withWarnings(text: String, warnings: List<String>?): String = text + warnings.orEmpty().joinToString("") { "\nWarning: $it" }

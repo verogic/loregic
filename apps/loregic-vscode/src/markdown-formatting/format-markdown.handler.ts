@@ -4,15 +4,15 @@ import { applyFormatting, type FormattingAction } from './apply-formatting.algor
 
 /** The command ids contributed in package.json, by what they do. */
 export const FORMATTING_COMMANDS: Record<FormattingAction, string> = {
-  bold:            'loreMaster.markdown.toggleBold',
-  italic:          'loreMaster.markdown.toggleItalic',
-  strikethrough:   'loreMaster.markdown.toggleStrikethrough',
-  inlineCode:      'loreMaster.markdown.toggleInlineCode',
-  codeBlock:       'loreMaster.markdown.toggleCodeBlock',
-  quote:           'loreMaster.markdown.toggleQuote',
-  task:            'loreMaster.markdown.toggleTask',
-  increaseHeading: 'loreMaster.markdown.increaseHeading',
-  decreaseHeading: 'loreMaster.markdown.decreaseHeading',
+  bold:            'loregic.markdown.toggleBold',
+  italic:          'loregic.markdown.toggleItalic',
+  strikethrough:   'loregic.markdown.toggleStrikethrough',
+  inlineCode:      'loregic.markdown.toggleInlineCode',
+  codeBlock:       'loregic.markdown.toggleCodeBlock',
+  quote:           'loregic.markdown.toggleQuote',
+  task:            'loregic.markdown.toggleTask',
+  increaseHeading: 'loregic.markdown.increaseHeading',
+  decreaseHeading: 'loregic.markdown.decreaseHeading',
 }
 
 /** Does one formatting action at every cursor of the active Markdown editor. */

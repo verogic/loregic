@@ -1,34 +1,34 @@
 # Exporting Markdown
 
-LoreMaster converts a Markdown file to other formats without any storage, settings or credentials.
+loregic converts a Markdown file to other formats without any storage, settings or credentials.
 It is the same converter whether you call it from the command line, a CI job or the editor.
 
 ```bash
-lore-master-engine export --list
-lore-master-engine export --format jira-wiki docs/guide.md          # writes docs/guide.jira.txt
-lore-master-engine export --format html --out dist docs/*.md        # one file per document
-lore-master-engine export --format mediawiki --stdout docs/guide.md # print it
+loregic-engine export --list
+loregic-engine export --format jira-wiki docs/guide.md          # writes docs/guide.jira.txt
+loregic-engine export --format html --out dist docs/*.md        # one file per document
+loregic-engine export --format mediawiki --stdout docs/guide.md # print it
 ```
 
 ## In the editor
 
-- **LoreMaster: Export Markdown...** is on the editor title bar of a Markdown file, in the explorer's context menu
+- **loregic: Export Markdown...** is on the editor title bar of a Markdown file, in the explorer's context menu
   for a file or a folder (every Markdown file in it, skipping `node_modules` and `.git`), and in the command
   palette. Select several files in the explorer to export them together. It asks which formats to produce, and you
   can tick more than one: each becomes its own file. Unsaved changes in the editor are exported, not the file on disk.
-- **LoreMaster: Copy Markdown As...** is in the editor's context menu and the command palette. It puts the document,
+- **loregic: Copy Markdown As...** is in the editor's context menu and the command palette. It puts the document,
   or just the selection when there is one, on the clipboard as Jira wiki markup, Jira Cloud ADF, MediaWiki, HTML or
   plain text, ready to paste. Word and OpenDocument are files, so they are not offered.
 
 | Setting | Meaning |
 |---|---|
-| `loreMaster.export.formats` | The formats ticked by default (default `["html"]`). |
-| `loreMaster.export.pageSize` | The paper of a PDF: `A4`, `A3`, `A5`, `Letter` or `Legal`. |
-| `loreMaster.export.pngWidth` | The width of a PNG in pixels. |
-| `loreMaster.export.browserPath` | The Chrome, Edge or Chromium to print with, when the one installed in the usual place is not the one you want. |
-| `loreMaster.export.docxTemplate` | A Word file used as the [company template](#company-templates) for DOCX exports. Relative to the workspace folder, or absolute. |
-| `loreMaster.export.odtTemplate` | An OpenDocument file used as the company template for ODT exports. |
-| `loreMaster.export.folder` | Where exports go. Blank writes each next to its Markdown file. A folder, relative to the workspace or absolute, receives them with the document's own folders mirrored below it, so `docs/guide.md` exported to `dist` becomes `dist/docs/guide.html`. |
+| `loregic.export.formats` | The formats ticked by default (default `["html"]`). |
+| `loregic.export.pageSize` | The paper of a PDF: `A4`, `A3`, `A5`, `Letter` or `Legal`. |
+| `loregic.export.pngWidth` | The width of a PNG in pixels. |
+| `loregic.export.browserPath` | The Chrome, Edge or Chromium to print with, when the one installed in the usual place is not the one you want. |
+| `loregic.export.docxTemplate` | A Word file used as the [company template](#company-templates) for DOCX exports. Relative to the workspace folder, or absolute. |
+| `loregic.export.odtTemplate` | An OpenDocument file used as the company template for ODT exports. |
+| `loregic.export.folder` | Where exports go. Blank writes each next to its Markdown file. A folder, relative to the workspace or absolute, receives them with the document's own folders mirrored below it, so `docs/guide.md` exported to `dist` becomes `dist/docs/guide.html`. |
 
 Behind both commands are the engine's `export/formats` and `export/run` calls, which any editor shell can use.
 
@@ -60,12 +60,12 @@ Front matter and the sync annotation are never part of an export.
 ## Company templates
 
 A Word or OpenDocument export can take the look of your company's template: its styles, headers and footers, page size and
-margins, and its theme, with the template's own text left out. Point `loreMaster.export.docxTemplate` or
-`loreMaster.export.odtTemplate` at the file, or on the command line:
+margins, and its theme, with the template's own text left out. Point `loregic.export.docxTemplate` or
+`loregic.export.odtTemplate` at the file, or on the command line:
 
 ```bash
-lore-master-engine export --format docx --reference templates/acme.docx docs/guide.md
-lore-master-engine export --format odt  --reference templates/acme.odt  docs/guide.md
+loregic-engine export --format docx --reference templates/acme.docx docs/guide.md
+loregic-engine export --format odt  --reference templates/acme.odt  docs/guide.md
 ```
 
 How the template and the document meet:
@@ -85,16 +85,16 @@ How the template and the document meet:
 
 ## PDF and PNG need a browser
 
-LoreMaster does not ship a browser. For `pdf` and `png` it runs the one already on the machine, headless and with a
+loregic does not ship a browser. For `pdf` and `png` it runs the one already on the machine, headless and with a
 profile of its own, so a Chrome you have open is not disturbed. It looks for Google Chrome, then Microsoft Edge (every
 Windows 10 and 11 has it), then Chromium, in the usual places, and for the usual command names on Linux. To use another,
-set `loreMaster.export.browserPath`, pass `--browser PATH` on the command line, or set `LORE_MASTER_BROWSER`. A path that
+set `loregic.export.browserPath`, pass `--browser PATH` on the command line, or set `LOREGIC_BROWSER`. A path that
 does not exist is an error and not a reason to quietly use a different browser. With none installed the export says so
 and says how to point at one. On a CI runner, GitHub's hosted images already have Chrome.
 
 ```bash
-lore-master-engine export --format pdf --page-size Letter docs/guide.md
-lore-master-engine export --format png --width 1400 --browser /usr/bin/chromium docs/guide.md
+loregic-engine export --format pdf --page-size Letter docs/guide.md
+loregic-engine export --format png --width 1400 --browser /usr/bin/chromium docs/guide.md
 ```
 
 ## What each format does with what it cannot say
@@ -107,7 +107,7 @@ lore-master-engine export --format png --width 1400 --browser /usr/bin/chromium 
   files are written as their alt text. Links to other Markdown files point at the matching `.docx` or `.odt`.
 - **PDF and PNG** have no page headers or footers. From the editor they draw Mermaid diagrams (with the Mermaid library the
   extension ships); a diagram with an error stays as code. On the command line, and from the JetBrains plugin, the engine uses the
-  copy built into it (written once to the temporary folder); `--mermaid PATH` or `LORE_MASTER_MERMAID` (a file) name another.
+  copy built into it (written once to the temporary folder); `--mermaid PATH` or `LOREGIC_MERMAID` (a file) name another.
 - **Mermaid** diagrams are drawn in PDF, PNG and HTML when there is a Mermaid library and a browser (see above for PDF and
   PNG). The HTML export then holds each diagram as an inline SVG, so the file still needs no script and can be opened
   anywhere; a diagram that cannot be drawn, or an export with no library or browser, keeps the diagram as a code block
@@ -121,4 +121,4 @@ lore-master-engine export --format png --width 1400 --browser /usr/bin/chromium 
 ## Still to come
 
 The GitHub wiki format, page headers and footers, and more formats
-are tracked in the epic [#405](https://github.com/LoreMaster-App/LoreMaster/issues/405).
+are tracked in the epic [#405](https://github.com/verogic/loregic/issues/405).

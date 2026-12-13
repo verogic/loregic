@@ -1,4 +1,4 @@
-package loremaster.syncview
+package loregic.syncview
 
 import com.intellij.icons.AllIcons
 import com.intellij.notification.NotificationType
@@ -11,23 +11,23 @@ import com.intellij.openapi.actionSystem.ToggleAction
 import com.intellij.openapi.application.ApplicationManager
 import com.intellij.openapi.project.Project
 import com.intellij.openapi.ui.Messages
-import loremaster.configdescription.describeConfig
-import loremaster.connection.signInCredential
-import loremaster.engineprocess.EngineProcessStore
-import loremaster.engineprogress.TaskReport
-import loremaster.engineprogress.notify
-import loremaster.engineprogress.runEngineTask
-import loremaster.generators.generateAndSync
-import loremaster.outputs.AddOutputDialogComponent
-import loremaster.outputs.removeOutput
-import loremaster.outputs.replaceOutput
-import loremaster.pages.checkPages
-import loremaster.pages.checkReport
-import loremaster.projectsettings.readRawOutputs
-import loremaster.sync.StorageSync
-import loremaster.sync.SyncTarget
-import loremaster.sync.checkRemote
-import loremaster.sync.describePlan
+import loregic.configdescription.describeConfig
+import loregic.connection.signInCredential
+import loregic.engineprocess.EngineProcessStore
+import loregic.engineprogress.TaskReport
+import loregic.engineprogress.notify
+import loregic.engineprogress.runEngineTask
+import loregic.generators.generateAndSync
+import loregic.outputs.AddOutputDialogComponent
+import loregic.outputs.removeOutput
+import loregic.outputs.replaceOutput
+import loregic.pages.checkPages
+import loregic.pages.checkReport
+import loregic.projectsettings.readRawOutputs
+import loregic.sync.StorageSync
+import loregic.sync.SyncTarget
+import loregic.sync.checkRemote
+import loregic.sync.describePlan
 import javax.swing.Icon
 import javax.swing.SwingUtilities
 
@@ -39,8 +39,8 @@ import javax.swing.SwingUtilities
 class SyncViewActions(private val view: SyncViewComponent, private val project: Project) {
     /** The actions for every storage: add, config, refresh all, sync all, generate and sync all. */
     fun wholeViewGroup() = DefaultActionGroup(
-        Whole("Add Sync Storage", "Choose where your Markdown goes and add it", AllIcons.General.Add) { delegate("loremaster.addOutput", it) },
-        Whole("LoreMaster Config", "Open the project's LoreMaster settings", AllIcons.General.Settings) { delegate("loremaster.openProjectSettings", it) },
+        Whole("Add Sync Storage", "Choose where your Markdown goes and add it", AllIcons.General.Add) { delegate("loregic.addOutput", it) },
+        Whole("loregic Config", "Open the project's loregic settings", AllIcons.General.Settings) { delegate("loregic.openProjectSettings", it) },
         Whole("Refresh All Storages", "Read every storage's pages again", AllIcons.Actions.Refresh) { view.reload() },
         Whole("Sync All Storages", "Sync every storage that is set up", AllIcons.Actions.Upload) { StorageSync(project).run(null, SyncTarget.All) },
         Whole("Generate and Sync All", "Run the generators, then sync every storage", AllIcons.Actions.Execute) { generateAndSync(project, SyncTarget.All) },
@@ -94,12 +94,12 @@ class SyncViewActions(private val view: SyncViewComponent, private val project: 
             }
             SwingUtilities.invokeLater {
                 val (engine, description, existing) = outcome.getOrElse {
-                    Messages.showErrorDialog(project, "The engine did not answer: ${it.message}", "LoreMaster")
+                    Messages.showErrorDialog(project, "The engine did not answer: ${it.message}", "loregic")
 
                     return@invokeLater
                 }
                 if (existing == null) {
-                    Messages.showErrorDialog(project, "That storage is no longer in the project's settings.", "LoreMaster")
+                    Messages.showErrorDialog(project, "That storage is no longer in the project's settings.", "loregic")
 
                     return@invokeLater
                 }
@@ -116,7 +116,7 @@ class SyncViewActions(private val view: SyncViewComponent, private val project: 
 
     private fun remove(row: Row.LocationRow) {
         val root = project.basePath ?: return
-        val answer = Messages.showYesNoDialog(project, "Remove ${row.label} from the project's LoreMaster settings?", "LoreMaster: Remove Storage", "Remove", "Cancel", Messages.getWarningIcon())
+        val answer = Messages.showYesNoDialog(project, "Remove ${row.label} from the project's loregic settings?", "loregic: Remove Storage", "Remove", "Cancel", Messages.getWarningIcon())
         if (answer != Messages.YES) return
         runEngineTask(project, "Removing ${row.label}") { engine, _ ->
             removeOutput(engine, root, row.index)

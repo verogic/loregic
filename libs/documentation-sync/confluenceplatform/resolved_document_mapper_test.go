@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 	"testing"
 
-	"lore-master/libs/confluence-client/storageformat"
-	"lore-master/libs/documentation-sync/platformport"
+	"loregic/libs/confluence-client/storageformat"
+	"loregic/libs/documentation-sync/platformport"
 )
 
 var update = flag.Bool("update", false, "rewrite the golden files from the current output")

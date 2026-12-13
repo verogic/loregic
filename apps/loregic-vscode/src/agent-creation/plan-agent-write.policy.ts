@@ -10,7 +10,7 @@ export interface WritePlan {
 }
 
 /** The block the command owns in a shared file, from its begin line to its end line. */
-const BLOCK_PATTERN = /<!-- lore-master:agent begin[^>]*-->[\s\S]*?<!-- lore-master:agent end -->\n?/
+const BLOCK_PATTERN = /<!-- loregic:agent begin[^>]*-->[\s\S]*?<!-- loregic:agent end -->\n?/
 
 /**
  * Decides how to write a target without losing anything the user wrote:

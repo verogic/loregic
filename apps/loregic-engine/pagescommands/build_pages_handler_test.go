@@ -9,7 +9,7 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcprotocol"
 )
 
 func build(t *testing.T, conn *jsonrpc2.Conn, root, outDir string) (rpcprotocol.PagesBuildResult, error) {
@@ -32,7 +32,7 @@ func TestBuildPagesWritesTheSiteIntoTheFolder(t *testing.T) {
 	if result.Files == 0 || result.OutDir != out {
 		t.Fatalf("unexpected result: %+v", result)
 	}
-	for _, name := range []string{"index.html", filepath.Join("assets", "lore-master.css")} {
+	for _, name := range []string{"index.html", filepath.Join("assets", "loregic.css")} {
 		if _, err := os.Stat(filepath.Join(out, name)); err != nil {
 			t.Errorf("built site is missing %s: %v", name, err)
 		}

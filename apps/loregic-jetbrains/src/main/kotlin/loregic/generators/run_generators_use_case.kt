@@ -1,6 +1,6 @@
-package loremaster.generators
+package loregic.generators
 
-import loremaster.engineprocess.EngineRpcClient
+import loregic.engineprocess.EngineRpcClient
 import java.util.concurrent.TimeUnit
 
 /** Runs the project's generators, which write ordinary Markdown pages that then sync like any other. */
@@ -10,7 +10,7 @@ fun runGenerators(engine: EngineRpcClient, workspaceRoot: String, prepare: Boole
 
 /** One line for the notification: what was written, what failed. */
 fun describeRuns(result: GeneratorsRunResult): String {
-    if (result.runs.isEmpty()) return "No generator is configured (loreMaster.generators)."
+    if (result.runs.isEmpty()) return "No generator is configured (loregic.generators)."
 
     return result.runs.joinToString("\n") { run ->
         run.error?.let { "${run.type}: failed: $it" }

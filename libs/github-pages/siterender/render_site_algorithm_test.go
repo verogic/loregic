@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 // sampleTree is a home page with one nested child and one page in a sub-directory, which
@@ -36,7 +36,7 @@ func TestGenerateSiteEmitsOnePagePerDocumentPlusEntryAndAssets(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	for _, want := range []string{"readme.html", "readme.guide.html", "docs/setup.html", "index.html", "assets/lore-master.css", ".nojekyll"} {
+	for _, want := range []string{"readme.html", "readme.guide.html", "docs/setup.html", "index.html", "assets/loregic.css", ".nojekyll"} {
 		if _, ok := fileByPath(files, want); !ok {
 			t.Errorf("missing site file %q", want)
 		}
@@ -67,12 +67,12 @@ func TestGenerateSiteLinksAssetsAndSiblingsRelativeToEachPage(t *testing.T) {
 	files, _ := GenerateSite("My Project", sampleTree())
 
 	root, _ := fileByPath(files, "readme.html")
-	if !strings.Contains(string(root.Content), `href="assets/lore-master.css"`) {
+	if !strings.Contains(string(root.Content), `href="assets/loregic.css"`) {
 		t.Errorf("a root page should link assets with no climb")
 	}
 
 	nested, _ := fileByPath(files, "docs/setup.html")
-	if !strings.Contains(string(nested.Content), `href="../assets/lore-master.css"`) {
+	if !strings.Contains(string(nested.Content), `href="../assets/loregic.css"`) {
 		t.Errorf("a sub-directory page should climb once to assets")
 	}
 	if !strings.Contains(string(nested.Content), `href="../readme.html"`) {
@@ -137,7 +137,7 @@ func TestGenerateSiteEmptyTreeStillShipsAssets(t *testing.T) {
 	if _, ok := fileByPath(files, "index.html"); ok {
 		t.Errorf("an empty tree has no home, so no index.html")
 	}
-	if _, ok := fileByPath(files, "assets/lore-master.css"); !ok {
+	if _, ok := fileByPath(files, "assets/loregic.css"); !ok {
 		t.Errorf("the stylesheet should ship even for an empty tree")
 	}
 }

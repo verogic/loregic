@@ -13,8 +13,8 @@ import (
 	"strings"
 	"time"
 
-	"lore-master/libs/content-generation/externaltool"
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/externaltool"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 // Runner runs an external tool. The generator takes one so that tests need no Node.

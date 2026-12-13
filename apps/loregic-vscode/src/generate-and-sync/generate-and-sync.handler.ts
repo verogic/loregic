@@ -6,7 +6,7 @@ import { pickWorkspaceFolder } from '../workspace-files'
 import { confirmationAfterFailures, failedRuns } from './generation-failures.policy'
 
 /** The command id contributed in package.json. */
-export const GENERATE_AND_SYNC_COMMAND = 'loreMaster.generateAndSync'
+export const GENERATE_AND_SYNC_COMMAND = 'loregic.generateAndSync'
 
 /** The setting that makes the ordinary Sync generate first. */
 export const GENERATE_BEFORE_SYNC_SETTING = 'generateBeforeSync'
@@ -27,7 +27,7 @@ const SYNC_ANYWAY = 'Sync anyway'
 export async function generateAndSyncCommand (deps: GenerateAndSyncDeps, only?: number[]): Promise<void> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder to generate and sync its documentation.')
+    await vscode.window.showInformationMessage('loregic: open a folder to generate and sync its documentation.')
 
     return
   }
@@ -35,12 +35,12 @@ export async function generateAndSyncCommand (deps: GenerateAndSyncDeps, only?: 
   try {
     const configured = await listGenerators(deps.engine, folder)
     if (configured.length === 0) {
-      await vscode.window.showInformationMessage('LoreMaster: no generators are configured, so only the Markdown is synced. Add one from the Generators view.')
+      await vscode.window.showInformationMessage('loregic: no generators are configured, so only the Markdown is synced. Add one from the Generators view.')
     } else if (!await generate(deps, folder, configured)) {
       return
     }
   } catch (error) {
-    await vscode.window.showErrorMessage(`LoreMaster: ${error instanceof Error ? error.message : String(error)}`)
+    await vscode.window.showErrorMessage(`loregic: ${error instanceof Error ? error.message : String(error)}`)
 
     return
   }
@@ -50,7 +50,7 @@ export async function generateAndSyncCommand (deps: GenerateAndSyncDeps, only?: 
 
 /** The Sync command: it generates first when the user asked it to in the settings. */
 export async function syncCommand (deps: GenerateAndSyncDeps): Promise<void> {
-  if (vscode.workspace.getConfiguration('loreMaster').get<boolean>(GENERATE_BEFORE_SYNC_SETTING, false)) {
+  if (vscode.workspace.getConfiguration('loregic').get<boolean>(GENERATE_BEFORE_SYNC_SETTING, false)) {
     await generateAndSyncCommand(deps)
 
     return

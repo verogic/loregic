@@ -206,7 +206,7 @@ describe('PagesViewProvider', () => {
     const [home] = await storageRows(view)
 
     expect((view.getTreeItem(home).iconPath as { id: string }).id).toBe('markdown')
-    expect(view.getTreeItem(home).contextValue).toBe('loreMasterPageUntracked')
+    expect(view.getTreeItem(home).contextValue).toBe('loregicPageUntracked')
   })
 
   it('reports the engine\'s problems and failures as rows instead of throwing', async () => {
@@ -244,8 +244,8 @@ describe('PagesViewProvider', () => {
         'plan.md · not synced',
         'scratch.md · ignored by git, never synced',
       ])
-      expect(view.getTreeItem(rows[3]).contextValue).toBe('loreMasterIgnoredFile')
-      expect(view.getTreeItem(rows[0]).contextValue).toBe('loreMasterPageUntracked')
+      expect(view.getTreeItem(rows[3]).contextValue).toBe('loregicIgnoredFile')
+      expect(view.getTreeItem(rows[0]).contextValue).toBe('loregicPageUntracked')
     })
 
     it('hides the files git ignores in Local when asked to, and fades them otherwise', async () => {
@@ -277,10 +277,10 @@ describe('PagesViewProvider', () => {
       const internal = rows.find(row => row.kind === 'folder' && row.folder.path === 'internal')!
       const [faq] = await view.getChildren(internal)
       expect(view.getTreeItem(faq).label).toBe('faq.md')
-      expect(view.getTreeItem(faq).contextValue).toBe('loreMasterLeftOutFile')
+      expect(view.getTreeItem(faq).contextValue).toBe('loregicLeftOutFile')
       const build = rows.find(row => row.kind === 'folder' && row.folder.path === 'build')!
       const [ignored] = await view.getChildren(build)
-      expect(view.getTreeItem(ignored).contextValue).toBe('loreMasterIgnoredFile')
+      expect(view.getTreeItem(ignored).contextValue).toBe('loregicIgnoredFile')
     })
 
     describe('following the open file', () => {

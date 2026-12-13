@@ -8,21 +8,21 @@ import (
 	"strings"
 	"unicode"
 
-	"lore-master/libs/documentation-sync/editorsettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/documenttree"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/editorsettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 const placeDocumentToolName = "place_document"
 
-const placeDocumentToolDescription = "Suggests where to create a new page: given its H1 and an optional parent (a page title or file path), returns the file path and any annotation that nests it there under LoreMaster's rules. Writes nothing."
+const placeDocumentToolDescription = "Suggests where to create a new page: given its H1 and an optional parent (a page title or file path), returns the file path and any annotation that nests it there under loregic's rules. Writes nothing."
 
 // placementView is the suggested placement for a new page.
 type placementView struct {
 	Path           string   `json:"path"`
-	Annotation     string   `json:"annotation,omitempty"` // lore-master comment block to put at the top, or empty
+	Annotation     string   `json:"annotation,omitempty"` // loregic comment block to put at the top, or empty
 	Mechanism      string   `json:"mechanism"`            // the nesting rule the suggestion relies on
 	Parent         string   `json:"parent,omitempty"`     // resolved parent file, empty for a top-level page
 	Title          string   `json:"title"`
@@ -286,7 +286,7 @@ func firstTitlePrefix(root string) string {
 	return ""
 }
 
-// annotationFor renders the lore-master comment block that sets an explicit parent, or
+// annotationFor renders the loregic comment block that sets an explicit parent, or
 // empty when no annotation is needed.
 func annotationFor(explicitParent string) string {
 	if explicitParent == "" {

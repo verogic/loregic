@@ -10,7 +10,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 func heading(text string, level int) exportmodel.Block {
@@ -180,7 +180,7 @@ func TestOurRelationshipsAndImagesCannotMeetTheTemplatesOwn(t *testing.T) {
 	}
 	rels := partsOf(t, data)["word/_rels/document.xml.rels"]
 
-	if !strings.Contains(rels, `Id="rId3"`) || !strings.Contains(rels, `Id="rIdLoreMaster1"`) || !strings.Contains(rels, `TargetMode="External"`) {
+	if !strings.Contains(rels, `Id="rId3"`) || !strings.Contains(rels, `Id="rIdLoregic1"`) || !strings.Contains(rels, `TargetMode="External"`) {
 		t.Errorf("relationships were not merged:\n%s", rels)
 	}
 }

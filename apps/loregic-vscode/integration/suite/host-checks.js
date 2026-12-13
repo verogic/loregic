@@ -9,11 +9,11 @@ const vscode = require('vscode')
 
 const manifest = require(path.resolve(__dirname, '..', '..', 'package.json'))
 const EXTENSION_ID = `${manifest.publisher}.${manifest.name}`
-const AUTH_PROVIDER_ID = 'lore-master-confluence'
+const AUTH_PROVIDER_ID = 'loregic-confluence'
 const COMMANDS = manifest.contributes.commands.map(command => command.command)
 const VIEWS = Object.values(manifest.contributes.views).flat().map(view => view.id)
 
-suite('LoreMaster in a real VS Code host', () => {
+suite('loregic in a real VS Code host', () => {
   suiteSetup(async function () {
     this.timeout(60_000)
     const extension = vscode.extensions.getExtension(EXTENSION_ID)
@@ -30,7 +30,7 @@ suite('LoreMaster in a real VS Code host', () => {
   })
 
   test('contributes its sidebar views: one Sync view of every location, Generators and Notes', async () => {
-    assert.deepStrictEqual(VIEWS, ['loreMaster.sync', 'loreMaster.generators', 'loreMaster.notes'])
+    assert.deepStrictEqual(VIEWS, ['loregic.sync', 'loregic.generators', 'loregic.notes'])
     // VS Code adds a "<view id>.focus" command for every view it knows.
     const registered = await vscode.commands.getCommands(true)
     for (const id of VIEWS) {
@@ -52,27 +52,27 @@ suite('LoreMaster in a real VS Code host', () => {
   })
 
   test('contributes the display settings a row follows until it is given a choice', () => {
-    const configuration = vscode.workspace.getConfiguration('loreMaster')
+    const configuration = vscode.workspace.getConfiguration('loregic')
     assert.strictEqual(configuration.inspect('pages.label')?.defaultValue, 'title')
     assert.strictEqual(configuration.inspect('pages.view')?.defaultValue, 'storage')
     assert.strictEqual(configuration.inspect('pages.excluded')?.defaultValue, 'faded')
   })
 
   test('a row command changes how that row is shown and leaves the settings alone', async () => {
-    const configuration = vscode.workspace.getConfiguration('loreMaster')
+    const configuration = vscode.workspace.getConfiguration('loregic')
     const local = { kind: 'local' }
 
-    await vscode.commands.executeCommand('loreMaster.showFileNames', local)
-    await vscode.commands.executeCommand('loreMaster.viewFlat', local)
-    await vscode.commands.executeCommand('loreMaster.refreshStorage', local)
+    await vscode.commands.executeCommand('loregic.showFileNames', local)
+    await vscode.commands.executeCommand('loregic.viewFlat', local)
+    await vscode.commands.executeCommand('loregic.refreshStorage', local)
 
     assert.strictEqual(configuration.get('pages.label'), 'title', 'the setting is only the default; a row keeps its own choice')
     // Row commands with no row to act on do nothing rather than fail.
-    await vscode.commands.executeCommand('loreMaster.hideIgnored')
-    await vscode.commands.executeCommand('loreMaster.syncStorage')
+    await vscode.commands.executeCommand('loregic.hideIgnored')
+    await vscode.commands.executeCommand('loregic.syncStorage')
   })
 
   test('refreshing the Sync view with no workspace does not fail', async () => {
-    await vscode.commands.executeCommand('loreMaster.refreshPages')
+    await vscode.commands.executeCommand('loregic.refreshPages')
   })
 })

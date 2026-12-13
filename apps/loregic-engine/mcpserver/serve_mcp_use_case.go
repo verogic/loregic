@@ -1,4 +1,4 @@
-// Package mcpserver runs LoreMaster's engine as an MCP server over stdio, so a
+// Package mcpserver runs loregic's engine as an MCP server over stdio, so a
 // documentation-authoring agent can learn the rules the sync enforces and how the docs
 // site is published. The transport is newline-delimited JSON-RPC 2.0 (the MCP stdio
 // transport); this is deliberately a small hand-rolled server — read-only tools, no
@@ -20,7 +20,7 @@ import (
 // requested version is echoed back.
 const defaultProtocolVersion = "2025-06-18"
 
-const serverName = "lore-master"
+const serverName = "loregic"
 
 // maxFrameBytes caps a single JSON-RPC line, so a malformed stream cannot exhaust memory.
 const maxFrameBytes = 8 * 1024 * 1024

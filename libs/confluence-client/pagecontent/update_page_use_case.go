@@ -5,7 +5,7 @@ import (
 	"errors"
 	"net/http"
 
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // UpdatePageInput replaces a page's title, parent and body in one call. ExpectedVersion

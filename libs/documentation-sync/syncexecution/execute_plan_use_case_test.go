@@ -9,13 +9,13 @@ import (
 	"testing"
 	"time"
 
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/syncplanning"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/documenttree"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/syncplanning"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // workspace is files on a fake disk synced to a fake platform, with the annotation
@@ -162,7 +162,7 @@ func TestTwoWayPullWritesTheRemoteBodyIntoTheFile(t *testing.T) {
 	if !strings.Contains(body, "new text from the platform") || strings.Contains(body, "old local text") {
 		t.Fatalf("the file was not rewritten with the pulled body: %q", body)
 	}
-	if !strings.Contains(body, "<!-- lore-master") {
+	if !strings.Contains(body, "<!-- loregic") {
 		t.Fatalf("the annotation was lost on a pull: %q", body)
 	}
 
@@ -634,7 +634,7 @@ func TestAPageRecreatedAfterARemoteDeleteGetsItsImagesAgain(t *testing.T) {
 
 func TestWriteBackKeepsWhatTheAuthorSet(t *testing.T) {
 	w := newWorkspace(t, map[string]string{
-		"README.md": "<!-- lore-master\ntitle: Start here\nowner: docs-team\n-->\n# Home\n",
+		"README.md": "<!-- loregic\ntitle: Start here\nowner: docs-team\n-->\n# Home\n",
 	})
 	_, report := w.sync()
 	annotation := report.Pages[0].Annotation
@@ -836,7 +836,7 @@ func TestALinkToARecreatedPageFollowsItsNewID(t *testing.T) {
 type noRelink struct{ *platformport.InMemoryPlatform }
 
 func (p noRelink) UpdatePage(ctx context.Context, update platformport.PageUpdate) (platformport.RemotePage, error) {
-	if update.Message == "Links updated by LoreMaster" {
+	if update.Message == "Links updated by loregic" {
 		return platformport.RemotePage{}, errors.New("503 unavailable")
 	}
 

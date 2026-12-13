@@ -6,13 +6,13 @@ import { syncOutputs } from './sync-outputs.use-case'
 import { createSyncUI } from './sync-ui.client'
 
 /** The command id contributed in package.json. */
-export const SYNC_TO_COMMAND = 'loreMaster.syncTo'
+export const SYNC_TO_COMMAND = 'loregic.syncTo'
 
 /** Syncs a chosen subset of the workspace's configured outputs. */
 export async function syncTo (deps: SyncCommandDeps): Promise<void> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder to sync.')
+    await vscode.window.showInformationMessage('loregic: open a folder to sync.')
 
     return
   }

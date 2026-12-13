@@ -8,40 +8,40 @@ what the same sync from the editor would.
 
 Every release of the extension carries the engine for six platforms, stamped with the same
 version, plus a checksum file. They are on the
-[GitHub Releases](https://github.com/LoreMaster-App/LoreMaster/releases) page, under the tag
-`lore-master-vscode@<version>`:
+[GitHub Releases](https://github.com/verogic/loregic/releases) page, under the tag
+`loregic-vscode@<version>`:
 
 ```
 VERSION=0.14.10
-BASE="https://github.com/LoreMaster-App/LoreMaster/releases/download/lore-master-vscode%40$VERSION"
-curl -fsSLO "$BASE/go-app-lore-master-engine-linux-amd64.zip"
-curl -fsSLO "$BASE/lore-master-engine-$VERSION-sha256.txt"
-sha256sum --check --ignore-missing "lore-master-engine-$VERSION-sha256.txt"
-unzip go-app-lore-master-engine-linux-amd64.zip
+BASE="https://github.com/verogic/loregic/releases/download/loregic-vscode%40$VERSION"
+curl -fsSLO "$BASE/go-app-loregic-engine-linux-amd64.zip"
+curl -fsSLO "$BASE/loregic-engine-$VERSION-sha256.txt"
+sha256sum --check --ignore-missing "loregic-engine-$VERSION-sha256.txt"
+unzip go-app-loregic-engine-linux-amd64.zip
 ```
 
-The zips are `go-app-lore-master-engine-<os>-<arch>.zip` for `windows`, `linux` and `darwin`
+The zips are `go-app-loregic-engine-<os>-<arch>.zip` for `windows`, `linux` and `darwin`
 on `amd64` and `arm64`. Pin `VERSION`: the CLI's flags follow the extension's versions.
 
 ## Commands
 
 ```
-lore-master-engine generate [--workspace DIR] [--generator N]... [--prepare] [--json]
-lore-master-engine tree     [--workspace DIR] [--output N|NAME]... [--json]
-lore-master-engine sync     [--workspace DIR] [--output N|NAME]... [--scope PATH]... [--generate] [--prepare]
+loregic-engine generate [--workspace DIR] [--generator N]... [--prepare] [--json]
+loregic-engine tree     [--workspace DIR] [--output N|NAME]... [--json]
+loregic-engine sync     [--workspace DIR] [--output N|NAME]... [--scope PATH]... [--generate] [--prepare]
                             [--yes] [--dry-run] [--force] [--rewrite] [--prune] [--json]
-lore-master-engine watch    [--workspace DIR] [--output N|NAME]... [--yes] [--force]
+loregic-engine watch    [--workspace DIR] [--output N|NAME]... [--yes] [--force]
                             [--debounce 2s] [--poll 1s]
-lore-master-engine pages build   --out DIR [--workspace DIR] [--output N|NAME] [--json]
-lore-master-engine pages publish [--workspace DIR] [--output N|NAME] [--json]
-lore-master-engine pages check   [--workspace DIR] [--output N|NAME] [--exit-code] [--json]
-lore-master-engine rollback [--workspace DIR] [--journal ID] [--list] [--yes] [--force] [--json]
-lore-master-engine export   --format ID [--out DIR | --stdout] [--browser PATH] [--page-size A4] [--width 1000] [--reference FILE] FILE...
+loregic-engine pages build   --out DIR [--workspace DIR] [--output N|NAME] [--json]
+loregic-engine pages publish [--workspace DIR] [--output N|NAME] [--json]
+loregic-engine pages check   [--workspace DIR] [--output N|NAME] [--exit-code] [--json]
+loregic-engine rollback [--workspace DIR] [--journal ID] [--list] [--yes] [--force] [--json]
+loregic-engine export   --format ID [--out DIR | --stdout] [--browser PATH] [--page-size A4] [--width 1000] [--reference FILE] FILE...
                             (--list shows the formats)
-lore-master-engine version
+loregic-engine version
 ```
 
-- `generate` runs the generators of the `loreMaster.generators` setting. `--prepare` runs each
+- `generate` runs the generators of the `loregic.generators` setting. `--prepare` runs each
   generator's `prepare` command first (the build or test run that produces what it reads; see
   [generators](generators.md#producing-what-a-generator-reads-prepare)). Without it no command runs.
 - `tree` shows the page tree each output would sync, with each page's local status.
@@ -54,7 +54,7 @@ lore-master-engine version
   [GitHub wiki](github-wiki.md).
 - `pages build` renders a GitHub Pages output's static site into `--out` with no git and no
   network. The folder is created, replaced when an earlier build wrote it (it carries a
-  `.lore-master-site` marker), and **refused when it holds other files**, so a build can never
+  `.loregic-site` marker), and **refused when it holds other files**, so a build can never
   wipe a web app that shares the folder. Use it when your pipeline deploys the folder itself
   (a Pages artifact, an object store); see [Docs beside another site](#docs-beside-another-site).
   `--output` is needed only when the settings have several GitHub Pages outputs.
@@ -62,7 +62,7 @@ lore-master-engine version
 `--output` takes an output's **name** (any case) or its position in the outputs list, and can be
 repeated. Names are what the tree, the sync and the settings form show, so with two Confluences
 (`"Technical documentation"` and `"User manuals"`) you can run
-`lore-master-engine sync --output "User manuals"`.
+`loregic-engine sync --output "User manuals"`.
 - `pages publish` pushes the same site to the output's branch (default `gh-pages`).
 - `pages check` says whether a publish would change anything, and lists the files it would add,
   modify or remove, without publishing. `--exit-code` exits 2 when the published site is out of
@@ -87,7 +87,7 @@ and needs no credentials. See [Exporting Markdown](export.md).
 
 ## The CI session
 
-**LoreMaster: Add to your CI pipeline** (Command Palette) builds the pipeline from the settings you
+**loregic: Add to your CI pipeline** (Command Palette) builds the pipeline from the settings you
 use locally, so you do not have to write it from this page:
 
 1. It reads the effective settings: outputs, generators and their `prepare` commands.
@@ -104,20 +104,20 @@ use locally, so you do not have to write it from this page:
 
    | CI | File | How it is picked up |
    |---|---|---|
-   | GitHub Actions | `.github/workflows/lore-master.yml` | By its name |
-   | Azure Pipelines | `.azure-pipelines/lore-master.yml` | Register it as an existing YAML file |
-   | GitLab CI/CD | `.gitlab/lore-master.yml` | Your `.gitlab-ci.yml` includes it (the guide shows the two lines) |
+   | GitHub Actions | `.github/workflows/loregic.yml` | By its name |
+   | Azure Pipelines | `.azure-pipelines/loregic.yml` | Register it as an existing YAML file |
+   | GitLab CI/CD | `.gitlab/loregic.yml` | Your `.gitlab-ci.yml` includes it (the guide shows the two lines) |
    | Bitbucket Pipelines | `bitbucket-pipelines.yml` | Bitbucket reads only this one file: if you have pipelines, copy the step into yours |
-   | Jenkins | `Jenkinsfile.lore-master` | Set a Pipeline job's Script Path to it |
+   | Jenkins | `Jenkinsfile.loregic` | Set a Pipeline job's Script Path to it |
    | CircleCI | `.circleci/config.yml` | CircleCI reads only this one file: if you have one, copy the job and workflow into it |
 
    Pushing the sync state back (and a Pages or wiki output) needs write access, which each CI grants
    differently; the guide says how for yours. On GitLab that is a project access token in
-   `LORE_MASTER_GIT_TOKEN`.
+   `LOREGIC_GIT_TOKEN`.
 
 The pipeline downloads the engine of your extension's version and checks its checksum, runs
 `sync --generate --yes` (with `--prepare` when a generator has a `prepare` command) and, for
-Confluence outputs, commits `lore-master.json` back with `[skip ci]`.
+Confluence outputs, commits `loregic.json` back with `[skip ci]`.
 
 ## Undo a sync
 
@@ -126,10 +126,10 @@ repository): the pages it created, the pages it updated with their earlier versi
 it rewrote with their earlier content.
 
 ```
-lore-master-engine rollback --list                 # the syncs that can be undone, newest first
-lore-master-engine rollback                        # shows what undoing the latest would do
-lore-master-engine rollback --yes                  # does it
-lore-master-engine rollback --journal ID --yes     # a specific one
+loregic-engine rollback --list                 # the syncs that can be undone, newest first
+loregic-engine rollback                        # shows what undoing the latest would do
+loregic-engine rollback --yes                  # does it
+loregic-engine rollback --journal ID --yes     # a specific one
 ```
 
 Created pages are deleted (children first), updated pages are put back as they were and files get
@@ -143,9 +143,9 @@ From the environment, never from a file:
 
 | Variables | For |
 |---|---|
-| `LORE_MASTER_EMAIL` + `LORE_MASTER_TOKEN` | Confluence Cloud |
-| `LORE_MASTER_PAT` | Confluence Data Center, Server 7.9+ |
-| `LORE_MASTER_USER` + `LORE_MASTER_PASSWORD` | Confluence Server (basic) |
+| `LOREGIC_EMAIL` + `LOREGIC_TOKEN` | Confluence Cloud |
+| `LOREGIC_PAT` | Confluence Data Center, Server 7.9+ |
+| `LOREGIC_USER` + `LOREGIC_PASSWORD` | Confluence Server (basic) |
 
 GitHub Pages outputs need none: git carries the credentials.
 
@@ -156,16 +156,16 @@ Credential Manager, macOS Keychain, the Linux Secret Service) instead of exporti
 in every shell:
 
 ```
-LORE_MASTER_EMAIL=me@acme.com LORE_MASTER_TOKEN=... 
-  lore-master-engine auth login --base-url https://acme.atlassian.net/wiki
-lore-master-engine auth status        # what is remembered (never the tokens)
-lore-master-engine auth logout --base-url https://acme.atlassian.net/wiki
+LOREGIC_EMAIL=me@acme.com LOREGIC_TOKEN=... 
+  loregic-engine auth login --base-url https://acme.atlassian.net/wiki
+loregic-engine auth status        # what is remembered (never the tokens)
+loregic-engine auth logout --base-url https://acme.atlassian.net/wiki
 ```
 
 `login` signs in first, so a wrong token is refused and not remembered. `sync` and `rollback` use
 the remembered connection when the variables are not set; **the variables always win**, so a
 pipeline's secret is never replaced by what a developer's machine remembered. The VS Code setting
-`loreMaster.credentials.useKeychain` shares the same keychain with the extension.
+`loregic.credentials.useKeychain` shares the same keychain with the extension.
 
 ## Exit codes
 
@@ -179,18 +179,18 @@ pipeline's secret is never replaced by what a developer's machine remembered. Th
 ## Limits
 
 Mermaid diagrams are drawn by the engine in a headless Chrome, Chromium or Edge, which it finds on
-PATH or in the usual install folders (set `LORE_MASTER_BROWSER` to point at one). With none
+PATH or in the usual install folders (set `LOREGIC_BROWSER` to point at one). With none
 installed they stay code blocks, with the usual warning, unless an editor is attached to draw
-them. `LORE_MASTER_MERMAID=editor` makes the engine leave Mermaid to the editor even when it has a
+them. `LOREGIC_MERMAID=editor` makes the engine leave Mermaid to the editor even when it has a
 browser. D2 diagrams are drawn by the engine itself, with no browser, so they are images from the
 command line too.
 
 ```yaml
 # GitHub Actions
-- run: lore-master-engine sync --generate --yes
+- run: loregic-engine sync --generate --yes
   env:
-    LORE_MASTER_EMAIL: ${{ secrets.CONFLUENCE_EMAIL }}
-    LORE_MASTER_TOKEN: ${{ secrets.CONFLUENCE_TOKEN }}
+    LOREGIC_EMAIL: ${{ secrets.CONFLUENCE_EMAIL }}
+    LOREGIC_TOKEN: ${{ secrets.CONFLUENCE_TOKEN }}
 ```
 
 ## Docs beside another site
@@ -202,7 +202,7 @@ deploy instead of publishing a branch:
 ```yaml
 # the Actions-source workflow that already builds the app
 - run: npm run build                       # produces dist/
-- run: lore-master-engine pages build --out dist/docs
+- run: loregic-engine pages build --out dist/docs
 - uses: actions/upload-pages-artifact@v4
   with:
     path: dist
@@ -229,5 +229,5 @@ outputs:
 
 The other deploy must keep what it did not write (`keep_files: true` for
 `peaceiris/actions-gh-pages`). Publishing without `path` to a branch that holds another site is
-refused and the branch is left untouched; a branch an earlier LoreMaster published to is
+refused and the branch is left untouched; a branch an earlier loregic published to is
 recognised and replaced as before.

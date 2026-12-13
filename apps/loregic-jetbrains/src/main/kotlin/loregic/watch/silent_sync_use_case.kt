@@ -1,13 +1,13 @@
-package loremaster.watch
+package loregic.watch
 
-import loremaster.configdescription.describeConfig
-import loremaster.configdescription.isPages
-import loremaster.connection.CredentialVaultClient
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.projectsettings.readProjectSettings
-import loremaster.sync.RunSync
-import loremaster.sync.SyncChoice
-import loremaster.sync.SyncOutcome
+import loregic.configdescription.describeConfig
+import loregic.configdescription.isPages
+import loregic.connection.CredentialVaultClient
+import loregic.engineprocess.EngineRpcClient
+import loregic.projectsettings.readProjectSettings
+import loregic.sync.RunSync
+import loregic.sync.SyncChoice
+import loregic.sync.SyncOutcome
 
 /**
  * Syncs [scope] (or everything) to every Confluence output without asking anything: it signs in with the saved credential and
@@ -20,7 +20,7 @@ fun syncConfluenceOutputs(engine: EngineRpcClient, workspaceRoot: String, scope:
     for ((index, output) in outputs) {
         val flow = RunSync(
             engine,
-            { CredentialVaultClient.load(it) ?: error("No saved sign-in for $it. Run LoreMaster: Connect to Confluence.") },
+            { CredentialVaultClient.load(it) ?: error("No saved sign-in for $it. Run loregic: Connect to Confluence.") },
             { SyncChoice() },
         )
         when (val outcome = flow.run(workspaceRoot, output, index, scope)) {

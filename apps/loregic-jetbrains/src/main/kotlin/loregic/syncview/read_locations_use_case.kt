@@ -1,12 +1,12 @@
-package loremaster.syncview
+package loregic.syncview
 
-import loremaster.configdescription.ConfigDescription
-import loremaster.configdescription.describeConfig
-import loremaster.configdescription.platformOf
-import loremaster.engineprocess.EngineRpcClient
-import loremaster.projectsettings.OutputSettings
-import loremaster.projectsettings.readProjectSettings
-import loremaster.projectsettings.readRawOutputs
+import loregic.configdescription.ConfigDescription
+import loregic.configdescription.describeConfig
+import loregic.configdescription.platformOf
+import loregic.engineprocess.EngineRpcClient
+import loregic.projectsettings.OutputSettings
+import loregic.projectsettings.readProjectSettings
+import loregic.projectsettings.readRawOutputs
 
 /** A storage of the project as the Sync view lists it: its place in the settings, what the engine calls it, and where it goes. */
 data class StorageLocation(val index: Int, val output: OutputSettings, val label: String, val detail: String, val icon: String)
@@ -17,7 +17,7 @@ data class Locations(val storages: List<StorageLocation>, val description: Confi
 /**
  * A storage shows in the view once it is set up: every setting its platform's description requires is filled (the blank scaffold of
  * a project with no configuration is hidden). One the description does not know is shown, so a project written for a newer
- * LoreMaster is not hidden from its user. [value] reads a setting of the output by key.
+ * loregic is not hidden from its user. [value] reads a setting of the output by key.
  */
 fun isSetUp(description: ConfigDescription, platformId: String, value: (String) -> String): Boolean {
     val platform = description.platformOf(platformId) ?: return true

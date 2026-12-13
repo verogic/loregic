@@ -16,7 +16,7 @@ export function createSyncTargetUI (): SyncTargetUI {
     async pickSpace (spaces: Space[]) {
       const picked = await vscode.window.showQuickPick(
         spaces.map(space => ({ label: space.name, description: space.key, space })),
-        { title: 'LoreMaster: space', placeHolder: 'Which Confluence space?' },
+        { title: 'loregic: space', placeHolder: 'Which Confluence space?' },
       )
 
       return picked?.space
@@ -30,7 +30,7 @@ export function createSyncTargetUI (): SyncTargetUI {
         ...view.children.map(page => ({ label: `$(file) ${page.title}`, page })),
       ]
       const picked = await vscode.window.showQuickPick(items, {
-        title:       `LoreMaster: parent page — ${view.breadcrumb}`,
+        title:       `loregic: parent page — ${view.breadcrumb}`,
         placeHolder: 'Choose a parent page, or browse into one',
       })
 
@@ -51,13 +51,13 @@ export function createSyncTargetUI (): SyncTargetUI {
     },
 
     promptSearchQuery () {
-      return Promise.resolve(vscode.window.showInputBox({ title: 'LoreMaster: search pages by title', prompt: 'Title contains', ignoreFocusOut: true }))
+      return Promise.resolve(vscode.window.showInputBox({ title: 'loregic: search pages by title', prompt: 'Title contains', ignoreFocusOut: true }))
     },
 
     async pickSearchResult (results: Page[]) {
       const picked = await vscode.window.showQuickPick(
         results.map(page => ({ label: page.title, description: page.url, page })),
-        { title: 'LoreMaster: search results', placeHolder: results.length === 0 ? 'No pages matched' : 'Pick a parent page' },
+        { title: 'loregic: search results', placeHolder: results.length === 0 ? 'No pages matched' : 'Pick a parent page' },
       )
 
       return picked?.page
@@ -65,7 +65,7 @@ export function createSyncTargetUI (): SyncTargetUI {
 
     promptTitlePrefix (defaultValue: string, validate: (value: string) => string | undefined) {
       return Promise.resolve(vscode.window.showInputBox({
-        title:          'LoreMaster: page title prefix',
+        title:          'loregic: page title prefix',
         prompt:         'Every synced page is titled "<prefix>: <heading>"',
         value:          defaultValue,
         ignoreFocusOut: true,

@@ -18,8 +18,8 @@ func decodeJSONC(t *testing.T, source []byte) map[string]json.RawMessage {
 }
 
 func TestSetKeyReplacesInPlaceAndKeepsComments(t *testing.T) {
-	source := "{\n  // my editor\n  \"editor.fontSize\": 14, // big\n  \"loreMaster.ignore\": [\"a/\"],\n  \"other\": true,\n}\n"
-	out, err := setKey([]byte(source), "loreMaster.ignore", []byte(`["b/","c/"]`))
+	source := "{\n  // my editor\n  \"editor.fontSize\": 14, // big\n  \"loregic.ignore\": [\"a/\"],\n  \"other\": true,\n}\n"
+	out, err := setKey([]byte(source), "loregic.ignore", []byte(`["b/","c/"]`))
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -37,37 +37,37 @@ func TestSetKeyReplacesInPlaceAndKeepsComments(t *testing.T) {
 
 func TestSetKeyAddsANewKeyAfterTheLastOne(t *testing.T) {
 	for _, source := range []string{"{\n  \"a\": 1\n}\n", "{\n  \"a\": 1,\n}\n", "{}\n", "{\n  // only a comment\n}\n"} {
-		out, err := setKey([]byte(source), "loreMaster.skipGitignored", []byte("false"))
+		out, err := setKey([]byte(source), "loregic.skipGitignored", []byte("false"))
 		if err != nil {
 			t.Fatal(err)
 		}
 		decoded := decodeJSONC(t, out)
-		if string(decoded["loreMaster.skipGitignored"]) != "false" {
+		if string(decoded["loregic.skipGitignored"]) != "false" {
 			t.Fatalf("not added to %q:\n%s", source, out)
 		}
 	}
 }
 
 func TestSetKeyWithNilRemovesTheKey(t *testing.T) {
-	source := "{\n  \"a\": 1,\n  \"loreMaster.ignore\": [\"x\"],\n  \"b\": 2\n}\n"
-	out, err := setKey([]byte(source), "loreMaster.ignore", nil)
+	source := "{\n  \"a\": 1,\n  \"loregic.ignore\": [\"x\"],\n  \"b\": 2\n}\n"
+	out, err := setKey([]byte(source), "loregic.ignore", nil)
 	if err != nil {
 		t.Fatal(err)
 	}
 	decoded := decodeJSONC(t, out)
-	if _, present := decoded["loreMaster.ignore"]; present || len(decoded) != 2 {
+	if _, present := decoded["loregic.ignore"]; present || len(decoded) != 2 {
 		t.Fatalf("not removed:\n%s", out)
 	}
 }
 
 func TestSetKeyCreatesADocumentFromNothing(t *testing.T) {
-	out, err := setKey(nil, "loreMaster.ignore", []byte(`["x"]`))
+	out, err := setKey(nil, "loregic.ignore", []byte(`["x"]`))
 	if err != nil {
 		t.Fatal(err)
 	}
 	var compact strings.Builder
 	var buffer bytes.Buffer
-	if err := json.Compact(&buffer, decodeJSONC(t, out)["loreMaster.ignore"]); err != nil {
+	if err := json.Compact(&buffer, decodeJSONC(t, out)["loregic.ignore"]); err != nil {
 		t.Fatal(err)
 	}
 	compact.Write(buffer.Bytes())
@@ -77,13 +77,13 @@ func TestSetKeyCreatesADocumentFromNothing(t *testing.T) {
 }
 
 func TestSetKeyIgnoresBracketsAndSlashesInsideStrings(t *testing.T) {
-	source := "{\n  \"url\": \"https://a.b/{c}\",\n  \"loreMaster.ignore\": [\"x]\", \"//y\"]\n}\n"
-	out, err := setKey([]byte(source), "loreMaster.ignore", []byte(`[]`))
+	source := "{\n  \"url\": \"https://a.b/{c}\",\n  \"loregic.ignore\": [\"x]\", \"//y\"]\n}\n"
+	out, err := setKey([]byte(source), "loregic.ignore", []byte(`[]`))
 	if err != nil {
 		t.Fatal(err)
 	}
 	decoded := decodeJSONC(t, out)
-	if string(decoded["loreMaster.ignore"]) != "[]" || string(decoded["url"]) != `"https://a.b/{c}"` {
+	if string(decoded["loregic.ignore"]) != "[]" || string(decoded["url"]) != `"https://a.b/{c}"` {
 		t.Fatalf("got %s", out)
 	}
 }

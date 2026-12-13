@@ -8,13 +8,13 @@ import (
 	"path/filepath"
 	"strings"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 const validateDocumentToolName = "validate_document"
 
-const validateDocumentToolDescription = "Checks one Markdown file against LoreMaster's rules: where it will nest and why, whether its title clashes with another page, whether it is missing an H1, and whether the sync includes it at all."
+const validateDocumentToolDescription = "Checks one Markdown file against loregic's rules: where it will nest and why, whether its title clashes with another page, whether it is missing an H1, and whether the sync includes it at all."
 
 // validationView is the outcome of validating one document.
 type validationView struct {
@@ -119,7 +119,7 @@ func validateDocumentResult(ctx context.Context, workspaceRoot string, arguments
 		view.Warnings = append(view.Warnings, clash)
 	}
 	if !synced {
-		view.Warnings = append(view.Warnings, "this file is not matched by any output's roots/excludes in the LoreMaster settings, so the sync will not include it")
+		view.Warnings = append(view.Warnings, "this file is not matched by any output's roots/excludes in the loregic settings, so the sync will not include it")
 	}
 
 	return toolCallResult{

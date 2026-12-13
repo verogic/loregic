@@ -1,6 +1,6 @@
-package loremaster.sync
+package loregic.sync
 
-import loremaster.projectsettings.OutputSettings
+import loregic.projectsettings.OutputSettings
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertIs

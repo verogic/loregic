@@ -5,7 +5,7 @@ import (
 	"encoding/hex"
 	"sync"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcprotocol"
 )
 
 // Store holds the open sessions. One engine serves several at once: a multi-root

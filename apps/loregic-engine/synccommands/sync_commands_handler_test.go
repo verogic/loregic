@@ -16,16 +16,16 @@ import (
 
 	"github.com/sourcegraph/jsonrpc2"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
-	"lore-master/apps/loregic-engine/sessionlifecycle"
-	"lore-master/libs/documentation-sync/confluenceplatform"
-	"lore-master/libs/documentation-sync/platformport"
-	"lore-master/libs/documentation-sync/workspacesettings"
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/documentation-sync/syncstate"
-	"lore-master/libs/markdown-workspace/syncannotation"
-	"lore-master/libs/documentation-sync/settingsfixture"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/sessionlifecycle"
+	"loregic/libs/documentation-sync/confluenceplatform"
+	"loregic/libs/documentation-sync/platformport"
+	"loregic/libs/documentation-sync/workspacesettings"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/documentation-sync/syncstate"
+	"loregic/libs/markdown-workspace/syncannotation"
+	"loregic/libs/documentation-sync/settingsfixture"
 )
 
 // session is the in-memory platform as a session's platform.
@@ -162,7 +162,7 @@ func (w *world) execute(planID string) rpcprotocol.SyncExecuteResult {
 	return result
 }
 
-// annotation is what the sync state (lore-master.json) records for a file, or nil.
+// annotation is what the sync state (loregic.json) records for a file, or nil.
 func (w *world) annotation(path string) *syncannotation.Annotation {
 	w.t.Helper()
 	state, err := syncstate.Read(w.root)
@@ -202,7 +202,7 @@ func TestPlanExecuteThenNothingToDo(t *testing.T) {
 	}
 
 	report := w.execute(plan.PlanID)
-	if len(report.Pages) != 3 || len(report.Rewritten) != 1 || report.Rewritten[0] != "lore-master.json" {
+	if len(report.Pages) != 3 || len(report.Rewritten) != 1 || report.Rewritten[0] != "loregic.json" {
 		t.Fatalf("%+v", report)
 	}
 	for _, page := range report.Pages {
@@ -365,7 +365,7 @@ func TestPlanRefusals(t *testing.T) {
 		t.Fatalf("a plan with errors is not executed: %v", err)
 	}
 
-	w.write("other/README.md", "<!-- lore-master\nversion: seven\n-->\n# Other home\n")
+	w.write("other/README.md", "<!-- loregic\nversion: seven\n-->\n# Other home\n")
 	broken, err := w.plan()
 	if err != nil || len(broken.Errors) != 1 || !strings.Contains(broken.Errors[0], "other/README.md") {
 		t.Fatalf("a broken annotation is a plan error: %+v %v", broken.Errors, err)

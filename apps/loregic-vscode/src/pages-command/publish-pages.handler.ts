@@ -5,7 +5,7 @@ import { createPagesUI } from './pages-ui.client'
 import { publishPages } from './publish-pages.use-case'
 
 /** The command id contributed in package.json. */
-export const PUBLISH_PAGES_COMMAND = 'loreMaster.publishPages'
+export const PUBLISH_PAGES_COMMAND = 'loregic.publishPages'
 
 /** What the GitHub Pages command is given at registration. */
 export interface PagesCommandDeps {
@@ -17,7 +17,7 @@ export interface PagesCommandDeps {
 export async function publishPagesCommand (deps: PagesCommandDeps): Promise<void> {
   const folder = await pickWorkspaceFolder()
   if (!folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a folder to publish.')
+    await vscode.window.showInformationMessage('loregic: open a folder to publish.')
 
     return
   }

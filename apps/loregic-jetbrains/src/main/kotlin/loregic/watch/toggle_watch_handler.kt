@@ -1,14 +1,14 @@
-package loremaster.watch
+package loregic.watch
 
 import com.intellij.notification.NotificationType
 import com.intellij.openapi.actionSystem.ActionUpdateThread
 import com.intellij.openapi.actionSystem.AnActionEvent
 import com.intellij.openapi.actionSystem.ToggleAction
 import com.intellij.openapi.application.ApplicationManager
-import loremaster.engineprogress.TaskReport
-import loremaster.engineprogress.notify
+import loregic.engineprogress.TaskReport
+import loregic.engineprogress.notify
 
-/** "LoreMaster: Watch Mode": a checked menu item that turns watch mode on and off for the project. */
+/** "loregic: Watch Mode": a checked menu item that turns watch mode on and off for the project. */
 class ToggleWatchHandler : ToggleAction() {
     override fun getActionUpdateThread() = ActionUpdateThread.BGT
 
@@ -27,7 +27,7 @@ class ToggleWatchHandler : ToggleAction() {
             val problem = runCatching { store.start() }.getOrElse { it.message ?: it.javaClass.simpleName }
             notify(
                 project,
-                if (problem == null) TaskReport("LoreMaster is watching: changes sync on their own after a moment of quiet. Run Watch Mode again to stop.")
+                if (problem == null) TaskReport("loregic is watching: changes sync on their own after a moment of quiet. Run Watch Mode again to stop.")
                 else TaskReport("Watch mode did not start: $problem", NotificationType.WARNING),
             )
         }

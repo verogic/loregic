@@ -5,11 +5,11 @@ import (
 	"encoding/base64"
 )
 
-// diagramMetadata marks the diagram source lore-master embeds in a diagram's rendered SVG, so a
+// diagramMetadata marks the diagram source loregic embeds in a diagram's rendered SVG, so a
 // two-way pull can recover it even if the page's code macro — the source's primary carrier — was
-// removed on the platform. The marker names the language ("lore-master:mermaid=", "lore-master:d2=").
+// removed on the platform. The marker names the language ("loregic:mermaid=", "loregic:d2=").
 // The source is base64-encoded, so it is safe inside an XML comment (base64 never contains "--").
-const diagramMetadata = "lore-master:"
+const diagramMetadata = "loregic:"
 
 // diagramLanguages are the languages a diagram can be in, in the order markers are looked for.
 var diagramLanguages = []string{"mermaid", "d2"}

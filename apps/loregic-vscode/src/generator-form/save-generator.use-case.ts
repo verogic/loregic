@@ -28,7 +28,7 @@ export async function saveGenerator (deps: SaveGeneratorDeps, values: GeneratorF
     const settings = await readGeneratorSettings(deps.engine, deps.workspaceRoot)
     const editing = deps.index === undefined ? undefined : settings.generators[deps.index]
     if (!editing && deps.index !== undefined) {
-      return { saved: false, errors: {}, message: 'That generator is no longer in your LoreMaster settings.' }
+      return { saved: false, errors: {}, message: 'That generator is no longer in your loregic settings.' }
     }
     const kinds = editing ? kindsFor(editing) : allKinds()
     const others = settings.generators.filter((_, position) => position !== deps.index).map(generator => generator.output)

@@ -1,11 +1,11 @@
-package loremaster.engineprocess
+package loregic.engineprocess
 
 import java.nio.file.Path
 import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class EngineBinaryPolicyTest {
-    private val plugin = Path.of("plugins", "lore-master")
+    private val plugin = Path.of("plugins", "loregic")
 
     @Test
     fun `the platform folder follows the JVM's os and arch`() {
@@ -19,13 +19,13 @@ class EngineBinaryPolicyTest {
 
     @Test
     fun `the bundled binary is in bin per platform, with an exe suffix on windows`() {
-        assertEquals(plugin.resolve("bin/linux-amd64/lore-master-engine"), resolveEngineBinary("linux-amd64", plugin))
-        assertEquals(plugin.resolve("bin/windows-arm64/lore-master-engine.exe"), resolveEngineBinary("windows-arm64", plugin))
+        assertEquals(plugin.resolve("bin/linux-amd64/loregic-engine"), resolveEngineBinary("linux-amd64", plugin))
+        assertEquals(plugin.resolve("bin/windows-arm64/loregic-engine.exe"), resolveEngineBinary("windows-arm64", plugin))
     }
 
     @Test
     fun `a configured path wins, a blank one does not`() {
         assertEquals(Path.of("/dev/engine"), resolveEngineBinary("linux-amd64", plugin, " /dev/engine "))
-        assertEquals(plugin.resolve("bin/linux-amd64/lore-master-engine"), resolveEngineBinary("linux-amd64", plugin, "   "))
+        assertEquals(plugin.resolve("bin/linux-amd64/loregic-engine"), resolveEngineBinary("linux-amd64", plugin, "   "))
     }
 }

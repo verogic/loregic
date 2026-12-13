@@ -1,13 +1,13 @@
 import { ENGINE_BINARY } from './engine-download.config'
 import type { CiNeeds } from './ci-pipeline.contract'
 
-const RELEASES = 'https://github.com/LoreMaster-App/LoreMaster/releases/download'
+const RELEASES = 'https://github.com/verogic/loregic/releases/download'
 
 /** The workflow file for these needs. */
 export function renderGitHubActions (needs: CiNeeds): string {
   const writes = needs.pushesToGit || needs.commitsAnnotations
   const lines: string[] = [
-    'name: LoreMaster',
+    'name: loregic',
     '',
     'on:',
     '  push:',
@@ -16,7 +16,7 @@ export function renderGitHubActions (needs: CiNeeds): string {
     '  workflow_dispatch:',
     '',
     'concurrency:',
-    '  group: lore-master',
+    '  group: loregic',
     '  cancel-in-progress: false',
     '',
     'permissions:',
@@ -39,15 +39,15 @@ export function renderGitHubActions (needs: CiNeeds): string {
   }
 
   lines.push(
-    '      - name: Install the LoreMaster engine',
+    '      - name: Install the loregic engine',
     '        env:',
     `          VERSION: ${needs.version}`,
     '        run: |',
-    `          BASE="${RELEASES}/lore-master-vscode%40$VERSION"`,
-    '          curl -fsSLO "$BASE/go-app-lore-master-engine-linux-amd64.zip"',
-    '          curl -fsSLO "$BASE/lore-master-engine-$VERSION-sha256.txt"',
-    '          sha256sum --check --ignore-missing "lore-master-engine-$VERSION-sha256.txt"',
-    '          unzip -o go-app-lore-master-engine-linux-amd64.zip',
+    `          BASE="${RELEASES}/loregic-vscode%40$VERSION"`,
+    '          curl -fsSLO "$BASE/go-app-loregic-engine-linux-amd64.zip"',
+    '          curl -fsSLO "$BASE/loregic-engine-$VERSION-sha256.txt"',
+    '          sha256sum --check --ignore-missing "loregic-engine-$VERSION-sha256.txt"',
+    '          unzip -o go-app-loregic-engine-linux-amd64.zip',
     `          chmod +x ${ENGINE_BINARY}`,
     '',
     '      - name: Sync the documentation',
@@ -66,11 +66,11 @@ export function renderGitHubActions (needs: CiNeeds): string {
       '',
       '      - name: Commit the sync state',
       '        run: |',
-      '          git config user.name "lore-master[bot]"',
+      '          git config user.name "loregic[bot]"',
       '          git config user.email "noreply@users.noreply.github.com"',
       '          git add -u -- "*.md"',
-      '          git add -- lore-master.json || true',
-      '          git diff --cached --quiet || git commit -m "docs: update LoreMaster sync state [skip ci]"',
+      '          git add -- loregic.json || true',
+      '          git diff --cached --quiet || git commit -m "docs: update loregic sync state [skip ci]"',
       '          git push',
     )
   }

@@ -1,16 +1,16 @@
-# LoreMaster
+# loregic
 
-![LoreMaster](https://raw.githubusercontent.com/LoreMaster-App/LoreMaster/main/assets/loregic-concept-md.jpg)
+![loregic](https://raw.githubusercontent.com/verogic/loregic/main/assets/loregic-concept-md.jpg)
 
-**Your project already knows everything your team needs to read. LoreMaster publishes it.**
+**Your project already knows everything your team needs to read. loregic publishes it.**
 
-Keep your docs as plain Markdown in the repository. LoreMaster turns them into a clean page tree on
+Keep your docs as plain Markdown in the repository. loregic turns them into a clean page tree on
 **Confluence** (Cloud, Data Center, Server), a styled **GitHub Pages** site or your **GitHub wiki**,
 and keeps it in step on every run, from VS Code or unattended on CI. Add **generators** and the pages
 nobody wants to write by hand write themselves: **test results, code coverage, API reference, Go,
 TypeScript, Python, C# and Dart documentation, and a Storybook with real screenshots**.
 
-![From your repository to every storage](https://raw.githubusercontent.com/LoreMaster-App/LoreMaster/main/assets/listing/how.png)
+![From your repository to every storage](https://raw.githubusercontent.com/verogic/loregic/main/assets/listing/how.png)
 
 > **Preview.** The engine and its libraries are built and tested; this extension is published as a
 > preview while the end-to-end sync is hardened.
@@ -31,10 +31,10 @@ TypeScript, Python, C# and Dart documentation, and a Storybook with real screens
 
 ## Get started
 
-1. Install **LoreMaster** and open a folder with Markdown. The engine is bundled; there is nothing
+1. Install **loregic** and open a folder with Markdown. The engine is bundled; there is nothing
    else to install.
-2. Run **LoreMaster: Sync** from the Command Palette. On a fresh workspace it asks where to publish:
-   - **Confluence:** run **LoreMaster: Add Connection** first (site URL and API token for Cloud, a
+2. Run **loregic: Sync** from the Command Palette. On a fresh workspace it asks where to publish:
+   - **Confluence:** run **loregic: Add Connection** first (site URL and API token for Cloud, a
      personal access token for Data Center), then Sync walks you through the space, parent page and
      title prefix.
    - **GitHub Pages / wiki:** confirm the repository (defaults to your `origin`) and the branch.
@@ -44,9 +44,9 @@ Tokens live in VS Code's secret store, never in settings or in the repository.
 
 ## In the editor
 
-![The VS Code sidebar and commands](https://raw.githubusercontent.com/LoreMaster-App/LoreMaster/main/assets/listing/editor.png)
+![The VS Code sidebar and commands](https://raw.githubusercontent.com/verogic/loregic/main/assets/listing/editor.png)
 
-The LoreMaster icon in the activity bar has two views:
+The loregic icon in the activity bar has two views:
 
 - **Sync**: everything about where your Markdown goes, in one tree. A **Local** row and a row per storage, with your Markdown
   under each as the tree it becomes and an icon per page (new, synced, local changes, remote changes, conflict). The view's title
@@ -60,10 +60,10 @@ or `AGENTS.md` that knows your nesting rules.
 
 ## Generators
 
-![The generators](https://raw.githubusercontent.com/LoreMaster-App/LoreMaster/main/assets/listing/generators.png)
+![The generators](https://raw.githubusercontent.com/verogic/loregic/main/assets/listing/generators.png)
 
 A generator reads something your project already produces and writes Markdown pages. **Leave the
-type out and LoreMaster recognises the format.** If it cannot, it says *could not identify the
+type out and loregic recognises the format.** If it cannot, it says *could not identify the
 output, no parser available* instead of staying silent.
 
 | Generator | Reads | Writes |
@@ -77,7 +77,7 @@ output, no parser available* instead of staying silent.
 
 ```jsonc
 // .vscode/settings.json
-"loreMaster.generators": [
+"loregic.generators": [
   { "prepare": "npm test", "input": ["reports/"], "output": "docs/tests", "title": "Test results" },
   { "source": "storybook-static", "prepare": "npm run build-storybook", "output": "docs/components" }
 ]
@@ -88,29 +88,29 @@ stories in the Chrome, Chromium or Edge already on your machine.
 
 ## On CI
 
-![The engine in CI](https://raw.githubusercontent.com/LoreMaster-App/LoreMaster/main/assets/listing/ci.png)
+![The engine in CI](https://raw.githubusercontent.com/verogic/loregic/main/assets/listing/ci.png)
 
 The engine is also a command line, shipped as a static binary for Linux, macOS and Windows on every
-[release](https://github.com/LoreMaster-App/LoreMaster/releases), with a checksum file:
+[release](https://github.com/verogic/loregic/releases), with a checksum file:
 
 ```bash
-lore-master-engine generate --prepare            # reports, coverage, API, code -> Markdown
-lore-master-engine sync --generate --yes         # ...and onto Confluence / the wiki
-lore-master-engine pages build --out dist/docs   # a Pages site, no git, no network
-lore-master-engine pages check --exit-code       # fail the build when the docs are stale
+loregic-engine generate --prepare            # reports, coverage, API, code -> Markdown
+loregic-engine sync --generate --yes         # ...and onto Confluence / the wiki
+loregic-engine pages build --out dist/docs   # a Pages site, no git, no network
+loregic-engine pages check --exit-code       # fail the build when the docs are stale
 ```
 
-A **GitHub Action** (`LoreMaster-App/LoreMaster/actions/pages`) builds the site beside your web app in
+A **GitHub Action** (`verogic/loregic/actions/pages`) builds the site beside your web app in
 one step.
 
 ## For your AI agent
 
-The extension registers an **MCP server** with VS Code's agent. **LoreMaster: Copy MCP Server Config**
+The extension registers an **MCP server** with VS Code's agent. **loregic: Copy MCP Server Config**
 gives you the entry for Claude Desktop, Claude Code and other clients.
 
 | Tool | The agent can |
 |---|---|
-| `loremaster_nesting_rules`, `preview_tree` | learn the rules and see the page tree |
+| `loregic_nesting_rules`, `preview_tree` | learn the rules and see the page tree |
 | `place_document`, `validate_document` | place a new page and check a file |
 | `plan_moves` | reorganise: what must move, and where each page will nest afterwards |
 | `list_generators` | know which folders are generated and must not be edited by hand |
@@ -120,30 +120,30 @@ gives you the entry for Claude Desktop, Claude Code and other clients.
 
 | Command | What it does |
 |---|---|
-| **LoreMaster: Sync** | Sync every configured output (first run sets them up). |
-| **LoreMaster: Sync to…** | Pick a subset of outputs to sync. |
-| **LoreMaster: Sync Current File** | Sync just the active file. |
-| **LoreMaster: Generate and sync documentation** | Run the generators, then sync. |
-| **LoreMaster: Run generators** / **Add generator** | Write pages from reports, source and Storybook. |
-| **LoreMaster: Toggle watch mode** | Keep generated pages and the storage fresh as you type. |
-| **LoreMaster: Publish to GitHub Pages** | Publish the site to the `gh-pages` branch. |
-| **LoreMaster: Add Connection** | Sign in to a Confluence site. |
-| **LoreMaster: Add sync storage** / **Edit storage** | Set up or change a destination. |
-| **LoreMaster: Check remote status** | Ask the platform where each page stands (read-only). |
-| **LoreMaster: Create documentation agent** | Write an agent that follows your structure. |
-| **LoreMaster: Copy MCP Server Config** | The MCP entry for an external AI client. |
-| **LoreMaster: Open settings** | Settings, with every option described. |
+| **loregic: Sync** | Sync every configured output (first run sets them up). |
+| **loregic: Sync to…** | Pick a subset of outputs to sync. |
+| **loregic: Sync Current File** | Sync just the active file. |
+| **loregic: Generate and sync documentation** | Run the generators, then sync. |
+| **loregic: Run generators** / **Add generator** | Write pages from reports, source and Storybook. |
+| **loregic: Toggle watch mode** | Keep generated pages and the storage fresh as you type. |
+| **loregic: Publish to GitHub Pages** | Publish the site to the `gh-pages` branch. |
+| **loregic: Add Connection** | Sign in to a Confluence site. |
+| **loregic: Add sync storage** / **Edit storage** | Set up or change a destination. |
+| **loregic: Check remote status** | Ask the platform where each page stands (read-only). |
+| **loregic: Create documentation agent** | Write an agent that follows your structure. |
+| **loregic: Copy MCP Server Config** | The MCP entry for an external AI client. |
+| **loregic: Open settings** | Settings, with every option described. |
 
 ## Configuration
 
-Everything lives in VS Code's settings under `loreMaster.*`, layered **folder > workspace > user**, so
+Everything lives in VS Code's settings under `loregic.*`, layered **folder > workspace > user**, so
 set your Confluence address once in User settings.
 
 ```jsonc
 // .vscode/settings.json
 {
-  "loreMaster.confluence.baseUrl": "https://your-site.atlassian.net/wiki",
-  "loreMaster.outputs": [
+  "loregic.confluence.baseUrl": "https://your-site.atlassian.net/wiki",
+  "loregic.outputs": [
     {
       "platform": "confluence",
       "space": "DOCS",
@@ -172,9 +172,9 @@ set your Confluence address once in User settings.
 
 ## Learn more
 
-- [Getting started](https://github.com/LoreMaster-App/LoreMaster/blob/main/docs/getting-started.md)
-- [Generators](https://github.com/LoreMaster-App/LoreMaster/blob/main/docs/generators.md) ·
-  [Command line](https://github.com/LoreMaster-App/LoreMaster/blob/main/docs/cli.md) ·
-  [GitHub Action](https://github.com/LoreMaster-App/LoreMaster/blob/main/docs/github-action.md) ·
-  [MCP server](https://github.com/LoreMaster-App/LoreMaster/blob/main/docs/mcp-server.md)
-- Source and issues: **https://github.com/LoreMaster-App/LoreMaster**
+- [Getting started](https://github.com/verogic/loregic/blob/main/docs/getting-started.md)
+- [Generators](https://github.com/verogic/loregic/blob/main/docs/generators.md) ·
+  [Command line](https://github.com/verogic/loregic/blob/main/docs/cli.md) ·
+  [GitHub Action](https://github.com/verogic/loregic/blob/main/docs/github-action.md) ·
+  [MCP server](https://github.com/verogic/loregic/blob/main/docs/mcp-server.md)
+- Source and issues: **https://github.com/verogic/loregic**

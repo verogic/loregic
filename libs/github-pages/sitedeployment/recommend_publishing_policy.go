@@ -9,10 +9,10 @@ const (
 	defaultBranch   = "gh-pages"
 	docsFolder      = "docs"
 	defaultBuildDir = "dist"
-	actionRef       = "LoreMaster-App/LoreMaster/actions/pages@main"
+	actionRef       = "verogic/loregic/actions/pages@main"
 )
 
-// Recommend turns what the repository deploys today and what the LoreMaster settings say (outputs
+// Recommend turns what the repository deploys today and what the loregic settings say (outputs
 // is every github-pages output, possibly none) into the one approach that puts the docs site
 // beside the existing deploy, with the snippets to apply it and the warnings that matter.
 func Recommend(deployment Deployment, outputs []Output) Plan {
@@ -36,8 +36,8 @@ func Recommend(deployment Deployment, outputs []Output) Plan {
 		if deployment.ArtifactPath == "" {
 			plan.Warnings = append(plan.Warnings, "The uploaded folder was not found in the workflow, so "+plan.OutDir+" is a guess; use the folder passed to upload-pages-artifact.")
 		}
-		if deployment.UsesLoreMasterAction {
-			plan.Warnings = append(plan.Warnings, "A workflow already uses the LoreMaster pages action; check its `out` is inside the uploaded folder.")
+		if deployment.UsesLoregicAction {
+			plan.Warnings = append(plan.Warnings, "A workflow already uses the loregic pages action; check its `out` is inside the uploaded folder.")
 		}
 	case KindBranchPush:
 		plan.Approach = "publish"
@@ -50,7 +50,7 @@ func Recommend(deployment Deployment, outputs []Output) Plan {
 		plan.WorkflowSnippet = "- uses: " + actionRef + "\n  with:\n    mode: publish\n"
 		plan.Warnings = append(plan.Warnings,
 			"The job needs `permissions: contents: write`.",
-			"Publishing without `path` to a branch that holds the app is refused and leaves the branch untouched; `path` makes LoreMaster replace only that folder.")
+			"Publishing without `path` to a branch that holds the app is refused and leaves the branch untouched; `path` makes loregic replace only that folder.")
 		if !deployment.KeepsOtherFiles {
 			plan.Warnings = append(plan.Warnings, "The app's own deploy does not say it keeps files it did not write (peaceiris `keep_files: true`, JamesIves `clean: false`), so its next deploy will delete the docs folder.")
 		}
@@ -62,12 +62,12 @@ func Recommend(deployment Deployment, outputs []Output) Plan {
 		plan.OutputSnippet = pagesOutputSnippet("", "", "")
 		plan.WorkflowSnippet = "- uses: " + actionRef + "\n  with:\n    mode: publish\n"
 		plan.Warnings = append(plan.Warnings,
-			"No Pages deploy was found in .github/workflows, so LoreMaster can own the gh-pages branch; set the repository's Pages source to that branch.",
+			"No Pages deploy was found in .github/workflows, so loregic can own the gh-pages branch; set the repository's Pages source to that branch.",
 			"If something else deploys to Pages outside these workflows, use `path` (or build into its artifact) instead.")
 	}
 
 	if len(outputs) == 0 {
-		plan.Warnings = append(plan.Warnings, "There is no github-pages output in the loreMaster.outputs setting yet; add the one shown.")
+		plan.Warnings = append(plan.Warnings, "There is no github-pages output in the loregic.outputs setting yet; add the one shown.")
 	}
 	if len(outputs) > 1 {
 		plan.Warnings = append(plan.Warnings, fmt.Sprintf("There are %d github-pages outputs; pass `output:` (a position) to the action so it builds the right one.", len(outputs)))
@@ -84,7 +84,7 @@ func firstOutput(outputs []Output) *Output {
 	return &outputs[0]
 }
 
-// pagesOutputSnippet is one entry for the loreMaster.outputs setting.
+// pagesOutputSnippet is one entry for the loregic.outputs setting.
 func pagesOutputSnippet(branch, path, repo string) string {
 	var out strings.Builder
 	out.WriteString("{\n  \"platform\": \"github-pages\",\n  \"direction\": \"to-platform\",\n")

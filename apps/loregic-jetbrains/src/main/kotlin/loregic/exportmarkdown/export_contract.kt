@@ -1,4 +1,4 @@
-package loremaster.exportmarkdown
+package loregic.exportmarkdown
 
 /** The engine's `export/formats`: no params, answers [ExportFormatsResult]. */
 const val METHOD_EXPORT_FORMATS = "export/formats"

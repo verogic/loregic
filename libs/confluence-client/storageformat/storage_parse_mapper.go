@@ -291,7 +291,7 @@ func (p *parser) macro(e *element) (Block, bool) {
 				language = textOf(k.el)
 			case "collapse":
 				collapse = strings.TrimSpace(textOf(k.el)) == "true"
-			case "lore-master":
+			case "loregic":
 				if marker := strings.TrimSpace(textOf(k.el)); slices.Contains(diagramLanguages, marker) {
 					diagramMarked = marker
 				}
@@ -300,7 +300,7 @@ func (p *parser) macro(e *element) (Block, bool) {
 			body = textOf(k.el)
 		}
 	}
-	// A code macro is a Mermaid diagram's source when it carries the lore-master marker. The
+	// A code macro is a Mermaid diagram's source when it carries the loregic marker. The
 	// collapse flag is a fallback for pages synced before the marker existed, where only an
 	// image-mode diagram's macro was collapsed; any other code macro is a plain code block.
 	switch {

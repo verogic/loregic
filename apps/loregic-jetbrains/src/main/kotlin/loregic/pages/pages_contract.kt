@@ -1,4 +1,4 @@
-package loremaster.pages
+package loregic.pages
 
 const val METHOD_PAGES_CHECK = "pages/check"
 const val METHOD_PAGES_BUILD = "pages/build"

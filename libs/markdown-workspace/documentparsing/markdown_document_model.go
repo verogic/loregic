@@ -3,8 +3,8 @@ package documentparsing
 import (
 	"github.com/yuin/goldmark/ast"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/syncannotation"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/syncannotation"
 )
 
 // MarkdownDocument is one parsed Markdown file.
@@ -23,9 +23,9 @@ type MarkdownDocument struct {
 	Ordered bool
 	// AST is the goldmark syntax tree. Its segments index into Body.
 	AST ast.Node
-	// Body is the file without its byte-order mark and lore-master annotation.
+	// Body is the file without its byte-order mark and loregic annotation.
 	Body []byte
-	// Annotation is the file's lore-master annotation, or nil.
+	// Annotation is the file's loregic annotation, or nil.
 	Annotation *syncannotation.Annotation
 	Layout     syncannotation.Layout
 	Warnings   []string

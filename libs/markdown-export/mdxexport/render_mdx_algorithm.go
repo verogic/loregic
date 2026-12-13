@@ -6,7 +6,7 @@ import (
 	"strconv"
 	"strings"
 
-	"lore-master/libs/markdown-export/exportmodel"
+	"loregic/libs/markdown-export/exportmodel"
 )
 
 // Render writes the document as MDX. Raw HTML is left out, because in MDX it is JSX and a stray

@@ -7,7 +7,7 @@ import { syncOutputs } from './sync-outputs.use-case'
 import { createSyncUI } from './sync-ui.client'
 
 /** The command id contributed in package.json. */
-export const SYNC_CURRENT_FILE_COMMAND = 'loreMaster.syncCurrentFile'
+export const SYNC_CURRENT_FILE_COMMAND = 'loregic.syncCurrentFile'
 
 /** Syncs just the active file (and the ancestors it needs) to the Confluence outputs,
  *  scoping the plan to it. GitHub Pages publishes the whole site, so it is not scoped here. */
@@ -15,7 +15,7 @@ export async function syncCurrentFile (deps: SyncCommandDeps): Promise<void> {
   const editor = vscode.window.activeTextEditor
   const folder = folderForActiveEditor()
   if (!editor || !folder) {
-    await vscode.window.showInformationMessage('LoreMaster: open a file inside the workspace to sync it.')
+    await vscode.window.showInformationMessage('loregic: open a file inside the workspace to sync it.')
 
     return
   }

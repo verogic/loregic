@@ -8,8 +8,8 @@ import (
 	"net/http/httptest"
 	"testing"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
 func call(t *testing.T, baseURL string) (any, error) {

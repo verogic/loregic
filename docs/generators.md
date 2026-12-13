@@ -9,10 +9,10 @@ review them in git, edit them, or leave them out.
 ## Three parts: command, output, reader
 
 1. **The command** (`prepare`, optional) produces the files: a test run, a build, TypeDoc,
-   `build-storybook`. LoreMaster does not care what it is. It runs only when you ask for it.
+   `build-storybook`. loregic does not care what it is. It runs only when you ask for it.
 2. **The output** (`output`, with an optional `title` for the index page that heads it) is the
    folder the pages are written to.
-3. **The reader** is chosen by LoreMaster, not by you. It opens what `input` selects, works out
+3. **The reader** is chosen by loregic, not by you. It opens what `input` selects, works out
    what kind of file each is (XML, JSON, YAML, Markdown, LCOV) and then which schema is inside,
    and uses the parser for it. Leave `type` out and that is all there is to configure.
 
@@ -40,12 +40,12 @@ command.
 
 ## Configure one
 
-In the `loreMaster.generators` setting (and `loreMaster.outputs` for where the pages go):
+In the `loregic.generators` setting (and `loregic.outputs` for where the pages go):
 
 ```jsonc
 // .vscode/settings.json
 {
-  "loreMaster.generators": [
+  "loregic.generators": [
     {
       "type": "test-results",
       "input": ["reports/", "**/junit*.xml"],   // optional; see the defaults below
@@ -53,7 +53,7 @@ In the `loreMaster.generators` setting (and `loreMaster.outputs` for where the p
       "title": "Test results"                     // optional; heads the index page
     }
   ],
-  "loreMaster.outputs": [
+  "loregic.outputs": [
     {
       "platform": "confluence",
       // …
@@ -140,7 +140,7 @@ opens with one top heading, gives it a title no other page has (a wiki space req
 a `README.md` index when the tool wrote none.
 
 Images the pages show through relative paths are copied next to them, byte for byte. They carry no
-annotation, so the output folder keeps a `.lore-master-assets.json` listing them: the generator only
+annotation, so the output folder keeps a `.loregic-assets.json` listing them: the generator only
 ever replaces or removes the files that list names. An image that is missing, or outside the
 workspace, is reported and left out. The generator's own output folder is never read as input.
 
@@ -174,7 +174,7 @@ table from the stories' `argTypes`. Pages change only when a component does: a s
 render, and console errors, are reported as warnings and never written into a page.
 
 The browser is the machine's Chrome, Chromium or Edge, found on `PATH` or in its usual install
-folder. Set `LORE_MASTER_BROWSER` to the executable to use another one. A Storybook of a thousand
+folder. Set `LOREGIC_BROWSER` to the executable to use another one. A Storybook of a thousand
 stories takes some minutes (four are rendered at a time), so run it from CI or on demand; watch
 mode never renders it.
 
@@ -374,7 +374,7 @@ file that is not an OpenAPI description, is reported and skipped; the rest are s
 
 ## Running it
 
-You do not have to edit the YAML. The **Generators** view in the LoreMaster sidebar lists your
+You do not have to edit the YAML. The **Generators** view in the loregic sidebar lists your
 generators — what each one is, where it writes, and what its last run did — and its buttons add,
 run, edit and remove them: **Add generator** opens a form (a panel, like the storage form) with the kind, the output folder,
 what to read, the command that produces it and the index title, checks them as you save,
@@ -386,26 +386,26 @@ method all run the same thing.
 
 ## Generate and sync in one step
 
-**LoreMaster: Generate and sync documentation** (also a button in the Sync view's title and on each storage's row, and in the
+**loregic: Generate and sync documentation** (also a button in the Sync view's title and on each storage's row, and in the
 Generators view) runs every generator and then syncs, so the pages that reach the storage are as
 fresh as the code. The sync previews its plan as usual, and unchanged generated pages are not in
 it. If a generator **fails**, you are asked before the pages go out, since some may be missing or
 stale; warnings alone (an input skipped) do not stop it. With no generators configured it syncs
 the Markdown and says so.
 
-To make every ordinary **Sync** do this, turn on the setting `loreMaster.generateBeforeSync`. Output is deterministic — the same
+To make every ordinary **Sync** do this, turn on the setting `loregic.generateBeforeSync`. Output is deterministic — the same
 reports give the same bytes — so running it again with nothing new rewrites nothing and shows
 no diff.
 
 ## Producing what a generator reads: `prepare`
 
 A generator reads artifacts a build or a test run produces (JUnit and coverage reports, a docs
-folder, a Storybook build). LoreMaster never guesses how to produce them. If you want it to run
+folder, a Storybook build). loregic never guesses how to produce them. If you want it to run
 the step for you, say so with an optional `prepare` command on the generator:
 
 ```jsonc
 {
-  "loreMaster.generators": [
+  "loregic.generators": [
     { "type": "test-results", "input": ["reports/"], "output": "docs/tests",
       "prepare": "npm test -- --reporters=jest-junit" },
     { "type": "coverage", "input": ["coverage/"], "output": "docs/coverage",
@@ -425,8 +425,8 @@ It is a shell command run in the workspace folder (`cmd` on Windows, `sh` elsewh
 
 | Where | How it is asked for |
 |---|---|
-| **VS Code** | **Run generators** and **Generate and sync documentation** consider each selected generator's `prepare`. The setting `loreMaster.runPrepareSteps` says what to do: `ask` (default) shows the exact commands and asks once per session (or **Always run**), `always` runs them, `never` skips them. Nothing runs in a workspace you have not trusted. |
-| **CI / command line** | `lore-master-engine generate --prepare`, or `lore-master-engine sync --generate --prepare --yes`. Without `--prepare` no command is ever executed, so a pipeline that already builds can keep its own steps and call `generate` alone. |
+| **VS Code** | **Run generators** and **Generate and sync documentation** consider each selected generator's `prepare`. The setting `loregic.runPrepareSteps` says what to do: `ask` (default) shows the exact commands and asks once per session (or **Always run**), `always` runs them, `never` skips them. Nothing runs in a workspace you have not trusted. |
+| **CI / command line** | `loregic-engine generate --prepare`, or `loregic-engine sync --generate --prepare --yes`. Without `--prepare` no command is ever executed, so a pipeline that already builds can keep its own steps and call `generate` alone. |
 | **Watch mode** | Never runs `prepare`: it regenerates when files change, and a build on every save would be surprising. |
 
 A command that fails is that generator's error (with the tail of its output) and the generator
@@ -436,7 +436,7 @@ exits 1 in that case, which fails the pipeline step.
 ### Execute only
 
 When your own tool already writes the Markdown into the synced folder, set `executeOnly`. The
-generator then only runs `prepare`: LoreMaster reads, converts and copies nothing, and reports the
+generator then only runs `prepare`: loregic reads, converts and copies nothing, and reports the
 Markdown it finds in `output`. `prepare` is required; `type` and `input` are not used.
 
 ```jsonc
@@ -449,10 +449,10 @@ In VS Code, tick **Execute only** in the generator form.
 
 ## Rules the generator keeps
 
-- Every generated page carries `generated: <type>` in its `<!-- lore-master -->` annotation.
+- Every generated page carries `generated: <type>` in its `<!-- loregic -->` annotation.
   A generator **only ever overwrites or removes files that carry its own marker**: a page you
   wrote by hand, or one made by another generator, is left alone and reported.
-- When the content of a page changes, its sync state (the platform page id and version, in `lore-master.json`)
+- When the content of a page changes, its sync state (the platform page id and version, in `loregic.json`)
   is kept, so the page is updated on the platform, not recreated.
 - A page the generator no longer produces (a suite that was removed from the report) is
   deleted, and folders it empties are removed.

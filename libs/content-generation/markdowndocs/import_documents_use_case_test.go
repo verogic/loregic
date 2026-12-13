@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/content-generation/generatedfile"
+	"loregic/libs/content-generation/generatedfile"
 )
 
 func put(t *testing.T, root, name, content string) {

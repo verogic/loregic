@@ -13,7 +13,7 @@ import type { ConnectionMeta, ConnectionStore } from '../secret-storage'
 import { createConnectionUI } from './connection-ui.client'
 
 /** The command id contributed in package.json. */
-export const ADD_CONNECTION_COMMAND = 'loreMaster.addConnection'
+export const ADD_CONNECTION_COMMAND = 'loregic.addConnection'
 
 /** The one thing the flow needs from the engine client: to make a request. */
 export interface EngineRequester {

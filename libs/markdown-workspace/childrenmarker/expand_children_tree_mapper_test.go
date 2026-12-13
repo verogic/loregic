@@ -4,9 +4,9 @@ import (
 	"strings"
 	"testing"
 
-	"lore-master/libs/markdown-workspace/documentdiscovery"
-	"lore-master/libs/markdown-workspace/documentparsing"
-	"lore-master/libs/markdown-workspace/documenttree"
+	"loregic/libs/markdown-workspace/documentdiscovery"
+	"loregic/libs/markdown-workspace/documentparsing"
+	"loregic/libs/markdown-workspace/documenttree"
 )
 
 func node(path string, title string, body string, children ...*documenttree.TreeNode) *documenttree.TreeNode {

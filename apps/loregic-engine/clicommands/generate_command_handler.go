@@ -5,11 +5,11 @@ import (
 	"flag"
 	"fmt"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
-	"lore-master/apps/loregic-engine/rpcserver"
+	"loregic/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcserver"
 )
 
-// generateCommand runs the generators of the loreMaster.generators setting: each writes ordinary Markdown into
+// generateCommand runs the generators of the loregic.generators setting: each writes ordinary Markdown into
 // its output folder, which the next sync publishes like any other page.
 func generateCommand(ctx context.Context, env Environment, methods rpcserver.Methods, args []string) int {
 	var only intList

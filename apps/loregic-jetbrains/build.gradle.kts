@@ -5,7 +5,7 @@ plugins {
     id("org.jetbrains.intellij.platform") version "2.7.0"
 }
 
-group = "app.loremaster"
+group = "app.loregic"
 version = providers.gradleProperty("pluginVersion").getOrElse("0.0.0")
 
 repositories {
@@ -26,7 +26,7 @@ kotlin { jvmToolchain(21) }
 
 intellijPlatform {
     pluginConfiguration {
-        name = "LoreMaster"
+        name = "loregic"
         ideaVersion { sinceBuild = "251" }
         changeNotes = "One Sync tool window, like the VS Code extension: Local and each storage as rows, the actions for every storage on top and the actions of the selected row under it. Sync, generate and sync, check, edit and remove a single storage."
     }
@@ -38,10 +38,10 @@ intellijPlatform {
     }
 }
 
-// One plugin zip serves every platform, so it carries the engine built for each (dist/platforms/lore-master-engine/<os>-<arch>/).
-// Build them with `VERSION=<v> npx nx run lore-master-engine:build-all`, or point -PengineDir somewhere else.
+// One plugin zip serves every platform, so it carries the engine built for each (dist/platforms/loregic-engine/<os>-<arch>/).
+// Build them with `VERSION=<v> npx nx run loregic-engine:build-all`, or point -PengineDir somewhere else.
 val engineDir = providers.gradleProperty("engineDir")
-    .orElse(layout.projectDirectory.dir("../../dist/platforms/lore-master-engine").asFile.path)
+    .orElse(layout.projectDirectory.dir("../../dist/platforms/loregic-engine").asFile.path)
 
 tasks.prepareSandbox {
     from(engineDir) {

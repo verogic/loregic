@@ -12,7 +12,7 @@ import (
 	"testing"
 	"time"
 
-	"lore-master/apps/loregic-engine/rpcprotocol"
+	"loregic/apps/loregic-engine/rpcprotocol"
 )
 
 func TestVersionFlagPrintsTheStampedVersion(t *testing.T) {

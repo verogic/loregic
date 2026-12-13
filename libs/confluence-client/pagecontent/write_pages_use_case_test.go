@@ -9,8 +9,8 @@ import (
 	"reflect"
 	"testing"
 
-	"lore-master/libs/confluence-client/connection"
-	"lore-master/libs/confluence-client/httptransport"
+	"loregic/libs/confluence-client/connection"
+	"loregic/libs/confluence-client/httptransport"
 )
 
 // recordBody decodes the request body into a generic map for exact comparison.
@@ -78,8 +78,8 @@ func TestUpdatePageSendsTheNextVersionAndTheParent(t *testing.T) {
 		want    string
 		fixture string
 	}{
-		{connection.Cloud, "/x/api/v2/pages/98400", `{"id":"98400","status":"current","title":"ENG: New title","parentId":"98999","body":{"representation":"storage","value":"<p>v8</p>"},"version":{"number":8,"message":"lore-master sync"}}`, "page-v2-with-body.json"},
-		{connection.Server, "/x/rest/api/content/98400", `{"id":"98400","type":"page","title":"ENG: New title","ancestors":[{"id":"98999"}],"body":{"storage":{"value":"<p>v8</p>","representation":"storage"}},"version":{"number":8,"message":"lore-master sync"}}`, "page-v1-with-body.json"},
+		{connection.Cloud, "/x/api/v2/pages/98400", `{"id":"98400","status":"current","title":"ENG: New title","parentId":"98999","body":{"representation":"storage","value":"<p>v8</p>"},"version":{"number":8,"message":"loregic sync"}}`, "page-v2-with-body.json"},
+		{connection.Server, "/x/rest/api/content/98400", `{"id":"98400","type":"page","title":"ENG: New title","ancestors":[{"id":"98999"}],"body":{"storage":{"value":"<p>v8</p>","representation":"storage"}},"version":{"number":8,"message":"loregic sync"}}`, "page-v1-with-body.json"},
 	}
 	for _, tc := range cases {
 		pages := pagesOn(t, tc.edition, "/x", func(r *http.Request) (int, string) {
@@ -92,7 +92,7 @@ func TestUpdatePageSendsTheNextVersionAndTheParent(t *testing.T) {
 
 			return 200, fixture(t, tc.fixture)
 		})
-		_, err := pages.UpdatePage(context.Background(), UpdatePageInput{ID: "98400", ExpectedVersion: 7, Title: "ENG: New title", ParentID: "98999", BodyStorage: "<p>v8</p>", Message: "lore-master sync"})
+		_, err := pages.UpdatePage(context.Background(), UpdatePageInput{ID: "98400", ExpectedVersion: 7, Title: "ENG: New title", ParentID: "98999", BodyStorage: "<p>v8</p>", Message: "loregic sync"})
 		if err != nil {
 			t.Fatalf("%s: %v", tc.edition, err)
 		}
@@ -114,7 +114,7 @@ func TestUpdatePageConflictsAndTakenTitles(t *testing.T) {
 		taken := pagesOn(t, edition, "/x", func(*http.Request) (int, string) { return 400, fixture(t, fixtureName) })
 		_, err = taken.UpdatePage(context.Background(), UpdatePageInput{ID: "1", ExpectedVersion: 7, Title: "ENG: Setup"})
 		var titleTaken *TitleTakenError
-		if !errors.As(err, &titleTaken) || err.Error() != `another page in this space is already titled "ENG: Setup"; give the document a "title:" override in its lore-master annotation` {
+		if !errors.As(err, &titleTaken) || err.Error() != `another page in this space is already titled "ENG: Setup"; give the document a "title:" override in its loregic annotation` {
 			t.Errorf("%s: error %v", edition, err)
 		}
 		_, err = taken.CreatePage(context.Background(), CreatePageInput{SpaceID: "1", SpaceKey: "ENG", Title: "ENG: Setup"})
